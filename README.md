@@ -29,4 +29,4 @@ Same game and racing, with a more realistic look: a custom golden-hour sky with 
 visible sun, glow (bloom), colour grading and vignette, photo-scanned rock on the mountains and
 boulders, sharper peaks, snow-laden firs drawn in detail near the rider, valley mist, heavier
 powder spray and long low-sun shadows. Photo textures are CC0 from Poly Haven (see
-`tex/CREDITS.md`). The Low graphics setting turns off the glow and tree shadows.
+`tex/CREDITS.md`). The Low graphics setting turns off the glow and tree shadows. Camera setting: Action (low and close, default), Close, or Classic (the original far chase view).
