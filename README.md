@@ -22,3 +22,11 @@ Settings: rival difficulty, catch-up, graphics quality (Auto/High/Low), music, f
 Controls: left thumb drags to carve (spins/flips in the air), Jump holds to crouch and releases
 to pop (hold in the air to grab), Boost spends meter earned from landed tricks.
 Keyboard: arrows/WASD, Space, Shift, Esc.
+
+## Golden hour edition (`realism` branch)
+
+Same game and racing, with a more realistic look: a custom golden-hour sky with clouds and a
+visible sun, glow (bloom), colour grading and vignette, photo-scanned rock on the mountains and
+boulders, sharper peaks, snow-laden firs drawn in detail near the rider, valley mist, heavier
+powder spray and long low-sun shadows. Photo textures are CC0 from Poly Haven (see
+`tex/CREDITS.md`). The Low graphics setting turns off the glow and tree shadows.
