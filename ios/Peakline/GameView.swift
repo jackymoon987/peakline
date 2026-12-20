@@ -1,6 +1,9 @@
 import SwiftUI
 import UIKit
 import WebKit
+import os
+
+let gameLog = Logger(subsystem: "com.peaklinegame.app", category: "game")
 
 /// Full-screen web view running the bundled game from app://localhost/index.html.
 struct GameView: UIViewRepresentable {
@@ -15,6 +18,7 @@ struct GameView: UIViewRepresentable {
         let content = config.userContentController
         content.add(context.coordinator, name: "haptic")
         content.add(context.coordinator, name: "store")
+        content.add(context.coordinator, name: "log")
         content.addUserScript(WKUserScript(source: NativeBridge.storageScript(),
                                            injectionTime: .atDocumentStart,
                                            forMainFrameOnly: true))
@@ -26,9 +30,9 @@ struct GameView: UIViewRepresentable {
         webView.scrollView.isScrollEnabled = false
         webView.scrollView.bounces = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
-        #if DEBUG
+        webView.navigationDelegate = context.coordinator
+        // Inspectable in all builds while testing: iPhone connected to a Mac, then Safari > Develop > iPhone.
         if #available(iOS 16.4, *) { webView.isInspectable = true }
-        #endif
         webView.load(URLRequest(url: URL(string: "\(BundleSchemeHandler.scheme)://localhost/index.html")!))
         return webView
     }
@@ -37,7 +41,7 @@ struct GameView: UIViewRepresentable {
 }
 
 /// Messages from the game: haptics, and a backup of its saved progress in UserDefaults.
-final class NativeBridge: NSObject, WKScriptMessageHandler {
+final class NativeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     static let storageKey = "peakline.localStorage"
 
     private let light = UIImpactFeedbackGenerator(style: .light)
@@ -61,9 +65,38 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
             var all = UserDefaults.standard.dictionary(forKey: Self.storageKey) as? [String: String] ?? [:]
             if let value = body["v"] as? String { all[key] = value } else { all.removeValue(forKey: key) }
             UserDefaults.standard.set(all, forKey: Self.storageKey)
+        case "log":
+            gameLog.notice("\(String(describing: message.body), privacy: .public)")
         default:
             break
         }
+    }
+
+    // MARK: Load failures
+
+    private var crashes = 0
+
+    /// The web engine was killed (usually for using too much memory). Reload, and show why if it keeps happening.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        crashes += 1
+        gameLog.error("web content process terminated (\(self.crashes, privacy: .public))")
+        if crashes <= 2 { webView.reload() } else {
+            webView.loadHTMLString(Self.errorPage("The game engine stopped \(crashes) times, most likely because it ran out of memory."), baseURL: nil)
+        }
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        gameLog.error("load failed: \(error.localizedDescription, privacy: .public)")
+        webView.loadHTMLString(Self.errorPage("The game files could not be opened: \(error.localizedDescription)"), baseURL: nil)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        gameLog.notice("page finished loading")
+    }
+
+    private static func errorPage(_ text: String) -> String {
+        let safe = text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
+        return "<meta name=viewport content='width=device-width'><body style='background:#cfe0ee;font:15px -apple-system;padding:32px;color:#0d2a45'><b>Peakline could not load.</b><p>\(safe)</p><p>Screenshot this and send it to Claude.</p></body>"
     }
 
     /// Runs before the game: restores any saved keys missing from localStorage,

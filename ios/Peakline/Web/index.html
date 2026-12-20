@@ -2,6 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Load diagnostics: show errors on the loading screen instead of hanging, and send them to the app log. */
+(function(){var errs=[],t0=Date.now();
+function log(m){try{webkit.messageHandlers.log.postMessage(String(m))}catch(e){}}
+function show(m){log(m);if(window.__booted)return;errs.push(m);var L=document.getElementById('load');if(!L)return;
+L.hidden=false;L.style.cssText+=';white-space:pre-wrap;font-size:13px;padding:24px;text-align:left;place-items:center start;overflow:auto';
+L.textContent='Peakline could not finish loading. Screenshot this and send it to Claude:\n\n'+errs.slice(0,8).join('\n');}
+window.__diag=show;
+window.addEventListener('error',function(e){var t=e.target;
+if(t&&t!==window&&(t.src||t.href))show('Failed to load '+(t.src||t.href));
+else show((e.message||'Error')+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+':'+e.colno+')':''));},true);
+window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason));});
+var ce=console.error;console.error=function(){try{log('console.error: '+[].slice.call(arguments).join(' ').slice(0,500))}catch(e){}return ce.apply(console,arguments)};
+setTimeout(function(){var L=document.getElementById('load');if(!L||L.hidden||errs.length)return;
+var gl2=false;try{gl2=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+show('Still loading after 20 s, no error reported.\nTHREE loaded: '+(typeof THREE!=='undefined')+' · WebGL2: '+gl2+'\n'+navigator.userAgent);},20000);
+log('page start');})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1054,7 +1072,7 @@ function loop(ts){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({bestAll,prog}));
 function boot(d){if(d&&d.prog&&d.prog.un&&d.prog.un.length>prog.un.length)prog=d.prog;if(d&&d.bestAll&&!Object.keys(bestAll).length)bestAll=d.bestAll;
-  setCourse(0);$('load').hidden=true;applyLook();toTitle();requestAnimationFrame(loop)}
+  setCourse(0);$('load').hidden=true;window.__booted=1;try{webkit.messageHandlers.log.postMessage('booted')}catch(e){};applyLook();toTitle();requestAnimationFrame(loop)}
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 }
 </script>
