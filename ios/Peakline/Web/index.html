@@ -226,6 +226,8 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 <script src="vendor/three/examples/js/postprocessing/RenderPass.js"></script>
 <script src="vendor/three/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="vendor/three/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="vendor/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="vendor/three/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -568,7 +570,7 @@ function buildModel(c){
   root.add(tilt);tilt.add(trick);trick.add(body);trick.position.y=0.9;trick.rotation.order='YXZ';body.position.y=-0.9;
   const jM=std(c.jacket,{roughness:0.62,emissive:0}),pM=std(c.pants,{roughness:0.85}),hM=std(c.helmet,{roughness:0.25,metalness:0.1}),bk=std(0x15181d,{roughness:0.6}),lens=std(c.lens,{metalness:1,roughness:0.06}),glove=std(0x1b1d22,{roughness:0.7});
   const bM=std(c.board,{roughness:0.3,metalness:0.1}),b=new THREE.Mesh(boardGeo,[bM,bk]);b.position.y=0.01;b.castShadow=true;body.add(b);
-  for(const z of[-0.27,0.27]){const bi=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.06,0.14),bk);bi.position.set(0,0.06,z);body.add(bi);const hb=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.2,0.15),bk);hb.position.set(-0.13,0.15,z);body.add(hb)}
+  for(const z of[-0.27,0.27]){const bi=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.06,0.14),bk);bi.position.set(0,0.06,z);body.add(bi);const hb=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.15,0.13),bk);hb.position.set(-0.12,0.12,z);hb.rotation.z=0.25;body.add(hb)}
   body.add(upper);
   for(const sz of[-1,1]){const z=sz*0.27;
     const boot=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.16,0.14),bk);boot.position.set(0.02,0.13,z);boot.castShadow=true;upper.add(boot);
@@ -631,6 +633,77 @@ const ghostM=buildModel({jacket:0xbfe9ff,pants:0x9fc4dd,helmet:0xffffff,board:0x
 {const gm=m=>{m=m.clone();m.transparent=true;m.opacity=0.38;m.depthWrite=false;m.emissive=new THREE.Color(0x2a4a66);return m};
  ghostM.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=Array.isArray(o.material)?o.material.map(gm):gm(o.material)}});
  ghostM.root.add(nameTag('Best run',0xbfe9ff));ghostM.root.visible=false;scene.add(ghostM.root)}
+/* ---------- realistic rider: CC0 mannequin (Quaternius), dressed in code and posed procedurally ---------- */
+// Model space: the figure faces +Z (toe edge), its left (+X) is the lead foot / travel direction, Y up.
+// The rig sits in `upper` rotated +90° about Y, so model +Z = board toe edge and model +X = downhill.
+const RIG={tpl:null,rest:null,S:0.95};
+const _q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_v=new V3(),_v2=new V3(),_v3=new V3(),YAX=new V3(0,1,0);
+const qY=a=>new THREE.Quaternion().setFromAxisAngle(YAX,a),qX=a=>new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0),a);
+function rigPrep(scene){
+  scene.updateMatrixWorld(true);const rest={},order=[];
+  scene.traverse(o=>{if(!o.isBone)return;const q=new THREE.Quaternion(),p=new V3();o.matrixWorld.decompose(p,q,_v);
+    rest[o.name]={q,p,lq:o.quaternion.clone(),lp:o.position.clone(),parent:o.parent&&o.parent.isBone?o.parent.name:null};order.push(o.name)});
+  // gloved hands: curl the fingers into a loose fist
+  for(const n of order){const m=/^DEF-(f_[a-z]+|thumb)0([123])[LR]$/.exec(n);if(m)rest[n].lq.multiply(qX(m[1]=='thumb'?0.35:(m[2]=='1'?0.9:1.1)))}
+  const len=(a,b)=>rest[a].p.distanceTo(rest[b].p);
+  RIG.L={th:len('DEF-thighL','DEF-shinL'),sh:len('DEF-shinL','DEF-footL'),ua:len('DEF-upper_armL','DEF-forearmL'),fa:len('DEF-forearmL','DEF-handL')};
+  RIG.rest=rest;RIG.order=order;RIG.tpl=scene}
+function rigModel(M,ghostMat){
+  const sc=THREE.SkeletonUtils.clone(RIG.tpl),w=new THREE.Group();w.rotation.y=Math.PI/2;w.scale.setScalar(RIG.S);w.add(sc);
+  while(M.upper.children.length)M.upper.remove(M.upper.children[0]);M.upper.scale.set(1,1,1);M.upper.add(w);
+  const sk=m=>{m.skinning=true;m.needsUpdate=true;return m};
+  const mats=ghostMat?null:{jacket:sk(M.jM),pants:sk(M.mats.pM),boot:sk(std(0x23262c,{roughness:0.55})),glove:sk(std(0x1b1d22,{roughness:0.7})),face:sk(std(0x2a2e35,{roughness:0.8}))};
+  sc.traverse(o=>{if(o.isSkinnedMesh){o.material=ghostMat?sk(ghostMat.clone()):mats[o.material.name]||mats.jacket;o.castShadow=!ghostMat;o.frustumCulled=false}});
+  const b={};sc.traverse(o=>{if(o.isBone)b[o.name]=o});
+  // gear attached to bones: helmet, goggles, backpack
+  const gear=(m,bone)=>{if(ghostMat)m.material=ghostMat;else m.castShadow=true;b[bone].add(m);return m};
+  const hel=gear(new THREE.Mesh(new THREE.SphereGeometry(0.152,24,16,0,Math.PI*2,0,Math.PI*0.6),M.mats.hM),'DEF-head');hel.position.set(0,0.13,-0.012);hel.scale.set(1,1,1.1);
+  const gog=gear(new THREE.Mesh(new THREE.CylinderGeometry(0.128,0.124,0.07,20,1,true,-0.95,1.9),M.mats.lens),'DEF-head');gog.position.set(0,0.1,0.012);gog.scale.set(1,1,1.12);
+  const fr=gear(new THREE.Mesh(new THREE.TorusGeometry(0.132,0.012,6,20,1.9),std(0x15181d,{roughness:0.5})),'DEF-head');fr.rotation.set(Math.PI/2,0,Math.PI/2-0.95);fr.position.set(0,0.135,0.012);fr.scale.set(1,1.12,1);
+  const strap=gear(new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.045,20,1,true,0.95,Math.PI*2-1.9),std(0x15181d,{roughness:0.6})),'DEF-head');strap.position.set(0,0.1,0.0);strap.scale.set(1,1,1.1);
+  const packM=std(0x2a2e35,{roughness:0.85}),pack=gear(new THREE.Mesh(new RoundedBox(0.3,0.42,0.15,0.05),packM),'DEF-spine003');pack.position.set(0,0.0,-0.2);
+  M.rig={b,k:0,g:0,air:0,sw:0}}
+// small rounded box for the backpack
+function RoundedBox(w,h,d,r){const g=new THREE.BoxGeometry(w,h,d,4,6,3),p=g.attributes.position,v=new V3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const cx=Math.max(Math.abs(v.x)-(w/2-r),0)*Math.sign(v.x),cy=Math.max(Math.abs(v.y)-(h/2-r),0)*Math.sign(v.y),cz=Math.max(Math.abs(v.z)-(d/2-r),0)*Math.sign(v.z);
+    const c=new V3(v.x-cx,v.y-cy,v.z-cz),o=new V3(cx,cy,cz);if(o.lengthSq()>0){o.setLength(r);v.copy(c).add(o);p.setXYZ(i,v.x,v.y,v.z)}}
+  g.computeVertexNormals();return g}
+// two-bone IK: joint positions in model space
+function ik2(H,T,l1,l2,pole,K){_v.subVectors(T,H);const d=Math.min(Math.max(_v.length(),0.05),l1+l2-1e-3);_v.normalize();T.copy(H).addScaledVector(_v,d);
+  const a=(l1*l1+d*d-l2*l2)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-a*a));_v2.copy(pole).addScaledVector(_v,-pole.dot(_v)).normalize();
+  K.copy(H).addScaledVector(_v,a).addScaledVector(_v2,h)}
+const aimQ=(name,from,to)=>{const r=RIG.rest[name];_v3.copy(YAX).applyQuaternion(r.q);return new THREE.Quaternion().setFromUnitVectors(_v3,_v.subVectors(to,from).normalize()).multiply(r.q)};
+// pose: k = crouch 0..1, g = grab 0..1, air = airborne 0..1, sw = steering -1..1
+function rigPose(R,k,g,air,sw){
+  const rest=RIG.rest,L=RIG.L,W={},P={},want={};
+  const hipY=0.84-0.2*k-0.08*air-0.1*g,ank=0.16;
+  const tFoot={'L':new V3(0.29,ank,-0.04),'R':new V3(-0.29,ank+0.02*air,-0.04)};
+  want['DEF-hips']=qY(0.22+0.1*sw).multiply(qX(0.28+0.25*k));
+  want['DEF-spine001']=qY(0.3+0.12*sw).multiply(qX(0.3+0.2*k+0.3*g));
+  want['DEF-spine002']=qY(0.42+0.14*sw-0.25*g).multiply(qX(0.28+0.18*k+0.4*g));
+  want['DEF-spine003']=qY(0.5+0.16*sw-0.3*g).multiply(qX(0.22+0.1*k+0.35*g));
+  want['DEF-neck']=qY(0.8).multiply(qX(0.05));
+  want['DEF-head']=qY(1.15-0.1*g).multiply(qX(-0.12+0.25*g));
+  for(const n in want)want[n].multiply(rest[n].q);
+  want['DEF-footL']=qY(0.26).multiply(rest['DEF-footL'].q);want['DEF-footR']=qY(-0.2).multiply(rest['DEF-footR'].q);
+  const hands={'L':new V3(0.5-0.05*g+0.1*air,hipY+0.22+0.35*g+0.12*air,0.2-0.1*g),'R':new V3(-0.42+0.4*g,hipY+0.12-(hipY-0.05)*g,0.12+0.16*g)};
+  const K=new V3();
+  for(const n of RIG.order){const r=rest[n],bone=R.b[n];if(!bone)continue;
+    const pq=r.parent?W[r.parent]:null,pp=r.parent?P[r.parent]:null;
+    if(n=='DEF-hips')P[n]=new V3(0,hipY-0.015,-0.07-0.04*k);else P[n]=pp?r.lp.clone().applyQuaternion(pq).add(pp):r.p.clone();
+    const s=/^DEF-(thigh|upper_arm)([LR])$/.exec(n);
+    if(s){const leg=s[1]=='thigh',side=s[2],T=(leg?tFoot:hands)[side].clone(),H=P[n];
+      const pole=leg?new V3(side=='L'?0.25:-0.25,0,1):new V3(side=='L'?0.4:-0.4,-1,-0.5);
+      ik2(H,T,leg?L.th:L.ua,leg?L.sh:L.fa,pole,K);
+      want[n]=aimQ(n,H,K);want[leg?'DEF-shin'+side:'DEF-forearm'+side]=aimQ(leg?'DEF-shin'+side:'DEF-forearm'+side,K,T)}
+    W[n]=want[n]||(pq?pq.clone().multiply(r.lq):r.q.clone());
+    bone.quaternion.copy(pq?_q.copy(pq).invert().multiply(W[n]):W[n]);
+    if(n=='DEF-hips')bone.position.copy(pp?P[n].clone().sub(pp).applyQuaternion(_q2.copy(pq).invert()):P[n]);
+    else if(!pq)bone.position.copy(r.lp)}}
+if(THREE.GLTFLoader&&THREE.SkeletonUtils)new THREE.GLTFLoader().load('models/rider.glb',gl=>{try{
+  rigPrep(gl.scene);models.forEach(m=>rigModel(m));
+  rigModel(ghostM,new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:0.38,depthWrite:false,emissive:0x2a4a66}));
+  rigPose(ghostM.rig,0,0,0,0)}catch(e){console.error('rider rig failed',e)}},undefined,e=>console.error('rider model failed to load',e));
 function applyLook(){const o=OUTFITS.find(x=>x.id==prog.outfit)||OUTFITS[0],b=BOARDS.find(x=>x.id==prog.board)||BOARDS[0],M=models[0].mats;
   M.jM.color.setHex(o.jacket);M.jM.metalness=o.metal||0;M.jM.roughness=o.metal?0.32:0.62;M.pM.color.setHex(o.pants);M.hM.color.setHex(o.helmet);M.lens.color.setHex(o.lens);
   if(M.bM.map)M.bM.map.dispose();M.bM.map=boardTex(b);M.bM.color.setHex(0xffffff);M.bM.metalness=b.metal||0.1;M.bM.roughness=b.rough||0.3;M.bM.needsUpdate=true;
@@ -988,6 +1061,10 @@ function pose(P,dt){
   if(P.peak>=0){const k=P.peak/0.8;ry-=k*Math.PI*4;rx+=k*Math.PI*2;M.jM.emissive.setHex(0x442200)}else M.jM.emissive.setHex(P.boosting?0x220800:0);
   if(P.crash>0){rz=Math.sin(P.crash*14)*0.7*(P.crash/1.4);if(P.crash>1)rx+=(1.4-P.crash)*7}
   M.trick.rotation.set(rx,ry,rz);
+  if(M.rig){const R=M.rig,e=Math.min(1,12*dt),air=(P.ground||P.grind)?0:1;
+    R.k+=(((P.ground&&P.inp.jump)?1:P.grab?0.9:air*0.35)-R.k)*e;R.g+=((P.grab?1:0)-R.g)*e;R.air+=(air-R.air)*Math.min(1,6*dt);
+    R.sw+=(((P.ground&&!P.grind)?P.inp.sx:0)-R.sw)*Math.min(1,6*dt);
+    rigPose(R,R.k,R.g,R.air,R.sw);pushTrack(M.track,P);return}
   const crouch=(P.ground&&P.inp.jump)?0.8:(P.grab?0.74:1);
   M.upper.scale.y+=(crouch-M.upper.scale.y)*Math.min(1,14*dt);
   const g=P.grab?1:0,[aL,aR]=M.arms;

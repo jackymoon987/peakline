@@ -25,7 +25,7 @@ jobs:
       - name: Check the app contains the game files
         run: |
           APP=ios/build/dd/Build/Products/Release-iphoneos/Peakline.app
-          for f in index.html vendor/three/build/three.min.js vendor/three/examples/js/postprocessing/UnrealBloomPass.js vendor/fonts/fonts.css tex/rock_face_03_diff.jpg; do
+          for f in index.html models/rider.glb vendor/three/examples/js/loaders/GLTFLoader.js vendor/three/build/three.min.js vendor/three/examples/js/postprocessing/UnrealBloomPass.js vendor/fonts/fonts.css tex/rock_face_03_diff.jpg; do
             test -f "$APP/Web/$f" || { echo "missing in app: Web/$f"; exit 1; }
           done
           echo "game files present"

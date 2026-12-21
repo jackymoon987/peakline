@@ -32,12 +32,13 @@ if out.exists():
 out.mkdir(parents=True)
 (out / 'index.html').write_text(html, encoding='utf-8')
 shutil.copytree(root / 'tex', out / 'tex')
+shutil.copytree(root / 'models', out / 'models')
 shutil.copytree(ios / 'vendor', out / 'vendor')
 # Every local file the page references must exist, or the app hangs on the loading screen.
 refs = set(re.findall(r'(?:src|href)="([^"#:]+)"', html))
 for css in out.rglob('*.css'):
     refs |= {str((css.parent / u).relative_to(out)) for u in re.findall(r'url\(["\']?([^"\')]+)', css.read_text())}
-refs |= set(re.findall(r"['\"](tex/[^'\"]+)['\"]", html))
+refs |= set(re.findall(r"['\"]((?:tex|models)/[^'\"]+)['\"]", html))
 missing = sorted(r for r in refs if '${' not in r and not (out / r).is_file())
 if missing:
     sys.exit('sync-web: missing files referenced by the page: ' + ', '.join(missing))
