@@ -1,6 +1,10 @@
-# Texture credits
+# Texture and lighting credits
 
-Both textures are from [Poly Haven](https://polyhaven.com) and released under CC0 (public domain).
+All from [Poly Haven](https://polyhaven.com), licensed CC0 1.0. Packed by `tools/make-textures.py`.
 
-- `rock_face_03_diff.jpg`: [Rock Face 03](https://polyhaven.com/a/rock_face_03), photography by Dario Barresi, processing by Rico Cilliers. Recompressed.
-- `snow_02_nor.jpg`: [Snow 02](https://polyhaven.com/a/snow_02) normal map (OpenGL), by Rob Tuytel. Resized to 512 px.
+| File | Source |
+|---|---|
+| env.hdr | HDRI "Stierberg Sunrise" by Grzegorz Wronkowski (sun removed, downsized) |
+| rock_face_03_diff.jpg, rock_nr.jpg | "Rock Face 03": Dario Barresi (photography), Rico Cilliers (processing) |
+| snow_nr.jpg | "Snow 02" by Rob Tuytel |
+| detail_h.jpg, detail_r.jpg | "Poly Wool Herringbone": colormass (photography), Rico Cilliers (processing); "Brown Leather" by Rob Tuytel; "Pine Bark" by Dimitrios Savva |
