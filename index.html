@@ -50,12 +50,14 @@ body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--snow);background:#9fc
 #pos small{font-size:22px;opacity:.85}
 #mult{color:var(--sun)}
 #call{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.8);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:min(92vw,720px)}
-#call.hi{top:25%}
+/* on a rail the middle of the screen belongs to the rider: messages go small at the top, the move name under the boost bar */
+#call.hi{top:calc(env(safe-area-inset-top) + 58px);transform:translate(-50%,0)}#call.hi.on{transform:translate(-50%,0)}
+#call.hi b{font-size:19px;display:inline}#call.hi span{font-size:14px;display:inline;margin:0 0 0 8px}
+#meter.rail{bottom:calc(env(safe-area-inset-bottom) + 9px)}#meter.rail .lab{font:18px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink)}#meter.rail.warn .lab{color:var(--sun)}
 #call.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #call b{display:block;font:clamp(24px,4.6vw,42px)/1.05 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink),0 4px 18px rgba(13,42,69,.6)}
 #call span{display:block;margin-top:4px;font:700 19px/1.2 Barlow,sans-serif;color:var(--sun);text-shadow:0 1px 4px rgba(13,42,69,.8)}
 #live{position:fixed;left:50%;top:42%;transform:translateX(-50%);font:28px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink);pointer-events:none}
-#live.low{top:auto;bottom:calc(env(safe-area-inset-bottom) + 58px)}
 #meter{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);width:min(320px,40vw);pointer-events:none;text-align:center}
 #meter .bar{height:12px;border-radius:6px;background:rgba(13,42,69,.5);border:2px solid rgba(255,255,255,.85);overflow:hidden}
 #fill{height:100%;width:0;background:var(--acc);transition:width .15s}
@@ -1398,7 +1400,7 @@ function rnFinish(P){const r=P.rn;P.rn=null;P.rlk=1;P.lnA=0;if(!r.done.length)re
 function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
   let r=P.rn;
   if(!r){if(!(down&&P.meter>=100&&P.crash<=0))return 0;if(left<1.25){if(P.me)callout('Not enough rail','Start a Supernova earlier');return 0}
-    r=P.rn={v:rnPick(sx,sy),t:0,mt:0,pv:-1,pt:0,pd:1,dir:sx<0?1:-1,out:-1,done:[]};if(P.me){blip(520,0.5,'sawtooth',0.08);if(!P.rnT){P.rnT=1;callout('Board off!','Hold Boost · stick changes the move · let go to strap in',1)}}}
+    r=P.rn={v:rnPick(sx,sy),t:0,mt:0,pv:-1,pt:0,pd:1,dir:sx<0?1:-1,out:-1,done:[]};if(P.me){blip(520,0.5,'sawtooth',0.08);if(!P.rnT){P.rnT=1;callout('Board off!','Hold Boost · stick changes the move · let go to strap in')}}}
   r.t+=dt;r.mt+=dt;
   if(jumpUp){if(r.out<0)rnCount(P);rnFinish(P);return 0}
   if(r.out>=0){r.out+=dt;if(r.out>=RNO||left<=0)rnFinish(P);return P.rn?1:0}
@@ -1409,7 +1411,7 @@ function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
   return 1}
 const GRABS=['Indy','Method','Mute','Stalefish','Melon','Tail grab','Nose grab'];
 let callTO=0;
-function callout(t,p,hi){$('call').classList.toggle('hi',!!hi);$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
+function callout(t,p){$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
 function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
 function closeAir(P){
   const yd=((P.yaw%180)+180)%180,yo=Math.min(yd,180-yd),pd=((P.pitch%360)+360)%360,po=Math.min(pd,360-pd);
@@ -1994,7 +1996,7 @@ function pose(P,dt){
   aR.rotation.x+=((g?0.9:0.15)-aR.rotation.x)*Math.min(1,12*dt);aR.rotation.z+=((g?-0.9:0)-aR.rotation.z)*Math.min(1,12*dt);
   pushTrack(M.track,P);
 }
-let rnCam=0;
+let rnCam=0,railCam=0;
 function draw(dt,t){
   for(const P of riders)pose(P,dt);
   if(ghostM.root.visible&&mode!='title')ghostPose(me.time);
@@ -2002,12 +2004,12 @@ function draw(dt,t){
   const P=me,phi=Math.atan(cxd(P.s+(mode=='run'?P.v*0.3:0)));
   const gv=garageView&&mode=='title';
   let cA=mode=='title'?phi+(gv?1.25+Math.sin(t*0.3)*0.45:Math.sin(t*0.12)*0.8):phi+(P.th-phi)*(0.35+0.17*(FEEL[SET.feel]||FEEL.balanced).cam);
-  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;ANIM.forEach(f=>f(t));
+  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;railCam+=((P.grind&&mode!='title'?1:0)-railCam)*(1-Math.exp(-7*dt));ANIM.forEach(f=>f(t));
   const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d+rnCam*0.7;
   const bx=P.x-fx*dist,bs=P.s-Math.cos(cA)*dist;
   tmp.set(bx,Math.max(P.y+(gv?1.5:mode=='title'?3.2:CP_.h)+(P.ground?0:1),H(bx,bs)+(gv?0.9:mode=='title'?2.3:Math.min(2.3,CP_.h-0.6))),-bs);
   tmp.x-=P.x;tmp.y-=P.y;tmp.z+=P.s;
-  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4+rnCam*1.5,fz*CP_.la);
+  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4+rnCam*1.5-railCam*0.85,fz*CP_.la);
   if(!camInit){camPos.copy(tmp);look.copy(lk);camInit=true}
   const tq=avTurn>0.01&&avTurn<0.99?3:1;camPos.lerp(tmp,1-Math.exp(-5*tq*dt));
   look.lerp(lk,1-Math.exp(-8*tq*dt));
@@ -2052,7 +2054,7 @@ function hud(){
     if(P.peak>=0)b.push(P.peak>NOVA*0.8?'Strap in!':NOVAS[P.nvt||0]);if(sp>=180)b.push(sp);if(fl)b.push(fl>1?fl+'× flip':'flip');if(P.grab>0.1)b.push(P.grabName);live=b.join(' · ')}
   else if(P.rn){const f=P.grind,o=f.line?Math.min(f.obs.find(o=>o>P.s)||1e9,f.s1):f.s1;live=P.rn.out>=0?'Strapped in':(o-P.s)/P.v<1.15?'Let go of Boost!':RMOVES[P.rn.v]}
   else if(P.grind)live=P.grind.line?'Chairlift ride':'Rail slide';
-  $('live').classList.toggle('low',!!P.rn);
+  {const g=!!P.grind||!!P.lock,w=live=='Let go of Boost!';$('call').classList.toggle('hi',g);$('meter').classList.toggle('rail',!!P.grind);$('meter').classList.toggle('warn',w);if(P.grind){if(live)$('mlab').textContent=!P.rn&&full?'Boost now for a Supernova':live;live=''}else if(P.lock)live=''}
   if(live!==lastLive){$('live').textContent=live;lastLive=live}
 }
 function sim(dt,playerHuman){human=!!playerHuman;
