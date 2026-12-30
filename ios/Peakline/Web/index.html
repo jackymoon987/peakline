@@ -411,6 +411,9 @@ function genCourse(){
   for(const a of SEC.high||[]){feats=feats.filter(f=>(f.e||f.s1||f.s0+f.L)<a[1]-6||f.s0>a[2]+20||Math.abs(f.d-a[3])>(a[4]+(f.w||1))/2+1);
     feats.push({t:'k',s0:a[1],L:a[2]-a[1],H:a[5],d:a[3],w:a[4],roof:1,hi:1,rp:30},{t:'k',s0:a[2]-66,L:11,H:1.7,d:a[3],w:a[4]-1.6})}
   // ramps up to the chairlift cable
+  const clearFor=(s0,s1,d,w)=>{feats=feats.filter(f=>f.leap||f.hi||(f.s1||f.s0+f.L)<s0||f.s0>s1||Math.abs(f.d-d)>(w+(f.w||1))/2)};
+  for(const a of SEC.leap||[]){const k=feats.find(f=>f.leap);clearFor(a[1]-50,a[4]+4,k.d,12)}
+  for(const a of SEC.liftramp||[]){const d=wAt(a[1])-4;clearFor(a[1]-45,a[1]+20,d,16)}
   for(const a of SEC.liftramp||[])feats.push({t:'k',s0:a[1],L:15,H:5,d:wAt(a[1])-4,w:7,lift:1});
   if(mega)feats.push({t:'k',s0:mega[1]-16,L:16,H:5.6,d:0,w:18,big:1});
   else feats.push({t:'k',s0:LEN-200,L:16,H:5.2,d:0,w:14,big:1});
