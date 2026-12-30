@@ -50,10 +50,12 @@ body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--snow);background:#9fc
 #pos small{font-size:22px;opacity:.85}
 #mult{color:var(--sun)}
 #call{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.8);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:min(92vw,720px)}
+#call.hi{top:25%}
 #call.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #call b{display:block;font:clamp(24px,4.6vw,42px)/1.05 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink),0 4px 18px rgba(13,42,69,.6)}
 #call span{display:block;margin-top:4px;font:700 19px/1.2 Barlow,sans-serif;color:var(--sun);text-shadow:0 1px 4px rgba(13,42,69,.8)}
 #live{position:fixed;left:50%;top:42%;transform:translateX(-50%);font:28px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink);pointer-events:none}
+#live.low{top:auto;bottom:calc(env(safe-area-inset-bottom) + 58px)}
 #meter{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);width:min(320px,40vw);pointer-events:none;text-align:center}
 #meter .bar{height:12px;border-radius:6px;background:rgba(13,42,69,.5);border:2px solid rgba(255,255,255,.85);overflow:hidden}
 #fill{height:100%;width:0;background:var(--acc);transition:width .15s}
@@ -235,7 +237,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
       <div><b>Left thumb</b><br>Ease into a turn to carve: it keeps your speed and fills the meter. Full stick skids: tighter, but slower. In the air: sideways spins, up/down flips.</div>
       <div><b>Jump</b><br>Hold to crouch, release to pop. In the air, hold to grab.</div>
       <div><b>Boost</b><br>Tricks, carves and gold markers fill it. Boost into a rider to knock them down.</div>
-      <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova: hold sideways, up/down or nothing for three moves.</div>
+      <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova. On a rail, hold Boost and use the stick: worm, backspin, handstand, moonwalk. Let go before the rail ends.</div>
       <div><b>Corners</b><br>Orange arrows warn you. Ride high on the bank for grip and speed. Steering help is in Settings.</div>
       <div><b>Campaign</b><br>Climb three peaks. Earn the first star of an event to open the next.</div>
     </div>
@@ -1234,6 +1236,43 @@ function novaBoard(M,n,v){
   M.nova={k,hL,hR};
   // rider space -> body space (the rider stands sideways on the board)
   nvQ.premultiply(nvM).multiply(nvQ0.copy(nvM).invert());B.position.set(p.z,p.y,-p.x).multiplyScalar(k);B.quaternion.identity().slerp(nvQ,k);novaTrail(M,k>0.5)}
+// Rail Supernova poses. Everything is in rider space (x along the rail, y up, z to the toe side): Q/O place the whole body,
+// h.. are bone angles in the body's own space (standing, facing +z, left = +x), B/BQ the board, HL/HR the hands.
+const eQ=(x,y,z,o='YXZ')=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z,o)),mQ=(x,y,z)=>new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+const AX=new V3(1,0,0),AY=new V3(0,1,0),AZ=new V3(0,0,1),neg=v=>v.clone().negate(),RQ={prone:mQ(neg(AZ),AX,neg(AY)),supine:mQ(AZ,AX,AY),inv:mQ(neg(AX),neg(AY),AZ),back:mQ(AZ,AY,neg(AX))};
+function railPose(v,t,dir){
+  const o={hip:new V3(0,0.86,0)},loc=[],S=Math.sin,C=Math.cos;let hw=null;const w=t*Math.PI*2;
+  if(v==0){ // worm: a wave runs down the body from the chest to the feet
+    const f=w*1.7,a=0.62;o.Q=RQ.prone.clone();const hh=0.25+0.16*S(f-1.4);hw=new V3(-0.4,hh,0);
+    o.h=qX(a*S(f-1.1));o.s1=qX(a*S(f-0.7));o.s2=qX(a*S(f-0.3));o.s3=qX(a*S(f)-0.12);o.nk=qX(-0.45);o.hd=qX(-0.75);
+    const fl=0.13+0.26*Math.max(0,S(f-2.7));o.fL=new V3(0.09,0.1,(hh-fl));o.fR=new V3(-0.09,0.1,(hh-fl));o.qL=qX(0.9);o.qR=qX(0.9);
+    const by=0.34+0.1*S(f+0.3);o.B=new V3(0.68,by,0);o.BQ=eQ(0,Math.PI/2,0).multiply(eQ(-0.95,0,0));o.HL=new V3(0.55,by,-0.24);o.HR=new V3(0.55,by,0.24)}
+  else if(v==1){ // backspin: on the back, spinning, the board turning on the feet
+    const a=dir*w*1.25,Y=qY(a);o.Q=Y.clone().multiply(RQ.supine);hw=new V3(-0.22,0.24,0).applyQuaternion(Y);
+    o.h=qX(0.1);o.s1=qX(0.12);o.s2=qX(0.3);o.s3=qX(0.45);o.nk=qX(0.6);o.hd=qX(0.75);const e=0.05*S(w*2.5);
+    o.fL=new V3(0.13,0.9+e,0.66);o.fR=new V3(-0.13,0.9-e,0.66);o.qL=qX(-1.57);o.qR=qX(-1.57);loc.push(['HL',new V3(0.62,1.2,0.12)],['HR',new V3(-0.62,1.2,0.12)]);
+    o.B=hw.clone().add(new V3(0,0.76,0));o.BQ=qY(-a*1.6).multiply(eQ(0.12*S(w*1.3),0,0.12*C(w*1.3)))}
+  else if(v==2){ // one-arm handstand, legs scissoring, board spun in the free hand
+    const y=0.35*S(w*0.5),Y=qY(y);o.Q=Y.clone().multiply(eQ(0,0,0.1+0.05*S(w))).multiply(RQ.inv);hw=new V3(0.1,1.1,0).applyQuaternion(Y);
+    o.h=qX(0.05);o.s1=qX(0);o.s2=qX(-0.08);o.s3=qX(-0.12);o.nk=qX(-0.3);o.hd=qX(-0.45);const c=S(w*1.1);
+    o.fL=new V3(0.3+0.1*c,0.3,0.34*c);o.fR=new V3(-0.3-0.1*c,0.3,-0.34*c);o.qL=qX(0.8);o.qR=qX(0.8);
+    o.HL=new V3(-0.04,0.12,0);o.HR=new V3(0.56,0.92,0.26).applyQuaternion(Y);o.B=o.HR.clone().add(new V3(0,0,0.05).applyQuaternion(Y));o.BQ=Y.clone().multiply(new THREE.Quaternion().setFromAxisAngle(AZ,w*1.5)).multiply(qX(Math.PI/2))}
+  else{ // moonwalk, facing back up the hill, board twirling overhead
+    const f=w*1.25,c=C(f),d=S(f);o.Q=RQ.back.clone();hw=new V3(0,0.87+0.025*C(f*2),0);
+    o.h=qX(0.06).multiply(qY(0.16*c));o.s1=qX(0.02);o.s2=qX(-0.08).multiply(qY(-0.1*c));o.s3=qX(-0.1).multiply(qY(-0.16*c));o.nk=qX(0.08);o.hd=qX(0.12+0.08*C(f*2));
+    const g=k=>Math.max(0,k);o.fL=new V3(0.08,0.15+0.07*g(d),0.27*c);o.fR=new V3(-0.08,0.15+0.07*g(-d),-0.27*c);o.qL=qX(0.75*g(d));o.qR=qX(0.75*g(-d));
+    o.HR=new V3(-0.04,1.84,-0.12);o.B=new V3(-0.04,1.92,-0.12);o.BQ=qY(w*1.8).multiply(eQ(0,0,0.1));loc.push(['HL',new V3(0.44,1.16+0.08*d,0.24*c)])}
+  o.O=hw.sub(o.hip.clone().applyQuaternion(o.Q).multiplyScalar(RIG.S));
+  for(const[n,p]of loc)o[n]=p.applyQuaternion(o.Q).multiplyScalar(RIG.S).add(o.O);return o}
+function mixPose(a,b,f){for(const k in a)a[k].isQuaternion?a[k].slerp(b[k],f):a[k].lerp(b[k],f);return a}
+const smo=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+// Pose the rider and board for a rail Supernova; r = P.rn, or null to put everything back.
+function railNova(M,r){
+  const U=M.upper,B=M.brd;if(!r){if(M.rnv){M.rnv=null;U.position.set(0,0,0);U.quaternion.identity();B.position.set(0,0,0);B.quaternion.identity()}return}
+  let o=railPose(r.v,r.mt,r.dir);if(r.pv>=0&&r.mt<0.22)o=mixPose(railPose(r.pv,r.pt+r.mt,r.pd),o,smo(r.mt/0.22));
+  const k=r.out>=0?smo(1-r.out/RNO):smo(r.t/0.24),iq=o.Q.clone().invert();for(const n of['HL','HR'])o[n].sub(o.O).applyQuaternion(iq).multiplyScalar(1/RIG.S);
+  o.k=k;const put=(ob,p,q)=>{ob.position.set(p.z,p.y,-p.x).multiplyScalar(k);nvQ.copy(q).premultiply(nvM).multiply(nvQ0.copy(nvM).invert());ob.quaternion.identity().slerp(nvQ,k)};
+  put(U,o.O,o.Q);put(B,o.B,o.BQ);M.rnv=o;novaTrail(M,false)}
 // light trail: the sheet swept by the board's two tips
 const NT=16,trailM=new THREE.MeshBasicMaterial({color:new THREE.Color(5,2.3,0.5),vertexColors:true,transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});trailM.userData.ka=1;trailM.opacity=0.3;
 function novaTrail(M,on,fire){let T=M.trail;if(!T){if(!on)return;const g=new THREE.BufferGeometry(),p=new Float32Array(NT*6),c=new Float32Array(NT*6),ix=[];
@@ -1249,7 +1288,7 @@ function ik2(H,T,l1,l2,pole,K){_v.subVectors(T,H);const d=Math.min(Math.max(_v.l
   K.copy(H).addScaledVector(_v,a).addScaledVector(_v2,h)}
 const aimQ=(name,from,to)=>{const r=RIG.rest[name];_v3.copy(YAX).applyQuaternion(r.q);return new THREE.Quaternion().setFromUnitVectors(_v3,_v.subVectors(to,from).normalize()).multiply(r.q)};
 // pose: k = crouch 0..1, g = grab 0..1, air = airborne 0..1, sw = steering -1..1
-function rigPose(R,k,g,air,sw,nova){
+function rigPose(R,k,g,air,sw,nova,rn){
   const nk=nova?nova.k:0;if(nk){k=k*(1-nk)+0.45*nk;g*=1-nk}
   const rest=RIG.rest,L=RIG.L,W={},P={},want={};
   const hipY=0.84-0.2*k-0.08*air-0.1*g,ank=0.16;
@@ -1261,14 +1300,16 @@ function rigPose(R,k,g,air,sw,nova){
   want['DEF-spine003']=qY(0.5+0.16*sw-0.3*g).multiply(qX(0.22+0.1*k+0.35*g));
   want['DEF-neck']=qY(0.8).multiply(qX(0.05));
   want['DEF-head']=qY(1.15-0.1*g).multiply(qX(-0.12+0.25*g));
+  const rk=rn?rn.k:0;if(rk){for(const[n,q]of[['hips','h'],['spine001','s1'],['spine002','s2'],['spine003','s3'],['neck','nk'],['head','hd']])want['DEF-'+n].slerp(rn[q],rk);tFoot.L.lerp(rn.fL,rk);tFoot.R.lerp(rn.fR,rk)}
   for(const n in want)want[n].multiply(rest[n].q);
   want['DEF-footL']=qY(0.26).multiply(rest['DEF-footL'].q);want['DEF-footR']=qY(-0.2).multiply(rest['DEF-footR'].q);
   const hands={'L':new V3(0.5-0.05*g+0.1*air,hipY+0.22+0.35*g+0.12*air,0.2-0.1*g),'R':new V3(-0.42+0.4*g,hipY+0.12-(hipY-0.05)*g,0.12+0.16*g)};
   if(nk){const bend=1-Math.abs(nk*2-1);hands.L.lerp(nova.hL,nk);hands.R.lerp(nova.hR,nk);hands.L.y-=0.3*bend;hands.R.y-=0.3*bend}
+  if(rk){hands.L.lerp(rn.HL,rk);hands.R.lerp(rn.HR,rk);want['DEF-footL'].slerp(rn.qL.clone().multiply(rest['DEF-footL'].q),rk);want['DEF-footR'].slerp(rn.qR.clone().multiply(rest['DEF-footR'].q),rk)}
   const K=new V3();
   for(const n of RIG.order){const r=rest[n],bone=R.b[n];if(!bone)continue;
     const pq=r.parent?W[r.parent]:null,pp=r.parent?P[r.parent]:null;
-    if(n=='DEF-hips')P[n]=new V3(0,hipY-0.015,-0.07-0.04*k);else P[n]=pp?r.lp.clone().applyQuaternion(pq).add(pp):r.p.clone();
+    if(n=='DEF-hips'){P[n]=new V3(0,hipY-0.015,-0.07-0.04*k);if(rk)P[n].lerp(rn.hip,rk)}else P[n]=pp?r.lp.clone().applyQuaternion(pq).add(pp):r.p.clone();
     const s=/^DEF-(thigh|upper_arm)([LR])$/.exec(n);
     if(s){const leg=s[1]=='thigh',side=s[2],T=(leg?tFoot:hands)[side].clone(),H=P[n];
       const pole=leg?new V3(side=='L'?0.25:-0.25,0,1):new V3(side=='L'?0.4:-0.4,-1,-0.5);
@@ -1345,9 +1386,30 @@ function updAudio(P){if(!AC)return;const t=AC.currentTime,play=!(mode=='pause'||
 /* ---------- tricks ---------- */
 // Supernova: the board comes off for NOVA seconds. Stick sideways = Orbit, stick up/down = Sky toss, no stick = Halo.
 const NOVA=1.05,NOVAS=['Halo','Orbit','Sky toss'];
+// On a rail or cable: tap Boost for one move, hold it to keep going, and the stick picks the move.
+// Let go (or jump) to strap back in. Still holding when the rail ends or a chair arrives: wipeout.
+const RNM=1,RNO=0.28,RMOVES=['The worm','Backspin','Handstand','Moonwalk'];
+const rnPick=(sx,sy)=>Math.abs(sx)>0.4&&Math.abs(sx)>=Math.abs(sy)?1:sy>0.4?2:sy<-0.4?3:0;
+function rnCount(P){const r=P.rn;if(r.mt<RNM*0.4)return;const nw=!r.done.includes(r.v);if(nw){r.done.push(r.v);P.names.push(RMOVES[r.v])}P.pend+=nw?1000:400;if(P.me)blip(nw?880:700,0.15)}
+function rnFinish(P){const r=P.rn;P.rn=null;P.rlk=1;P.lnA=0;if(!r.done.length)return; // nothing finished: keep the fire
+  P.names.unshift('SUPERNOVA');P.pend+=2000;if(r.done.length>3){P.names.push('Full show');P.pend+=3000}
+  P.meter=0;P.dbl=P.fire>0?1:0;P.fire=0;if(P.me){blip(880,0.3);setTimeout(()=>blip(1320,0.4),120);hap('hit')}}
+// returns 1 while the board is off, 2 if the rider ran out of rail
+function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
+  let r=P.rn;
+  if(!r){if(!(down&&P.meter>=100&&P.crash<=0))return 0;if(left<1.25){if(P.me)callout('Not enough rail','Start a Supernova earlier');return 0}
+    r=P.rn={v:rnPick(sx,sy),t:0,mt:0,pv:-1,pt:0,pd:1,dir:sx<0?1:-1,out:-1,done:[]};if(P.me){blip(520,0.5,'sawtooth',0.08);if(!P.rnT){P.rnT=1;callout('Board off!','Hold Boost · stick changes the move · let go to strap in',1)}}}
+  r.t+=dt;r.mt+=dt;
+  if(jumpUp){if(r.out<0)rnCount(P);rnFinish(P);return 0}
+  if(r.out>=0){r.out+=dt;if(r.out>=RNO||left<=0)rnFinish(P);return P.rn?1:0}
+  if(left<=0)return 2;
+  const v=rnPick(sx,sy);
+  if(!B&&(r.mt>=RNM*0.95||r.done.length||left<RNO+0.35)){rnCount(P);r.out=0}
+  else if(B&&v!=r.v&&r.mt>0.4||r.mt>=RNM&&B){rnCount(P);if(v!=r.v){r.pv=r.v;r.pt=r.mt+(r.off||0);r.pd=r.dir;r.off=0;r.v=v;r.dir=sx<0?1:-1;r.mt=0}else{r.mt=0;r.off=(r.off||0)+RNM;r.pv=-1}}
+  return 1}
 const GRABS=['Indy','Method','Mute','Stalefish','Melon','Tail grab','Nose grab'];
 let callTO=0;
-function callout(t,p){$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
+function callout(t,p,hi){$('call').classList.toggle('hi',!!hi);$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
 function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
 function closeAir(P){
   const yd=((P.yaw%180)+180)%180,yo=Math.min(yd,180-yd),pd=((P.pitch%360)+360)%360,po=Math.min(pd,360-pd);
@@ -1367,7 +1429,7 @@ function bankTricks(P){
   P.mult=Math.min(9,P.mult+1);P.last=P.time;P.names=[];P.pend=0;
 }
 function crash(P,why){
-  P.falls=(P.falls||0)+1;P.crash=1.4;P.v*=0.3;P.lineT=0;P.lock=null;P.mult=1;P.names=[];P.pend=0;P.meter=P.fire>0?35:Math.max(0,P.meter-15);P.fire=0;P.dbl=0;P.peak=-1;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.grab=0;P.grind=null;
+  P.falls=(P.falls||0)+1;P.crash=1.4;P.v*=0.3;P.lineT=0;P.lock=null;P.mult=1;P.names=[];P.pend=0;P.meter=P.fire>0?35:Math.max(0,P.meter-15);P.fire=0;P.dbl=0;P.peak=-1;P.rn=null;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.grab=0;P.grind=null;
   burst(P,30);
   if(P.me){hap('crash');callout(why||'Wipeout','Combo lost');blip(120,0.35,'sawtooth',0.15)}
 }
@@ -1402,14 +1464,18 @@ function step(P,dt){
   const Q=shp(P.s),qw=Q.w,qp=Q.p,qe=edgeAt(Q,P.x-cx(P.s)),qs=Q.p||Q.o||Q.r;
   const ok=P.crash<=0;
   P.boosting=false;
-  if(P.meter>=100&&!(P.fire>0)&&ok&&!P.done){P.fire=FIRE;if(P.me){callout('On fire!','Double points, more speed. Boost in the air for a Supernova');hap('hit');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,0.2,'sawtooth',0.06),i*70))}}
-  if(P.fire>0){P.fire-=dt*(B&&(P.ground||P.grind)?2.4:1);if(P.fire<=0&&!(P.peak>=0)){P.fire=0;P.meter=Math.min(P.meter,25)}
+  if(P.meter>=100&&!(P.fire>0)&&ok&&!P.done){P.fire=FIRE;if(P.me){callout('On fire!','Double points, more speed. Boost in the air or on a rail for a Supernova');hap('hit');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,0.2,'sawtooth',0.06),i*70))}}
+  if(P.fire>0){if(!P.grind)P.fire-=dt*(B&&P.ground?2.4:1); // the fire holds while you are on a rail
+    if(P.fire<=0&&!(P.peak>=0)){P.fire=0;P.meter=Math.min(P.meter,25)}
     if(Math.abs(P.s-me.s)<60&&Math.random()<60*dt)ember(P.x+(Math.random()-.5)*0.5,P.y+0.15+Math.random()*0.5,-P.s+Math.cos(P.th)*0.6,(Math.random()-.5)*2+Math.sin(P.th)*P.v*0.5,1+Math.random()*2,(Math.random()-.5)*2-Math.cos(P.th)*P.v*0.5)}
-  if(B&&P.meter>0&&ok&&!(!P.ground&&!P.grind&&P.meter>=100)){P.v+=12*dt;if(!(P.fire>0))P.meter=Math.max(0,P.meter-26*dt);P.boosting=true}
+  if(P.grind&&ok&&!(P.fire>0)&&!P.rn)P.meter=Math.min(100,P.meter+12*dt);
+  if(B&&P.meter>0&&ok&&!((!P.ground||P.grind)&&P.meter>=100)&&!P.rn){P.v+=12*dt;if(!(P.fire>0))P.meter=Math.max(0,P.meter-26*dt);P.boosting=true}
   if(P.grind&&P.grind.line){
     const f=P.grind,q0=P.s,mx=(lineX(f,P.s+1)-lineX(f,P.s-1))/2,my=(lineY(f,P.s+1)-lineY(f,P.s-1))/2;
     P.v=clamp(P.v+(G*-my*0.7-0.0056*P.v*P.v)*dt,12,50);P.th=Math.atan(mx);P.s+=P.v*Math.cos(P.th)*dt;P.x+=(lineX(f,P.s)-P.x)*Math.min(1,16*dt);P.y=lineY(f,P.s)+0.05;P.vy=0;
     P.grindT+=dt;P.lineT=(P.lineT||0)+dt;P.pend+=160*dt;
+    const nx=f.obs.find(o=>o-0.5>q0),rs=rnStep(P,dt,(Math.min(nx===undefined?1e9:nx-0.5,f.s1-1)-P.s)/P.v,sx,sy,B,boostDown,jumpUp);
+    if(rs){if(rs==2){crash(P,'Not strapped in');P.v=Math.max(P.v,13);offLine(P,2)}return stepEnd(P)}
     const ob=f.obs.find(o=>q0<o-0.5&&P.s>=o-0.5),tw=Math.sign(f.pair.o-f.o)==Math.sign(sx);
     if(ob!==undefined){P.v*=0.72;P.names=[];P.pend=0;P.mult=1;P.lineT=0;offLine(P,2);if(P.me){crunch(0.5);callout('Hit a chair','Hop the orange chairs')}}
     else if(jumpUp){P.charge=0;if(Math.abs(sx)>0.35){if(tw&&aimLine(P,f.pair,0.64)){P.names.push('Cable switch');P.pend+=400}else offLine(P,7)}else if(!aimLine(P,f,0.6))offLine(P,6);if(P.me)blip(300,0.08,'sine',0.1)}
@@ -1421,8 +1487,10 @@ function step(P,dt){
     P.v=clamp(P.v+(G*-sl*0.7-0.003*P.v*P.v)*dt,10,50);
     P.s+=P.v*Math.cos(phi)*dt;P.th=phi;P.x+=(cx(P.s)+f.d-P.x)*Math.min(1,12*dt);P.y=railY(f,P.s);P.vy=0;
     P.grindT+=dt;P.pend+=160*dt;
+    const rs=rnStep(P,dt,(f.s1-P.s)/P.v,sx,sy,B,boostDown,jumpUp);if(rs){if(rs==2)crash(P,'Not strapped in');return stepEnd(P)}
+    if(Math.abs(sx)<0.3)P.rlk=0;
     let leave=0;
-    if(jumpUp)leave=6;else if(P.s>=f.s1)leave=1.5;else if(Math.abs(sx)>0.85&&P.grindT>0.3){leave=3;P.th+=Math.sign(sx)*0.35}
+    if(jumpUp)leave=6;else if(P.s>=f.s1)leave=1.5;else if(Math.abs(sx)>0.85&&P.grindT>0.3&&!P.rlk){leave=3;P.th+=Math.sign(sx)*0.35}
     if(leave){P.names.push(P.grindT>1.2?'Long rail slide':'Rail slide');P.grind=null;P.ground=false;P.vy=leave;startAir(P)}
   }else if(P.ground){
     let a=P.th-phi,ref=0,d=P.x-cx(P.s),over=Math.abs(d)-qw;const ic=CP.ice?iceAt(P.s,d):0,C=cutNear(P.x,P.s);
@@ -1470,7 +1538,7 @@ function step(P,dt){
     if(!P.ground&&LT&&ok)for(const f of kicks)if(f.lift&&P.s>f.e-(popped?9:2.5)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1){
       const L=lines.find(l=>l.o<0&&P.s+20>l.s0&&P.s+20<l.s1);if(L&&P.v>18.5&&aimLine(P,L,1.05)){if(P.me)blip(440,0.3,'sawtooth',0.05)}else if(P.me)callout('Too slow','Hit the ramp faster to reach the cable');break}
     if(P.ground){
-      for(const f of rails){if(P.s<f.s0||P.s>f.s0+3)continue;if(Math.abs(P.x-(cx(P.s)+f.d))<0.8&&ok){P.grind=f;P.grindT=0;if(P.me)blip(1400,0.08,'square',0.05)}}
+      for(const f of rails){if(P.s<f.s0||P.s>f.s0+3)continue;if(Math.abs(P.x-(cx(P.s)+f.d))<0.8&&ok){P.grind=f;P.grindT=0;P.rlk=0;if(P.me)blip(1400,0.08,'square',0.05)}}
       if(P.mult>1&&P.time-P.last>4)P.mult=1;
       // carve spray
       if(Math.abs(P.s-me.s)<70){const S=P.sk||0,c=P.cv>0?Math.min(1,Math.abs(P.ed)*1.4):0,D=CP.wild?1:0,k=clamp(P.v/24,0,1.3),rate=60*dt*k*(P.me?1:0.35)*(S*15+c*4.5+D*2.2+0.5+(P.crash>0?8:0))*(lowFX?0.4:1);let n=Math.floor(rate)+(Math.random()<rate%1?1:0);
@@ -1510,7 +1578,7 @@ function step(P,dt){
     if(P.vy<=0&&!landed)for(const f of rails){if(P.s<f.s0||P.s>f.s1-1)continue;const rx=cx(P.s)+f.d,ry=railY(f,P.s);
       if(Math.abs(P.x-rx)<0.9&&P.y<=ry+0.25&&P.y>=ry-0.7){
         if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;
-        if(closeAir(P)){P.grind=f;P.grindT=0;P.ground=true;P.y=ry;if(P.me)blip(1400,0.08,'square',0.05)}else crash(P);
+        if(closeAir(P)){P.grind=f;P.grindT=0;P.rlk=0;P.ground=true;P.y=ry;if(P.me)blip(1400,0.08,'square',0.05)}else crash(P);
         landed=true;break}}
     if(!landed&&P.y<=gh){
       if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;
@@ -1524,6 +1592,9 @@ function step(P,dt){
   // over the side of a ridge or bridge
   if(qe>0.3&&P.y<base(P.s)-9&&!P.done){P.x=cx(P.s)+Math.sign(P.x-cx(P.s))*Math.max(0,qw-4);P.y=H(P.x,P.s);P.vy=0;P.th=phi;P.v=9;P.ground=true;P.peak=-1;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;burst(P,24);if(P.me){hap('crash');callout('Over the edge','Back on the ridge')}}
   treeHit(P);
+  stepEnd(P);
+}
+function stepEnd(P){
   if(!P.done&&P.s>=LEN&&(mode=='run'||mode=='done')){P.done=true;P.fin=P.time;if(P.ground&&!P.grind)bankTricks(P);if(P.me)onFinish()}
 }
 
@@ -1615,7 +1686,7 @@ function aiThink(P,dt){
   if(msk('ridge',P.s+25)>0.3||inSec('bridge',P.s,45))td=clamp(td,-3.5,3.5);
   td=clamp(td,-wAt(P.s)-3,wAt(P.s)+3);
   I.sy=0;I.jump=false;I.boost=false;
-  if(P.grind){I.sx=0;if(P.grind.line){const o=P.grind.obs.find(o=>o>P.s);if(o&&hash(o|0,P.i+7)>0.12+A.risk*0.2){const g=o-P.s;I.jump=g<P.v*0.5&&g>P.v*0.32}}}
+  if(P.grind){I.sx=0;if(P.meter>=100&&!P.rn&&P.grindT>0.25){const f=P.grind,o=f.line?f.obs.find(o=>o>P.s)||f.s1:f.s1;if((o-P.s)/P.v>1.7){I.boost=!P.pB;const m=Math.floor(hash(P.s|0,P.i)*4);I.sx=m==1?1:0;I.sy=m==2?1:m==3?-1:0}}if(P.grind.line){const o=P.grind.obs.find(o=>o>P.s);if(o&&hash(o|0,P.i+7)>0.12+A.risk*0.2){const g=o-P.s;I.jump=g<P.v*0.5&&g>P.v*0.32}}}
   else if(P.ground){
     const L=12+P.v*0.35,px=P.x+Math.sin(P.th+P.dr+P.om*0.07)*L,sl=P.s+L*Math.cos(P.th);let tx=cx(sl)+td;
     cuts.forEach((c,ci)=>{if(c.leap&&P.s>c.lip+20&&Math.abs(P.x-xsc(c,P.s))>22)A.cut[ci]=false;if(c.leap&&A.cut[ci]&&P.s>c.sa-55&&P.s<c.lip&&P.v<31&&P.meter>0)I.boost=true;if(A.cut[ci]&&P.s>c.sa-70&&P.s<c.sb)tx=sl<c.sa?c.x0:sl<=c.sb?xsc(c,sl):cx(sl)+c.sg*(wAt(sl)-4)});
@@ -1908,14 +1979,14 @@ function pose(P,dt){
   M.tilt.rotation.z+=(((P.ground&&!P.grind)?-clamp((P.om*0.55*P.v/29+P.ed*0.6)*0.68*Math.min(1,P.v/16),-0.76,0.76):0)-M.tilt.rotation.z)*(1-Math.exp(-22*dt));
   P.vyaw-=P.vyaw*Math.min(1,9*dt);
   const sw=P.dr*1.7;let ry=-(P.yaw+P.vyaw)*DEG-sw,rx=P.pitch*DEG,rz=0;
-  if(P.peak>=0){const k=P.peak/NOVA,e=k*k*(3-2*k);if(P.nvt==0)ry-=e*Math.PI*4;else if(P.nvt==1)ry+=e*Math.PI*2;else rx+=e*Math.PI*2;M.jM.emissive.setHex(0x331a00)}else M.jM.emissive.setHex(P.fire>0?0x2a0e00:P.boosting?0x220800:0);
+  if(P.peak>=0){const k=P.peak/NOVA,e=k*k*(3-2*k);if(P.nvt==0)ry-=e*Math.PI*4;else if(P.nvt==1)ry+=e*Math.PI*2;else rx+=e*Math.PI*2;M.jM.emissive.setHex(0x331a00)}else M.jM.emissive.setHex(P.rn?0x331a00:P.fire>0?0x2a0e00:P.boosting?0x220800:0);
   if(P.crash>0){rz=Math.sin(P.crash*14)*0.7*(P.crash/1.4);if(P.crash>1)rx+=(1.4-P.crash)*7}
   M.trick.rotation.set(rx,ry,rz);
-  M.fire=P.fire>0&&mode!='title';const nv=P.peak>=0?P.peak/NOVA:-1;novaBoard(M,nv,P.nvt||0);
+  M.fire=P.fire>0&&mode!='title';const nv=P.peak>=0?P.peak/NOVA:-1;if(P.rn&&P.grind)railNova(M,P.rn);else{if(M.rnv)railNova(M,null);novaBoard(M,nv,P.nvt||0)}
   if(M.rig){const R=M.rig,e=Math.min(1,12*dt),air=(P.ground||P.grind)?0:1;
     R.k+=(((P.ground&&P.inp.jump)?1:P.grab?0.9:air?0.35:P.grind?0:Math.min(0.6,Math.abs(P.ed)*0.42+P.sk*0.2))-R.k)*e;R.g+=((P.grab?1:0)-R.g)*e;R.air+=(air-R.air)*Math.min(1,6*dt);
     R.sw+=(((P.ground&&!P.grind)?clamp(P.ed*1.25+P.edv*0.05,-1.4,1.4):0)-R.sw)*(1-Math.exp(-16*dt));
-    rigPose(R,R.k,R.g,R.air,R.sw,M.nova);pushTrack(M.track,P);return}
+    rigPose(R,R.k,R.g,R.air,R.sw,M.nova,M.rnv);pushTrack(M.track,P);return}
   const crouch=(P.ground&&P.inp.jump)?0.8:(P.grab?0.74:1);
   M.upper.scale.y+=(crouch-M.upper.scale.y)*Math.min(1,14*dt);
   const g=P.grab?1:0,[aL,aR]=M.arms;
@@ -1923,6 +1994,7 @@ function pose(P,dt){
   aR.rotation.x+=((g?0.9:0.15)-aR.rotation.x)*Math.min(1,12*dt);aR.rotation.z+=((g?-0.9:0)-aR.rotation.z)*Math.min(1,12*dt);
   pushTrack(M.track,P);
 }
+let rnCam=0;
 function draw(dt,t){
   for(const P of riders)pose(P,dt);
   if(ghostM.root.visible&&mode!='title')ghostPose(me.time);
@@ -1930,12 +2002,12 @@ function draw(dt,t){
   const P=me,phi=Math.atan(cxd(P.s+(mode=='run'?P.v*0.3:0)));
   const gv=garageView&&mode=='title';
   let cA=mode=='title'?phi+(gv?1.25+Math.sin(t*0.3)*0.45:Math.sin(t*0.12)*0.8):phi+(P.th-phi)*(0.35+0.17*(FEEL[SET.feel]||FEEL.balanced).cam);
-  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;ANIM.forEach(f=>f(t));
-  const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d;
+  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;ANIM.forEach(f=>f(t));
+  const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d+rnCam*0.7;
   const bx=P.x-fx*dist,bs=P.s-Math.cos(cA)*dist;
   tmp.set(bx,Math.max(P.y+(gv?1.5:mode=='title'?3.2:CP_.h)+(P.ground?0:1),H(bx,bs)+(gv?0.9:mode=='title'?2.3:Math.min(2.3,CP_.h-0.6))),-bs);
   tmp.x-=P.x;tmp.y-=P.y;tmp.z+=P.s;
-  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4,fz*CP_.la);
+  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4+rnCam*1.5,fz*CP_.la);
   if(!camInit){camPos.copy(tmp);look.copy(lk);camInit=true}
   const tq=avTurn>0.01&&avTurn<0.99?3:1;camPos.lerp(tmp,1-Math.exp(-5*tq*dt));
   look.lerp(lk,1-Math.exp(-8*tq*dt));
@@ -1966,7 +2038,7 @@ function hud(){
   $('score').textContent=P.score.toLocaleString();$('mult').textContent='×'+P.mult+' combo';
   const fr=P.fire>0;$('fill').style.width=(fr?P.fire/FIRE*100:P.meter)+'%';
   const full=P.meter>=100;$('meter').classList.toggle('fire',fr);$('fireFx').classList.toggle('on',fr);$('meter').classList.toggle('peak',full);$('boost').classList.toggle('peak',full);
-  $('mlab').textContent=full?'On fire: Boost in the air for a Supernova':'Boost';
+  $('mlab').textContent=P.rn?'Hold for more · let go to strap in':full?(P.grind?'On fire: Boost now for a Supernova':'On fire: Boost in the air or on a rail'):'Boost';
   if(chase()){const g=Math.max(0,P.s-AV.s),el=$('pos');el.innerHTML=Math.round(g)+'<small> m</small>';el.className=g<45&&!P.done?'behind':'';$('delta').textContent=P.done&&!P.caught?'You outran it':g<45?'Right behind you!':'Avalanche behind you';$('dotG').style.display='';$('dotG').style.left=clamp(AV.s/LEN*100,0,100)+'%'}
   else if(gmode=='camp'&&solo()){const el=$('pos'),g=ev.goals[0],g2=ev.goals[1],tk=ev.type=='trick',v=tk?P.score:P.time,ok=tk?v>=g[1]:v<=g[1],G=tk?(ok?g2:g):(v<=g2[1]?g2:g);
     el.innerHTML=tk?G[1].toLocaleString()+'<small> to beat</small>':fmt(Math.max(0,G[1]-v))+'<small> left</small>';el.className=tk?(ok?'ahead':''):(ok?'':'behind');$('delta').textContent=tk?(ok?'First star earned':'First star'):(ok?'Beat '+fmt(G[1]):'Out of time')}
@@ -1978,7 +2050,9 @@ function hud(){
   let live='';
   if(!P.ground&&!P.grind&&P.crash<=0){const sp=Math.round(Math.abs(P.yaw)/180)*180,fl=Math.round(Math.abs(P.pitch)/360),b=[];
     if(P.peak>=0)b.push(P.peak>NOVA*0.8?'Strap in!':NOVAS[P.nvt||0]);if(sp>=180)b.push(sp);if(fl)b.push(fl>1?fl+'× flip':'flip');if(P.grab>0.1)b.push(P.grabName);live=b.join(' · ')}
-  else if(P.grind)live='Rail slide';
+  else if(P.rn){const f=P.grind,o=f.line?Math.min(f.obs.find(o=>o>P.s)||1e9,f.s1):f.s1;live=P.rn.out>=0?'Strapped in':(o-P.s)/P.v<1.15?'Let go of Boost!':RMOVES[P.rn.v]}
+  else if(P.grind)live=P.grind.line?'Chairlift ride':'Rail slide';
+  $('live').classList.toggle('low',!!P.rn);
   if(live!==lastLive){$('live').textContent=live;lastLive=live}
 }
 function sim(dt,playerHuman){human=!!playerHuman;
