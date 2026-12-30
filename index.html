@@ -239,7 +239,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
       <div><b>Left thumb</b><br>Ease into a turn to carve: it keeps your speed and fills the meter. Full stick skids: tighter, but slower. In the air: sideways spins, up/down flips.</div>
       <div><b>Jump</b><br>Hold to crouch, release to pop. In the air, hold to grab.</div>
       <div><b>Boost</b><br>Tricks, carves and gold markers fill it. Boost into a rider to knock them down.</div>
-      <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova. On a rail, hold Boost and use the stick: worm, backspin, handstand, moonwalk. Let go before the rail ends.</div>
+      <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova. On a rail, hold Boost and use the stick: worm, backspin, handstand, moonwalk. Let go before you land or reach a chair.</div>
       <div><b>Corners</b><br>Orange arrows warn you. Ride high on the bank for grip and speed. Steering help is in Settings.</div>
       <div><b>Campaign</b><br>Climb three peaks. Earn the first star of an event to open the next.</div>
     </div>
@@ -1392,27 +1392,31 @@ const NOVA=1.05,NOVAS=['Halo','Orbit','Sky toss'];
 // Let go (or jump) to strap back in. Still holding when the rail ends or a chair arrives: wipeout.
 const RNM=1,RNO=0.28,RMOVES=['The worm','Backspin','Handstand','Moonwalk'];
 const rnPick=(sx,sy)=>Math.abs(sx)>0.4&&Math.abs(sx)>=Math.abs(sy)?1:sy>0.4?2:sy<-0.4?3:0;
-function rnCount(P){const r=P.rn;if(r.mt<RNM*0.4)return;const nw=!r.done.includes(r.v);if(nw){r.done.push(r.v);P.names.push(RMOVES[r.v])}P.pend+=nw?1000:400;if(P.me)blip(nw?880:700,0.15)}
-function rnFinish(P){const r=P.rn;P.rn=null;P.rlk=1;P.lnA=0;if(!r.done.length)return; // nothing finished: keep the fire
+function rnCount(P){const r=P.rn;if(r.mt<RNM*(r.done.length?0.4:0.25))return;const nw=!r.done.includes(r.v);if(nw){r.done.push(r.v);P.names.push(RMOVES[r.v])}P.pend+=nw?1000:400;if(P.me)blip(nw?880:700,0.15)}
+function rnFinish(P){const r=P.rn;P.rn=null;P.rlk=1;P.lnA=0;P.stk=1;if(!r.done.length)return; // nothing finished: keep the fire
   P.names.unshift('SUPERNOVA');P.pend+=2000;if(r.done.length>3){P.names.push('Full show');P.pend+=3000}
   P.meter=0;P.dbl=P.fire>0?1:0;P.fire=0;if(P.me){blip(880,0.3);setTimeout(()=>blip(1320,0.4),120);hap('hit')}}
-// returns 1 while the board is off, 2 if the rider ran out of rail
+// Starts anywhere on a rail with a full bar: a press, or Boost already held on the way in (that gives one safe, automatic move).
+// Off the end of the rail the move carries on in the air (left = time to landing). Returns 1 while the board is off, 2 on hitting a chair.
+const rnNew=(sx,sy,auto)=>({v:rnPick(sx,sy),t:0,mt:0,pv:-1,pt:0,pd:1,dir:sx<0?1:-1,out:-1,done:[],auto});
+function rnStart(P,r){P.rn=r;if(P.me){blip(520,0.5,'sawtooth',0.08);if(!P.rnT){P.rnT=1;callout('Board off!','Hold Boost · stick changes the move · let go to strap in')}}return r}
+// an air Supernova that comes down on a rail carries on as a rail one
+function rnSwap(P,sx,sy){P.peak=-1;P.yaw=P.pitch=0;rnStart(P,rnNew(sx,sy,true))}
 function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
   let r=P.rn;
-  if(!r){if(!(down&&P.meter>=100&&P.crash<=0))return 0;if(left<1.25){if(P.me)callout('Not enough rail','Start a Supernova earlier');return 0}
-    r=P.rn={v:rnPick(sx,sy),t:0,mt:0,pv:-1,pt:0,pd:1,dir:sx<0?1:-1,out:-1,done:[]};if(P.me){blip(520,0.5,'sawtooth',0.08);if(!P.rnT){P.rnT=1;callout('Board off!','Hold Boost · stick changes the move · let go to strap in')}}}
-  r.t+=dt;r.mt+=dt;
+  if(!r){if(!B||P.crash>0)return 0;if(P.meter<100){if(down&&P.me)P.rnMsg=1.3;return 0}if(left<0.75)return 0;r=rnStart(P,rnNew(sx,sy,!down))}
+  r.t+=dt;r.mt+=dt;if(!B)r.rel=1;else if(r.rel&&down){r.auto=false;r.rel=0}const hold=B&&!r.auto;
   if(jumpUp){if(r.out<0)rnCount(P);rnFinish(P);return 0}
   if(r.out>=0){r.out+=dt;if(r.out>=RNO||left<=0)rnFinish(P);return P.rn?1:0}
   if(left<=0)return 2;
   const v=rnPick(sx,sy);
-  if(!B&&(r.mt>=RNM*0.95||r.done.length||left<RNO+0.35)){rnCount(P);r.out=0}
-  else if(B&&v!=r.v&&r.mt>0.4||r.mt>=RNM&&B){rnCount(P);if(v!=r.v){r.pv=r.v;r.pt=r.mt+(r.off||0);r.pd=r.dir;r.off=0;r.v=v;r.dir=sx<0?1:-1;r.mt=0}else{r.mt=0;r.off=(r.off||0)+RNM;r.pv=-1}}
+  if(!hold&&(r.mt>=RNM*0.95||r.done.length||left<RNO+0.3)){rnCount(P);r.out=0}
+  else if(hold&&(v!=r.v&&r.mt>0.4||r.mt>=RNM)){rnCount(P);if(v!=r.v){r.pv=r.v;r.pt=r.mt+(r.off||0);r.pd=r.dir;r.off=0;r.v=v;r.dir=sx<0?1:-1;r.mt=0}else{r.mt=0;r.off=(r.off||0)+RNM;r.pv=-1}}
   return 1}
 const GRABS=['Indy','Method','Mute','Stalefish','Melon','Tail grab','Nose grab'];
 let callTO=0;
 function callout(t,p){$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
-function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
+function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.rnA=0;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
 function closeAir(P){
   const yd=((P.yaw%180)+180)%180,yo=Math.min(yd,180-yd),pd=((P.pitch%360)+360)%360,po=Math.min(pd,360-pd);
   if(P.peak>=0||yo>40||po>55)return false;
@@ -1457,7 +1461,7 @@ function offLine(P,vy){if(P.lineT>1.2){P.names.push(P.lineT>5?'Long chairlift ri
   P.grind=null;P.ground=false;startAir(P);P.vy=vy;P.th=clamp(Math.atan2(x-P.x,ds),-1.2,1.2)}
 function step(P,dt){
   const I=P.inp;
-  P.time+=dt;
+  P.time+=dt;if(P.rnMsg>0)P.rnMsg-=dt;
   const phi=Math.atan(cxd(P.s)),sx=P.done?0:I.sx,sy=P.done?0:I.sy,J=P.done?false:I.jump,B=P.done?false:I.boost;
   const jumpUp=!J&&P.pJ,boostDown=B&&!P.pB;P.pJ=J;P.pB=B;
   const sl=base(P.s+0.5)-base(P.s-0.5);
@@ -1476,8 +1480,8 @@ function step(P,dt){
     const f=P.grind,q0=P.s,mx=(lineX(f,P.s+1)-lineX(f,P.s-1))/2,my=(lineY(f,P.s+1)-lineY(f,P.s-1))/2;
     P.v=clamp(P.v+(G*-my*0.7-0.0056*P.v*P.v)*dt,12,50);P.th=Math.atan(mx);P.s+=P.v*Math.cos(P.th)*dt;P.x+=(lineX(f,P.s)-P.x)*Math.min(1,16*dt);P.y=lineY(f,P.s)+0.05;P.vy=0;
     P.grindT+=dt;P.lineT=(P.lineT||0)+dt;P.pend+=160*dt;
-    const nx=f.obs.find(o=>o-0.5>q0),rs=rnStep(P,dt,(Math.min(nx===undefined?1e9:nx-0.5,f.s1-1)-P.s)/P.v,sx,sy,B,boostDown,jumpUp);
-    if(rs){if(rs==2){crash(P,'Not strapped in');P.v=Math.max(P.v,13);offLine(P,2)}return stepEnd(P)}
+    const nx=f.obs.find(o=>o-0.5>q0),rs=rnStep(P,dt,nx===undefined?9:(nx-0.5-P.s)/P.v,sx,sy,B,boostDown,jumpUp);
+    if(rs){if(rs==2){crash(P,'Not strapped in');P.v=Math.max(P.v,13);offLine(P,2)}else if(P.s>=f.s1-1)offLine(P,4);return stepEnd(P)}
     const ob=f.obs.find(o=>q0<o-0.5&&P.s>=o-0.5),tw=Math.sign(f.pair.o-f.o)==Math.sign(sx);
     if(ob!==undefined){P.v*=0.72;P.names=[];P.pend=0;P.mult=1;P.lineT=0;offLine(P,2);if(P.me){crunch(0.5);callout('Hit a chair','Hop the orange chairs')}}
     else if(jumpUp){P.charge=0;if(Math.abs(sx)>0.35){if(tw&&aimLine(P,f.pair,0.64)){P.names.push('Cable switch');P.pend+=400}else offLine(P,7)}else if(!aimLine(P,f,0.6))offLine(P,6);if(P.me)blip(300,0.08,'sine',0.1)}
@@ -1489,7 +1493,7 @@ function step(P,dt){
     P.v=clamp(P.v+(G*-sl*0.7-0.003*P.v*P.v)*dt,10,50);
     P.s+=P.v*Math.cos(phi)*dt;P.th=phi;P.x+=(cx(P.s)+f.d-P.x)*Math.min(1,12*dt);P.y=railY(f,P.s);P.vy=0;
     P.grindT+=dt;P.pend+=160*dt;
-    const rs=rnStep(P,dt,(f.s1-P.s)/P.v,sx,sy,B,boostDown,jumpUp);if(rs){if(rs==2)crash(P,'Not strapped in');return stepEnd(P)}
+    const rs=rnStep(P,dt,9,sx,sy,B,boostDown,jumpUp);if(rs){if(P.s>=f.s1){P.names.push(P.grindT>1.2?'Long rail slide':'Rail slide');P.grind=null;P.ground=false;P.vy=8;startAir(P);P.rnA=1}return stepEnd(P)}
     if(Math.abs(sx)<0.3)P.rlk=0;
     let leave=0;
     if(jumpUp)leave=6;else if(P.s>=f.s1)leave=1.5;else if(Math.abs(sx)>0.85&&P.grindT>0.3&&!P.rlk){leave=3;P.th+=Math.sign(sx)*0.35}
@@ -1555,7 +1559,9 @@ function step(P,dt){
     if(!J)P.grabArmed=true;
     // after a Supernova the stick must be let go before it starts another spin or flip
     if(P.stk&&Math.abs(sx)<0.25&&Math.abs(sy)<0.25)P.stk=0;
-    if(ok&&P.peak<0){
+    if(P.rnA){if(P.lineT>0||P.lock)P.rnA=0;else P.th=phi} // off a rail's end with the board off: follow the course down
+    if(P.rn&&ok)rnStep(P,dt,estAir(P),sx,sy,B,boostDown,jumpUp);
+    if(ok&&P.peak<0&&!P.rn){
       if(P.stk){}else if(Math.abs(sx)>0.25){P.yawV=Math.sign(sx)*640;P.yawT=null}
       else if(P.yawV&&P.yawT===null)P.yawT=P.yawV>0?Math.ceil(P.yaw/180+1e-6)*180:Math.floor(P.yaw/180-1e-6)*180;
       if(P.stk){}else if(Math.abs(sy)>0.5){P.pitchV=Math.sign(sy)*470;P.pitchT=null}
@@ -1574,25 +1580,26 @@ function step(P,dt){
     if(qp>0.4){const d=P.x-cx(P.s);if(Math.abs(d)>qw-2.2&&P.v*Math.sin(P.th-phi)*Math.sign(d)>-1.5){P.th=phi-Math.sign(d)*Math.min(0.16,2.6/Math.max(8,P.v));}}
     let gh=H(P.x,P.s);if(gh-P.y>1.2)gh=wallHit(P,gh);
     let landed=false;
-    if(P.vy<=0&&P.air>0.3)for(const f of lines){if(P.s<f.s0||P.s>f.s1-3)continue;const rx=lineX(f,P.s),ry=lineY(f,P.s);if(Math.abs(P.x-rx)<(P.lock==f?3:1.9)&&P.y<=ry+0.3&&P.y>=ry-1.1&&ok&&P.peak<0){
+    if(P.vy<=0&&P.air>0.3)for(const f of lines){if(P.s<f.s0||P.s>f.s1-3)continue;const rx=lineX(f,P.s),ry=lineY(f,P.s);if(Math.abs(P.x-rx)<(P.lock==f?3:1.9)&&P.y<=ry+0.3&&P.y>=ry-1.1&&ok){if(P.peak>=0)rnSwap(P,sx,sy);
         const first=!(P.lineT>0);if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;closeAir(P);P.yaw=P.pitch=P.yawV=P.pitchV=0;P.yawT=P.pitchT=null;P.lock=null;P.lnA=0;P.grind=f;P.grindT=0;P.lineT=P.lineT||0.01;P.ground=true;P.y=ry+0.05;landed=true;
         if(P.me){blip(1100,0.12,'square',0.05);hap('land');if(first)callout('On the chairlift!','Jump to hop · stick + jump to switch cables · stick to drop off')}break}}
     if(P.vy<=0&&!landed)for(const f of rails){if(P.s<f.s0||P.s>f.s1-1)continue;const rx=cx(P.s)+f.d,ry=railY(f,P.s);
       if(Math.abs(P.x-rx)<0.9&&P.y<=ry+0.25&&P.y>=ry-0.7){
         if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;
+        if(P.peak>=0)rnSwap(P,sx,sy);
         if(closeAir(P)){P.grind=f;P.grindT=0;P.rlk=0;P.ground=true;P.y=ry;if(P.me)blip(1400,0.08,'square',0.05)}else crash(P);
         landed=true;break}}
     if(!landed&&P.y<=gh){
       if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;
       P.y=gh;P.ground=true;P.vy=0;P.lineT=0;P.lock=null;
-      if(ok){const bob=!P.me&&Math.random()<0.05*P.ai.risk;if(closeAir(P)&&!bob){const hd=clamp(P.air/1.6,0.3,1.4);bankTricks(P);burst(P,Math.round(30+40*hd));if(Math.abs(P.s-me.s)<80)for(let q=0;q<5*hd;q++)cloud(P.x+(Math.random()-.5)*1.4,P.y+0.4,-P.s+(Math.random()-.5)*1.4,(Math.random()-.5)*5+Math.sin(P.th)*P.v*0.3,1.4+Math.random()*1.6,(Math.random()-.5)*5-Math.cos(P.th)*P.v*0.3,2+hd*1.4,0.5,1.4+Math.random());if(P.me&&hd>0.75)lensSnow(3);if(P.me)crunch(0.35)}else{crash(P,P.peak>=0?'Not strapped in':'');if(P.me)crunch(0.7)}}
+      if(ok){const bob=!P.me&&Math.random()<0.05*P.ai.risk;if(P.rn&&P.rn.out>=0)rnFinish(P);if(!P.rn&&closeAir(P)&&!bob){const hd=clamp(P.air/1.6,0.3,1.4);bankTricks(P);burst(P,Math.round(30+40*hd));if(Math.abs(P.s-me.s)<80)for(let q=0;q<5*hd;q++)cloud(P.x+(Math.random()-.5)*1.4,P.y+0.4,-P.s+(Math.random()-.5)*1.4,(Math.random()-.5)*5+Math.sin(P.th)*P.v*0.3,1.4+Math.random()*1.6,(Math.random()-.5)*5-Math.cos(P.th)*P.v*0.3,2+hd*1.4,0.5,1.4+Math.random());if(P.me&&hd>0.75)lensSnow(3);if(P.me)crunch(0.35)}else{crash(P,P.peak>=0||P.rn?'Not strapped in':'');if(P.me)crunch(0.7)}}
     }
   }
   // fell short of a leap
   if(cuts.length&&!P.done)for(const c of cuts)if(c.pit&&P.s>c.pit[0]&&P.s<c.pit[1]+4&&Math.abs(P.x-xsc(c,P.s))<15&&P.y<base(P.s)+floorH(shp(P.s),P.x-cx(P.s))-2.6){
-    P.x=cx(P.s)+c.sg*(wAt(P.s)-3);P.y=H(P.x,P.s);P.vy=0;P.th=Math.atan(cxd(P.s));P.v=10;P.ground=true;P.peak=-1;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.lock=null;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;P.ed=P.edv=P.dr=0;burst(P,24);if(P.me){hap('crash');callout('Fell short','Boost or jump off the lip to clear the gap')}break}
+    P.x=cx(P.s)+c.sg*(wAt(P.s)-3);P.y=H(P.x,P.s);P.vy=0;P.th=Math.atan(cxd(P.s));P.v=10;P.ground=true;P.peak=-1;P.rn=null;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.lock=null;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;P.ed=P.edv=P.dr=0;burst(P,24);if(P.me){hap('crash');callout('Fell short','Boost or jump off the lip to clear the gap')}break}
   // over the side of a ridge or bridge
-  if(qe>0.3&&P.y<base(P.s)-9&&!P.done){P.x=cx(P.s)+Math.sign(P.x-cx(P.s))*Math.max(0,qw-4);P.y=H(P.x,P.s);P.vy=0;P.th=phi;P.v=9;P.ground=true;P.peak=-1;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;burst(P,24);if(P.me){hap('crash');callout('Over the edge','Back on the ridge')}}
+  if(qe>0.3&&P.y<base(P.s)-9&&!P.done){P.x=cx(P.s)+Math.sign(P.x-cx(P.s))*Math.max(0,qw-4);P.y=H(P.x,P.s);P.vy=0;P.th=phi;P.v=9;P.ground=true;P.peak=-1;P.rn=null;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;burst(P,24);if(P.me){hap('crash');callout('Over the edge','Back on the ridge')}}
   treeHit(P);
   stepEnd(P);
 }
@@ -1688,7 +1695,7 @@ function aiThink(P,dt){
   if(msk('ridge',P.s+25)>0.3||inSec('bridge',P.s,45))td=clamp(td,-3.5,3.5);
   td=clamp(td,-wAt(P.s)-3,wAt(P.s)+3);
   I.sy=0;I.jump=false;I.boost=false;
-  if(P.grind){I.sx=0;if(P.meter>=100&&!P.rn&&P.grindT>0.25){const f=P.grind,o=f.line?f.obs.find(o=>o>P.s)||f.s1:f.s1;if((o-P.s)/P.v>1.7){I.boost=!P.pB;const m=Math.floor(hash(P.s|0,P.i)*4);I.sx=m==1?1:0;I.sy=m==2?1:m==3?-1:0}}if(P.grind.line){const o=P.grind.obs.find(o=>o>P.s);if(o&&hash(o|0,P.i+7)>0.12+A.risk*0.2){const g=o-P.s;I.jump=g<P.v*0.5&&g>P.v*0.32}}}
+  if(P.grind){I.sx=0;if(P.meter>=100&&!P.rn&&P.grindT>0.25){const f=P.grind,o=f.line?f.obs.find(o=>o>P.s)||f.s1:f.s1;if((o-P.s)/P.v>(f.line?1.7:0.5)){I.boost=!P.pB;const m=Math.floor(hash(P.s|0,P.i)*4);I.sx=m==1?1:0;I.sy=m==2?1:m==3?-1:0}}if(P.grind.line){const o=P.grind.obs.find(o=>o>P.s);if(o&&hash(o|0,P.i+7)>0.12+A.risk*0.2){const g=o-P.s;I.jump=g<P.v*0.5&&g>P.v*0.32}}}
   else if(P.ground){
     const L=12+P.v*0.35,px=P.x+Math.sin(P.th+P.dr+P.om*0.07)*L,sl=P.s+L*Math.cos(P.th);let tx=cx(sl)+td;
     cuts.forEach((c,ci)=>{if(c.leap&&P.s>c.lip+20&&Math.abs(P.x-xsc(c,P.s))>22)A.cut[ci]=false;if(c.leap&&A.cut[ci]&&P.s>c.sa-55&&P.s<c.lip&&P.v<31&&P.meter>0)I.boost=true;if(A.cut[ci]&&P.s>c.sa-70&&P.s<c.sb)tx=sl<c.sa?c.x0:sl<=c.sb?xsc(c,sl):cx(sl)+c.sg*(wAt(sl)-4)});
@@ -1984,7 +1991,7 @@ function pose(P,dt){
   if(P.peak>=0){const k=P.peak/NOVA,e=k*k*(3-2*k);if(P.nvt==0)ry-=e*Math.PI*4;else if(P.nvt==1)ry+=e*Math.PI*2;else rx+=e*Math.PI*2;M.jM.emissive.setHex(0x331a00)}else M.jM.emissive.setHex(P.rn?0x331a00:P.fire>0?0x2a0e00:P.boosting?0x220800:0);
   if(P.crash>0){rz=Math.sin(P.crash*14)*0.7*(P.crash/1.4);if(P.crash>1)rx+=(1.4-P.crash)*7}
   M.trick.rotation.set(rx,ry,rz);
-  M.fire=P.fire>0&&mode!='title';const nv=P.peak>=0?P.peak/NOVA:-1;if(P.rn&&P.grind)railNova(M,P.rn);else{if(M.rnv)railNova(M,null);novaBoard(M,nv,P.nvt||0)}
+  M.fire=P.fire>0&&mode!='title';const nv=P.peak>=0?P.peak/NOVA:-1;if(P.rn)railNova(M,P.rn);else{if(M.rnv)railNova(M,null);novaBoard(M,nv,P.nvt||0)}
   if(M.rig){const R=M.rig,e=Math.min(1,12*dt),air=(P.ground||P.grind)?0:1;
     R.k+=(((P.ground&&P.inp.jump)?1:P.grab?0.9:air?0.35:P.grind?0:Math.min(0.6,Math.abs(P.ed)*0.42+P.sk*0.2))-R.k)*e;R.g+=((P.grab?1:0)-R.g)*e;R.air+=(air-R.air)*Math.min(1,6*dt);
     R.sw+=(((P.ground&&!P.grind)?clamp(P.ed*1.25+P.edv*0.05,-1.4,1.4):0)-R.sw)*(1-Math.exp(-16*dt));
@@ -2004,7 +2011,7 @@ function draw(dt,t){
   const P=me,phi=Math.atan(cxd(P.s+(mode=='run'?P.v*0.3:0)));
   const gv=garageView&&mode=='title';
   let cA=mode=='title'?phi+(gv?1.25+Math.sin(t*0.3)*0.45:Math.sin(t*0.12)*0.8):phi+(P.th-phi)*(0.35+0.17*(FEEL[SET.feel]||FEEL.balanced).cam);
-  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;railCam+=((P.grind&&mode!='title'?1:0)-railCam)*(1-Math.exp(-7*dt));ANIM.forEach(f=>f(t));
+  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;railCam+=(((P.grind||P.rn)&&mode!='title'?1:0)-railCam)*(1-Math.exp(-7*dt));ANIM.forEach(f=>f(t));
   const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d+rnCam*0.7;
   const bx=P.x-fx*dist,bs=P.s-Math.cos(cA)*dist;
   tmp.set(bx,Math.max(P.y+(gv?1.5:mode=='title'?3.2:CP_.h)+(P.ground?0:1),H(bx,bs)+(gv?0.9:mode=='title'?2.3:Math.min(2.3,CP_.h-0.6))),-bs);
@@ -2050,11 +2057,11 @@ function hud(){
   else{const pl=standings().indexOf(P)+1;$('pos').innerHTML=pl+'<small>'+ord(pl).slice(-2)+' / '+riders.length+'</small>'}
   riders.forEach(R=>{$('dot'+R.i).style.left=clamp(R.s/LEN*100,0,100)+'%'});
   let live='';
-  if(!P.ground&&!P.grind&&P.crash<=0){const sp=Math.round(Math.abs(P.yaw)/180)*180,fl=Math.round(Math.abs(P.pitch)/360),b=[];
+  if(!P.ground&&!P.grind&&!P.rn&&P.crash<=0){const sp=Math.round(Math.abs(P.yaw)/180)*180,fl=Math.round(Math.abs(P.pitch)/360),b=[];
     if(P.peak>=0)b.push(P.peak>NOVA*0.8?'Strap in!':NOVAS[P.nvt||0]);if(sp>=180)b.push(sp);if(fl)b.push(fl>1?fl+'× flip':'flip');if(P.grab>0.1)b.push(P.grabName);live=b.join(' · ')}
-  else if(P.rn){const f=P.grind,o=f.line?Math.min(f.obs.find(o=>o>P.s)||1e9,f.s1):f.s1;live=P.rn.out>=0?'Strapped in':(o-P.s)/P.v<1.15?'Let go of Boost!':RMOVES[P.rn.v]}
-  else if(P.grind)live=P.grind.line?'Chairlift ride':'Rail slide';
-  {const g=!!P.grind||!!P.lock,w=live=='Let go of Boost!';$('call').classList.toggle('hi',g);$('meter').classList.toggle('rail',!!P.grind);$('meter').classList.toggle('warn',w);if(P.grind){if(live)$('mlab').textContent=!P.rn&&full?'Boost now for a Supernova':live;live=''}else if(P.lock)live=''}
+  else if(P.rn){const f=P.grind,o=f&&f.line?f.obs.find(o=>o>P.s)||1e9:1e9;live=P.rn.out>=0?'Strapped in':!P.rn.auto&&P.inp.boost&&(f?(o-P.s)/P.v<1.15:P.air>0.15)?'Let go of Boost!':RMOVES[P.rn.v]}
+  else if(P.grind)live=P.rnMsg>0?'Fill the bar first':P.grind.line?'Chairlift ride':'Rail slide';
+  {const g=!!P.grind||!!P.lock||!!P.rn,w=live=='Let go of Boost!';$('call').classList.toggle('hi',g);$('meter').classList.toggle('rail',!!P.grind||!!P.rn);$('meter').classList.toggle('warn',w||P.grind&&P.rnMsg>0);if(P.grind||P.rn){if(live)$('mlab').textContent=!P.rn&&full?'Boost now for a Supernova':live;live=''}else if(P.lock)live=''}
   if(live!==lastLive){$('live').textContent=live;lastLive=live}
 }
 function sim(dt,playerHuman){human=!!playerHuman;
