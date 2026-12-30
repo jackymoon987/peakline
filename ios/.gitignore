@@ -1,5 +1,5 @@
 /build/
-*.xcodeproj/
-*.xcworkspace/
 DerivedData/
+xcuserdata/
+*.xcuserstate
 *.p8

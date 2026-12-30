@@ -1,7 +1,7 @@
 name: iOS build check
 on:
   push:
-    branches: [ios]
+    branches: [ios, xcode-cloud]
     paths: ['ios/**', 'index.html', 'tex/**', '.github/workflows/ios-build.yml']
   workflow_dispatch:
 jobs:
@@ -13,8 +13,6 @@ jobs:
         run: |
           python3 ios/sync-web.py
           git diff --exit-code -- ios/Peakline/Web || (echo "Run: python3 ios/sync-web.py and commit" && exit 1)
-      - name: Generate Xcode project
-        run: brew install xcodegen && cd ios && xcodegen generate
       - name: Build for device (no signing)
         run: |
           cd ios
