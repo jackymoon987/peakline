@@ -243,6 +243,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
       <div><b>Jump</b><br>Hold to crouch, release to pop. In the air, hold to grab.</div>
       <div><b>Boost</b><br>Tricks, carves and gold markers fill it. Boost into a rider to knock them down.</div>
       <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova. On a rail, hold Boost and use the stick: worm, backspin, handstand, moonwalk. Let go before you land or reach a chair.</div>
+      <div><b>Rails</b><br>Ride onto the start to grind. Clip the side and you stumble on Normal, or fall on Hard. Easy lets you through.</div>
       <div><b>Corners</b><br>Orange arrows warn you. Ride high on the bank for grip and speed. Steering help is in Settings.</div>
       <div><b>Freestyle</b><br>Slopestyle, Superpipe and Big Air: three runs, best score wins. Go high, land clean, and mix your tricks, because repeats score less.</div>
       <div><b>Campaign</b><br>Climb three peaks. Earn the first star of an event to open the next.</div>
@@ -1682,7 +1683,7 @@ function step(P,dt){
     P.x=cx(P.s)+c.sg*(wAt(P.s)-3);P.y=H(P.x,P.s);P.vy=0;P.th=Math.atan(cxd(P.s));P.v=10;P.ground=true;P.peak=-1;P.rn=null;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.lock=null;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;P.ed=P.edv=P.dr=0;burst(P,24);if(P.me){hap('crash');callout('Fell short','Boost or jump off the lip to clear the gap')}break}
   // over the side of a ridge or bridge
   if(qe>0.3&&P.y<base(P.s)-9&&!P.done){P.x=cx(P.s)+Math.sign(P.x-cx(P.s))*Math.max(0,qw-4);P.y=H(P.x,P.s);P.vy=0;P.th=phi;P.v=9;P.ground=true;P.peak=-1;P.rn=null;P.yaw=P.pitch=0;P.yawV=P.pitchV=0;P.grab=0;P.names=[];P.pend=0;P.mult=1;P.falls=(P.falls||0)+1;burst(P,24);if(P.me){hap('crash');callout('Over the edge','Back on the ridge')}}
-  treeHit(P);
+  treeHit(P);railHit(P,dt);
   stepEnd(P);
 }
 function stepEnd(P){
@@ -1691,6 +1692,14 @@ function stepEnd(P){
 
 // side of a rooftop house: slide along the wall
 function wallHit(P,gh){for(const f of kicks)if(f.roof&&P.s>f.s0&&P.s<=f.e){const e=P.x-cx(P.s)-f.d;if(Math.abs(e)<f.w/2){P.x=cx(P.s)+f.d+Math.sign(e)*(f.w/2+0.25);P.v*=0.97;P.th=Math.atan(cxd(P.s));return H(P.x,P.s)}}return gh}
+// Crossing the side of a rail while riding: nothing on Easy, a stumble on Normal, a fall on Hard. Only the player; rivals ride through.
+function railHit(P,dt){if(P.stum>0)P.stum-=dt;if(!P.me||!human||P.done||SET.diff=='easy'){P.rsd=null;return}
+  if(!P.ground||P.grind||P.crash>0||P.rn){P.rsd=null;return}
+  let near=null;for(const f of rails)if(P.s>f.s0+3&&P.s<f.s1&&P.y<railY(f,P.s)-0.15){const o=P.x-cx(P.s)-f.d;if(Math.abs(o)<2.5&&(!near||Math.abs(o)<Math.abs(near.o)))near={f,o}}
+  const was=P.rsd;P.rsd=near;if(!near||!was||was.f!=near.f||was.o*near.o>0||P.stum>0)return;
+  const sd=Math.sign(was.o)||1;P.rsd=null;
+  if(SET.diff=='hard'){crash(P,'Caught the rail');crunch(0.6);P.x=cx(P.s)+near.f.d+sd*0.6;P.th=Math.atan(cxd(P.s))+sd*0.12;P.dr=0;return}
+  P.stum=0.8;P.v*=0.75;P.mult=1;P.cv=0;P.edv-=sd*3;hap('hit');crunch(0.25);burst(P,10);callout('Clipped the rail','Hop on at the start, or jump over')}
 function treeHit(P){if(P.crash>0||P.grind||(!isl.length&&Math.abs(P.x-cx(P.s))<wAt(P.s)+1.5))return;const k=tcell(P.s);
   for(let kk=k-1;kk<=k+1;kk++){const a=tgrid.get(kk);if(!a)continue;for(let i=0;i<a.length;i+=4){const dx=P.x-a[i],ds=P.s-a[i+1],r=Math.abs(a[i+2]);
     if(dx*dx+ds*ds<r*r&&P.y<a[i+3]){crash(P,a[i+2]<0?'Hit a rock':'Hit a tree');if(P.me)crunch(0.8);const l=Math.hypot(dx,ds)||1;P.x=a[i]+dx/l*(r+0.35);P.s=a[i+1]+ds/l*(r+0.35);P.th=Math.atan(cxd(P.s));
@@ -1919,7 +1928,7 @@ function renderGarage(){show('gsO',gTab=='o');show('gsB',gTab=='b');[...$('gTab'
 $('garv').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b||b.disabled)return;prog[b.dataset.t=='o'?'outfit':'board']=b.dataset.id;saveProg();applyLook();renderGarage()});
 $('garB').onclick=()=>{show('title',0);renderGarage();show('garv',1);garageView=true;camInit=false;models.forEach((m,i)=>{if(i){m.root.visible=false;m.track.mesh.visible=false}})};
 $('garDone').onclick=()=>{prog.fresh=[];saveProg();garageView=false;toTitle()};
-const SROWS=[{k:'diff',l:'Rival difficulty',o:[['easy','Easy'],['normal','Normal'],['hard','Hard']]},{k:'catchup',l:'Rival catch-up',o:[[true,'On'],[false,'Off']]},
+const SROWS=[{k:'diff',l:'Difficulty',o:[['easy','Easy'],['normal','Normal'],['hard','Hard']]},{k:'catchup',l:'Rival catch-up',o:[[true,'On'],[false,'Off']]},
  {k:'feel',l:'Steering feel',o:[['smooth','Smooth'],['balanced','Balanced'],['sharp','Sharp']]},
  {k:'assist',l:'Steering help',o:[['auto','Auto'],['on','On'],['off','Off']]},
  {k:'cam',l:'Camera',o:[['action','Action'],['close','Close'],['classic','Classic']]},
@@ -2105,6 +2114,7 @@ function pose(P,dt){
   const sw=P.dr*1.7;let ry=-(P.yaw+P.vyaw)*DEG-sw,rx=P.pitch*DEG,rz=0;
   if(P.peak>=0){const k=P.peak/NOVA,e=k*k*(3-2*k);if(P.nvt==0)ry-=e*Math.PI*4;else if(P.nvt==1)ry+=e*Math.PI*2;else rx+=e*Math.PI*2;M.jM.emissive.setHex(0x331a00)}else M.jM.emissive.setHex(P.rn?0x331a00:P.fire>0?0x2a0e00:P.boosting?0x220800:0);
   if(P.crash>0){rz=Math.sin(P.crash*14)*0.7*(P.crash/1.4);if(P.crash>1)rx+=(1.4-P.crash)*7}
+  else if(P.stum>0){const k=P.stum/0.8;rz=Math.sin(P.stum*17)*0.42*k;rx-=0.3*k*k}
   M.trick.rotation.set(rx,ry,rz);
   M.fire=P.fire>0&&mode!='title';const nv=P.peak>=0?P.peak/NOVA:-1;if(P.rn)railNova(M,P.rn);else{if(M.rnv)railNova(M,null);novaBoard(M,nv,P.nvt||0)}
   if(M.rig){const R=M.rig,e=Math.min(1,12*dt),air=(P.ground||P.grind)?0:1;
