@@ -99,7 +99,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 .go.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #9fb3c6}
 .corner{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 14px);margin:0;background:rgba(13,42,69,.45)}
 .set{display:grid;gap:10px;margin:12px auto 18px;max-width:480px;background:rgba(13,42,69,.7);padding:14px 16px;border-radius:14px;text-align:left}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+#rsBox[hidden]{display:none}#rsRow{grid-column:1/-1}#rsRow small{display:block;font-weight:500;font-size:13px;opacity:.9}#rsRow .seg button:disabled{opacity:.5}#rsRow .bad{background:#c8203c}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
 .seg{display:flex;border:2px solid rgba(255,255,255,.85);border-radius:24px;overflow:hidden}
 .seg button{min-height:44px;min-width:64px;padding:0 12px;border:0;background:transparent;color:#fff;font:700 14px Barlow,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -152,10 +152,10 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .item{display:grid;gap:4px;justify-items:center;align-content:start;padding:10px 8px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(13,42,69,.72);color:#fff;font:700 14px Barlow,sans-serif;cursor:pointer;min-height:44px}
 .item[aria-pressed=true]{border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
-.item:disabled{opacity:.62;cursor:default}
+.item:disabled{opacity:.8;cursor:default}
 .item:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .item small{font-size:12px;font-weight:500;opacity:.92;line-height:1.2}
-.item em{font-style:normal;font-size:11px;background:var(--acc);padding:1px 6px;border-radius:8px;margin-left:4px}
+.item em{font-style:normal;font-size:11px;background:var(--acc);padding:1px 6px;border-radius:8px;display:table;margin:2px auto 0}
 .sw{display:block;width:88px;height:22px;border-radius:11px;border:1.5px solid #fff}
 #garv{place-items:center}#gCount{margin:8px 0}#garv .card{max-width:min(560px,100%)}
 @media(orientation:landscape){#garv .card{width:58vw}}
@@ -265,7 +265,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 </div>
 
 <div class="ov" id="setv" hidden>
-  <div class="card"><h2>Settings</h2><div class="set" id="setRows"></div><button class="go" id="setDone">Done</button></div>
+  <div class="card"><h2>Settings</h2><div class="set" id="setRows"></div><div class="set" id="rsBox"><div class="row" id="rsRow"></div></div><button class="go" id="setDone">Done</button></div>
 </div>
 
 <div class="ov" id="results" hidden>
@@ -1145,7 +1145,13 @@ const OUTFITS=[
  {id:'ranger',name:'Ranger',req:'Beat Mika in the campaign',jacket:0x2f6b3f,pants:0x4a3826,helmet:0xd9c8a0,lens:0xffb24a},
  {id:'polar',name:'Polar',req:'Beat Kai in the campaign',jacket:0x141c3a,pants:0x0d1020,helmet:0x3dffa8,lens:0x7a5cff},
  {id:'afterhours',name:'After Hours',req:'Beat Sable at the Old Resort',jacket:0xe0218a,pants:0x17151d,helmet:0x27e6d8,lens:0xffe14a},
- {id:'explorer',name:'Explorer',req:'Beat Rook in the Backcountry',jacket:0xe8862a,pants:0x3c4636,helmet:0xe9e2cf,lens:0x46c8ff}];
+ {id:'explorer',name:'Explorer',req:'Beat Rook in the Backcountry',jacket:0xe8862a,pants:0x3c4636,helmet:0xe9e2cf,lens:0x46c8ff},
+ {id:'steel',name:'Steelworks',req:'Silver medal in Slopestyle',n:()=>mdN('slope',1),jacket:0x5c6b78,pants:0x20262c,helmet:0xff6a1f,lens:0xffc53d},
+ {id:'floodlight',name:'Floodlight',req:'Silver medal in Superpipe',n:()=>mdN('superpipe',1),jacket:0xf4f1e6,pants:0x16305c,helmet:0x16305c,lens:0xffd23f},
+ {id:'liftoff',name:'Liftoff',req:'Silver medal in Big Air',n:()=>mdN('bigair',1),jacket:0xf2561d,pants:0xe9edf0,helmet:0xe9edf0,lens:0x3a7bff},
+ {id:'triple',name:'Triple Gold',req:'Gold in all 3 freestyle events',n:()=>[['slope','superpipe','bigair'].filter(k=>{const m=mdN(k,2);return m[0]>=m[1]}).length,3],jacket:0xf0c23a,pants:0x111318,helmet:0x111318,lens:0xf0c23a,metal:0.6},
+ {id:'constel',name:'Night Sky',req:'Earn 33 campaign stars',n:()=>[starN(),33],jacket:0x14265e,pants:0x0b1230,helmet:0xcfe0ff,lens:0xffe27a},
+ {id:'legend',name:'Legend',req:'Earn every campaign star',n:()=>[starN(),EVENTS.length*3],jacket:0xf7f7f7,pants:0xf7f7f7,helmet:0xe0ad2a,lens:0xff3d5a,metal:0.2}];
 const BOARDS=[
  {id:'teal',name:'Teal',req:'Starter board',draw(g,w,h){g.fillStyle='#12b3a8';g.fillRect(0,0,w,h);g.fillStyle='#0b7f78';g.fillRect(0,h*.4,w,h*.2);g.fillStyle='#eafcfa';g.fillRect(0,h*.47,w,h*.06)}},
  {id:'flame',name:'Flame',req:'Land a Supernova',draw(g,w,h){g.fillStyle='#17121a';g.fillRect(0,0,w,h);
@@ -1165,7 +1171,13 @@ const BOARDS=[
    g.fillStyle='#fff';for(let i=0;i<44;i++){const r=i%9?1.4:3;g.fillRect(hash(i,13)*w,hash(i,15)*h,r,r)}}},
  {id:'neon',name:'Neon',req:'Beat Sable at the Old Resort',rough:0.2,draw(g,w,h){g.fillStyle='#100c1c';g.fillRect(0,0,w,h);['#ff2f9e','#27e6d8','#ffe14a'].forEach((c,k)=>{g.strokeStyle=c;g.lineWidth=5;g.shadowColor=c;g.shadowBlur=10;g.beginPath();for(let i=0;i<=8;i++){const x=w*(i%2?0.78:0.22),y=h*(i/8)+k*13-13;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});g.shadowBlur=0}},
  {id:'avalanche',name:'Avalanche',req:'Outrun the avalanche',rough:0.35,draw(g,w,h){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1c4a86');gr.addColorStop(.5,'#5d9bd6');gr.addColorStop(1,'#f4f8ff');g.fillStyle=gr;g.fillRect(0,0,w,h);
-   for(let i=0;i<60;i++){const y=h*(0.38+0.62*Math.pow(hash(i,21),0.7)),r=4+13*(y/h)*hash(i,23);g.fillStyle=i%3?'rgba(255,255,255,.92)':'rgba(190,214,240,.9)';g.beginPath();g.arc(hash(i,25)*w,y,r,0,7);g.fill()}g.fillStyle='#ff5a1f';g.fillRect(0,h*.16,w,h*.035)}}];
+   for(let i=0;i<60;i++){const y=h*(0.38+0.62*Math.pow(hash(i,21),0.7)),r=4+13*(y/h)*hash(i,23);g.fillStyle=i%3?'rgba(255,255,255,.92)':'rgba(190,214,240,.9)';g.beginPath();g.arc(hash(i,25)*w,y,r,0,7);g.fill()}g.fillStyle='#ff5a1f';g.fillRect(0,h*.16,w,h*.035)}},
+ {id:'fullshow',name:'Full Show',req:'Do all four rail tricks on one rail',rough:0.3,draw(g,w,h){['#ff3d5a','#ffd23f','#12b3a8','#2f6fe0'].forEach((c,k)=>{g.fillStyle=c;g.fillRect(0,h*k/4,w,h/4+1)});g.fillStyle='#fff';for(const x of[.3,.7])g.fillRect(w*x-3,0,6,h);for(let y=10;y<h;y+=32)g.fillRect(w*.3,y,w*.4,4)}},
+ {id:'lastchair',name:'Last Chair',req:'Ride the chairlift cable for 5 seconds',rough:0.5,draw(g,w,h){g.fillStyle='#b8432f';g.fillRect(0,0,w,h);g.fillStyle='rgba(60,20,10,.35)';for(let i=0;i<40;i++)g.fillRect(hash(i,31)*w,hash(i,33)*h,3+hash(i,35)*14,2+hash(i,37)*8);g.strokeStyle='#17191c';g.lineWidth=4;g.beginPath();g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();for(const y of[.16,.42,.68,.92]){g.fillStyle='#17191c';g.fillRect(w*.5-2,h*y-26,4,26);g.fillStyle='#ff9a1f';g.fillRect(w*.2,h*y,w*.6,9);g.fillRect(w*.2,h*y-18,w*.6,6)}}},
+ {id:'gap',name:'Mind the Gap',req:'Land the big leap on 3 courses',n:()=>[(prog.leaps||[]).length,3],rough:0.4,draw(g,w,h){g.fillStyle='#ffb020';g.fillRect(0,0,w,h);g.fillStyle='#17191c';for(let y=-w;y<h;y+=44){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+w);g.lineTo(w,y+w+20);g.lineTo(0,y+20);g.fill()}g.fillStyle='#eaf6ff';g.fillRect(0,h*.4,w,h*.2);g.fillStyle='#2f6fe0';g.fillRect(0,h*.47,w,h*.06)}},
+ {id:'park',name:'Park Rat',req:'Win a Slopestyle event',rough:0.3,draw(g,w,h){g.fillStyle='#e9edf0';g.fillRect(0,0,w,h);['#e0218a','#27a6e6','#ffd23f','#17191c'].forEach((c,k)=>{g.fillStyle=c;for(let i=0;i<6;i++){const x=hash(i,41+k)*w,y=hash(i,51+k)*h,r=8+hash(i,61+k)*18;g.beginPath();k%2?g.arc(x,y,r*.7,0,7):(g.moveTo(x-r,y),g.lineTo(x+r,y-r*.6),g.lineTo(x+r*.4,y+r));g.fill()}})}},
+ {id:'vert',name:'Vert',req:'Win a Superpipe event',rough:0.2,draw(g,w,h){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0b1638');gr.addColorStop(1,'#2458b8');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='#ffd23f';g.lineWidth=6;g.beginPath();for(let y=0;y<=h;y+=3){const x=w/2+Math.asin(Math.sin(y/26))*w*.27;y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.fillStyle='#fff';for(let i=0;i<7;i++){g.beginPath();g.arc(i%2?w*.12:w*.88,h*(i+.5)/7,4,0,7);g.fill()}}},
+ {id:'orbit',name:'Orbit',req:'Win a Big Air event',rough:0.25,draw(g,w,h){g.fillStyle='#0c0e1c';g.fillRect(0,0,w,h);g.fillStyle='#fff';for(let i=0;i<36;i++)g.fillRect(hash(i,71)*w,hash(i,73)*h,1.8,1.8);g.fillStyle='#f2561d';g.beginPath();g.arc(w*.5,h*.3,22,0,7);g.fill();g.strokeStyle='#ffd23f';g.lineWidth=4;g.beginPath();g.ellipse(w*.5,h*.3,31,9,-.4,0,7);g.stroke();g.strokeStyle='#5fd0ff';g.lineWidth=5;g.beginPath();g.moveTo(w*.15,h);g.quadraticCurveTo(w*.2,h*.55,w*.8,h*.46);g.stroke()}}];
 function boardCanvas(b){const c=document.createElement('canvas');c.width=64;c.height=320;b.draw(c.getContext('2d'),64,320);return c}
 function boardTex(b){const t=new THREE.CanvasTexture(boardCanvas(b));t.encoding=THREE.sRGBEncoding;t.repeat.set(1/0.29,1/1.58);t.offset.set(0.5,0.5);t.anisotropy=4;return t}
 const bURL={};
@@ -1230,7 +1242,7 @@ const nextEv=()=>{const i=EVENTS.findIndex(e=>!(bits(e)&1));return i<0?EVENTS.le
 function goalMet(g,place){return g[0]=='place'?place<=g[1]:g[0]=='score'?me.score>=g[1]:g[0]=='time'?me.fin<=g[1]:g[0]=='clean'?!me.falls:g[0]=='nova'?!!me.nova:g[0]=='escape'?!me.caught:g[0]=='gap'?AV.min>=g[1]:
   place==1&&riders.every(P=>P.me||(P.done?P.fin-me.fin:(LEN-P.s)/Math.max(P.v,18))>=g[1])}
 function scoreEvent(place){const b=me.caught?0:ev.goals.reduce((a,g,i)=>a|(goalMet(g,place)?1<<i:0),0),old=bits(ev),first=!(old&1)&&!!(b&1);
-  camp().s[ev.id]=old|b;if(b&1)[].concat(ev.reward||[]).forEach(unlock);saveProg();return{b,old,pass:!!(b&1),first}}
+  camp().s[ev.id]=old|b;if(b&1)[].concat(ev.reward||[]).forEach(unlock);checkGear();saveProg();return{b,old,pass:!!(b&1),first}}
 
 let riders=[],me=null,gmode='race',rec=[],ghost=null;
 const REROUTED=['lift','timber','hotel','knife','descent'],gKey=()=>'peakline-ghost'+(REROUTED.includes(CP.id)?4:3)+'-'+CP.id;
@@ -1447,7 +1459,7 @@ const RNM=1,RNO=0.28,RMOVES=['The worm','Backspin','Handstand','Moonwalk'];
 const rnPick=(sx,sy)=>Math.abs(sx)>0.4&&Math.abs(sx)>=Math.abs(sy)?1:sy>0.4?2:sy<-0.4?3:0;
 function rnCount(P){const r=P.rn;if(r.mt<RNM*(r.done.length?0.4:0.25))return;const nw=!r.done.includes(r.v);if(nw){r.done.push(r.v);P.names.push(RMOVES[r.v])}P.pend+=nw?1000:400;if(P.me)blip(nw?880:700,0.15)}
 function rnFinish(P){const r=P.rn;P.rn=null;P.rlk=1;P.lnA=0;P.stk=1;if(!r.done.length)return; // nothing finished: keep the fire
-  P.names.unshift('SUPERNOVA');P.pend+=2000;if(r.done.length>3){P.names.push('Full show');P.pend+=3000}
+  P.names.unshift('SUPERNOVA');P.pend+=2000;if(r.done.length>3){P.names.push('Full show');P.pend+=3000;if(P.me)unlock('fullshow')}
   P.meter=0;P.dbl=P.fire>0?1:0;P.fire=0;if(P.me){blip(880,0.3);setTimeout(()=>blip(1320,0.4),120);hap('hit')}}
 // Starts anywhere on a rail with a full bar: a press, or Boost already held on the way in (that gives one safe, automatic move).
 // Off the end of the rail the move carries on in the air (left = time to landing). Returns 1 while the board is off, 2 on hitting a chair.
@@ -1469,7 +1481,7 @@ function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
 const GRABS=['Indy','Method','Mute','Stalefish','Melon','Tail grab','Nose grab'];
 let callTO=0;
 function callout(t,p){$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
-function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.rnA=0;P.flw=0;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
+function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.rnA=0;P.flw=0;P.lpt=0;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
 function closeAir(P){
   const yd=((P.yaw%180)+180)%180,yo=Math.min(yd,180-yd),pd=((P.pitch%360)+360)%360,po=Math.min(pd,360-pd);
   if(P.peak>=0||yo>40||po>55)return false;
@@ -1490,7 +1502,9 @@ function freeBank(P){
   if(nova&&P.me)unlock('flame');if(!nova)P.meter=Math.min(100,P.meter+Math.min(40,raw/32));
   if(P.me){hap('land');callout((P.names.join(' + ')||(slope&&a<1?'Hop':'Straight air'))+'  +'+pts.toLocaleString(),[pipe?a.toFixed(1)+' m high':a<1?'':a.toFixed(1)+' s of air',lq>1?'stomped it ×1.25':lq<1?'sketchy ×0.8':'',fresh<1?'repeat ×'+fresh:'',fx2>1?'on fire ×2':''].filter(Boolean).join(' · '));blip(660,0.12);setTimeout(()=>blip(990,0.18),90);if(pts>=2500)cheer()}
   P.apex=0;P.mult=1;P.last=P.time;P.names=[];P.pend=0}
+function leapDone(P){P.lpt=0;const L=prog.leaps||(prog.leaps=[]);if(L.includes(CP.id)||!['lift','timber','knife'].includes(CP.id))return;L.push(CP.id);checkGear();saveProg()}
 function bankTricks(P){
+  if(P.lpt&&P.me&&human&&mode!='title')leapDone(P);
   if(CP.free)return freeBank(P);
   if(P.pend<60||!P.names.length){P.names=[];P.pend=0;return}
   const fx2=P.fire>0||P.dbl?2:1,pts=Math.round(P.pend*P.mult*fx2);P.dbl=0;P.score+=pts;
@@ -1522,7 +1536,7 @@ function aimLine(P,f,T){let ds=P.v*T,dx=0;for(let i=0;i<3;i++){dx=lineX(f,P.s+ds
   if(T<1.4&&f.obs.some(o=>o>q-3&&o<q+11))return aimLine(P,f,T+0.18); // never land you right on a chair
   const vy=(lineY(f,q)+0.15-P.y)/T+G*T/2;if(vy>24)return false;P.grind=null;P.ground=false;startAir(P);P.vy=vy;P.th=Math.atan2(dx,ds);P.lock=f;return true}
 // Drop off the cable, back down onto the run.
-function offLine(P,vy){if(P.lineT>1.2){P.names.push(P.lineT>5?'Long chairlift ride':'Chairlift ride');P.pend+=Math.round(P.lineT*60)}P.lineT=0;let T=1,x=P.x,ds=P.v;for(let i=0;i<5;i++){const q=P.s+ds;x=cx(q)+wAt(q)-6;const h=P.y-H(x,q);T=(vy+Math.sqrt(Math.max(0,vy*vy+2*G*h)))/G;ds=Math.sqrt(Math.max(1,P.v*P.v*T*T-(x-P.x)*(x-P.x)))}
+function offLine(P,vy){if(P.lineT>1.2){P.names.push(P.lineT>5?'Long chairlift ride':'Chairlift ride');if(P.me&&P.lineT>=5&&mode!='title')unlock('lastchair');P.pend+=Math.round(P.lineT*60)}P.lineT=0;let T=1,x=P.x,ds=P.v;for(let i=0;i<5;i++){const q=P.s+ds;x=cx(q)+wAt(q)-6;const h=P.y-H(x,q);T=(vy+Math.sqrt(Math.max(0,vy*vy+2*G*h)))/G;ds=Math.sqrt(Math.max(1,P.v*P.v*T*T-(x-P.x)*(x-P.x)))}
   P.grind=null;P.ground=false;startAir(P);P.vy=vy;P.th=clamp(Math.atan2(x-P.x,ds),-1.2,1.2)}
 function step(P,dt){
   const I=P.inp;
@@ -1607,7 +1621,7 @@ function step(P,dt){
     else if(gh<P.y+P.vy*dt-(shp(P.s).k>0.3?0.2:0.6)){if(ramp||CP.free=='air'&&P.s<254){P.vy+=J?(4+P.charge*9.5)*0.65:P.sav||0;P.sav=0;P.charge=0;P.late=1}P.y+=P.vy*dt;P.ground=false;startAir(P)}
     else{P.vy=(gh-P.y)/dt;P.y=gh}
     if(!P.ground&&ok)for(const f of kicks)if(f.cv&&P.s>f.e-(popped?9:2)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1.5)P.flw=1;
-    if(!P.ground&&ok)for(const f of kicks)if(f.leap&&P.s>f.e-(popped?8:2)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1.5)P.th=Math.atan((xsc(cuts[f.leap-1],P.s+48)-P.x)/48);
+    if(!P.ground&&ok)for(const f of kicks)if(f.leap&&P.s>f.e-(popped?8:2)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1.5){P.th=Math.atan((xsc(cuts[f.leap-1],P.s+48)-P.x)/48);P.lpt=1}
     if(!P.ground&&LT&&ok)for(const f of kicks)if(f.lift&&P.s>f.e-(popped?9:2.5)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1){
       const L=lines.find(l=>l.o<0&&P.s+20>l.s0&&P.s+20<l.s1);if(L&&P.v>18.5&&aimLine(P,L,1.05)){if(P.me)blip(440,0.3,'sawtooth',0.05)}else if(P.me)callout('Too slow','Hit the ramp faster to reach the cable');break}
     if(P.ground){
@@ -1827,6 +1841,10 @@ function saveProg(){try{localStorage.setItem('peakline-prog',JSON.stringify(prog
 if(!prog.courses3){prog.courses3=prog.courses2=1;for(const k in bestAll){bestAll[k].time=0;bestAll[k].score=0}saveBest();saveProg();try{for(const c of COURSES)for(const g of['','2'])localStorage.removeItem('peakline-ghost'+g+'-'+c.id)}catch(e){}}
 if(!prog.courses2){prog.courses2=1;for(const k in bestAll){bestAll[k].time=0;bestAll[k].score=0}saveBest();saveProg();try{for(const k of['pine','gully','summit','timber','lantern','icefall','knife','starfall'])localStorage.removeItem('peakline-ghost-'+k);localStorage.removeItem('peakline-ghost')}catch(e){}}
 let newUnl=[];
+// progress towards the counted rewards; checkGear() hands out whatever has been earned, including by players from before a reward existed
+const starN=()=>EVENTS.reduce((a,e)=>a+nStars(bits(e)),0),mdN=(k,m)=>[(prog.free&&prog.free[k]||{hs:0}).hs,FINFO[k].m[m]];
+function checkGear(){for(const x of[...OUTFITS,...BOARDS])if(x.n){const q=x.n();if(q[0]>=q[1])unlock(x.id)}
+  for(const[k,id]of[['slope','park'],['superpipe','vert'],['bigair','orbit']])if(prog.free&&prog.free[k]&&prog.free[k].wins)unlock(id)}
 function unlock(id){if(prog.un.includes(id))return;prog.un.push(id);prog.fresh.push(id);saveProg();const o=OUTFITS.find(x=>x.id==id);newUnl.push(o?o.name+' outfit':BOARDS.find(x=>x.id==id).name+' board')}
 function show(id,on){$(id).hidden=!on}
 $('prog').innerHTML=ROSTER.map((c,i)=>`<i id="dot${i}" class="${c.me?'me':''}" style="background:${hex(c.jacket)}"></i>`).join('')+'<i id="dotG" style="background:#bfe9ff;opacity:.75;display:none"></i>';
@@ -1841,10 +1859,9 @@ function showBanner(t,sub){hap('win');$('banT').textContent=t;$('banS').textCont
   [523,659,784,1046].forEach((f,i)=>setTimeout(()=>blip(f,0.24,'square',0.05),i*110))}
 // courses, cup
 let selC=0,cup=null,built=-1;const PTS=[10,8,6,5,4,3];
-// the three original courses are always open in quick play; the others open as the campaign reaches them
-const crsOpen=i=>i<3||EVENTS.some((e,k)=>e.c==COURSES[i].id&&evOpen(k));
+// quick play has every course from the start; only the campaign opens one event at a time
 let qPk=0;
-function renderCourses(){$('pkSeg').innerHTML=PEAKS.map((n,i)=>`<button data-p="${i}" aria-pressed="${i==qPk}">${n}</button>`).join('');$('crsSeg').innerHTML=COURSES.map((c,i)=>(c.p||0)!=qPk?'':`<button data-i="${i}" aria-pressed="${i==selC}"${crsOpen(i)?'':' disabled'}>${c.name}${crsOpen(i)?c.night?' · night':'':' · locked'}</button>`).join('')}
+function renderCourses(){$('pkSeg').innerHTML=PEAKS.map((n,i)=>`<button data-p="${i}" aria-pressed="${i==qPk}">${n}</button>`).join('');$('crsSeg').innerHTML=COURSES.map((c,i)=>(c.p||0)!=qPk?'':`<button data-i="${i}" aria-pressed="${i==selC}">${c.name}${c.night?' · night':''}</button>`).join('')}
 $('pkSeg').onclick=e=>{const b=e.target.closest('button');if(b){qPk=+b.dataset.p;renderCourses()}};
 $('crsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==selC)return;selC=i;renderCourses();loadCourse(i,toQuick)};
 function toQuick(){toTitle();show('title',0);show('quickv',1)}
@@ -1854,7 +1871,8 @@ function loadCourse(i,then){leaveMap();['title','results','pausev','quickv','tal
   if(built===i){then();return}
   mode='load';$('game').classList.add('hide');const L=$('load');L.textContent='Building '+COURSES[i].name+'…';L.hidden=false;
   setTimeout(()=>{setCourse(i);L.hidden=true;camInit=false;then()},60)}
-function toTitle(){leaveMap();mode='title';gmode='race';cup=null;ev=null;const st=EVENTS.reduce((a,e)=>a+nStars(bits(e)),0);$('campT').textContent=st?`Campaign: ${st} of ${EVENTS.length*3} stars · next up: ${EVENTS[nextEv()].name}`:'Start at the base. Race your way to the summit.';selC=COURSES.indexOf(CP);qPk=CP.p||0;renderCourses();resetRace();riders.forEach(P=>{P.v=12});
+function campNote(){const st=EVENTS.reduce((a,e)=>a+nStars(bits(e)),0);$('campT').textContent=st?`Campaign: ${st} of ${EVENTS.length*3} stars · next up: ${EVENTS[nextEv()].name}`:'Start at the base. Race your way to the summit.';}
+function toTitle(){leaveMap();mode='title';gmode='race';cup=null;ev=null;campNote();selC=COURSES.indexOf(CP);qPk=CP.p||0;renderCourses();resetRace();riders.forEach(P=>{P.v=12});
   ['pausev','results','garv','helpv','setv','quickv','talkv','freev'].forEach(v=>show(v,0));show('title',1);$('game').classList.add('hide');showBest();
   $('garB').textContent='Garage'+(prog.fresh.length?' · '+prog.fresh.length+' new':'');camInit=false}
 function startRace(){audioInit();if(AC&&AC.state=='suspended')AC.resume();resetRace();mode='count';countT=3.2;camInit=false;show('title',0);show('results',0);show('pausev',0);$('game').classList.remove('hide');$('count').textContent='3';tj=tb=false;
@@ -1881,7 +1899,7 @@ function startFree(id){const f=FINFO[id],df={easy:0.78,normal:1,hard:1.22}[SET.d
   fs={id,run:0,me:[],riv};gmode='free';loadCourse(COURSES.findIndex(c=>c.id==id),()=>{gmode='free';startRace()})}
 const fsR=n=>n==2?3:n; // the rivals finish before your last run, so you know exactly what to beat
 const fsBoard=n=>[{i:0,b:Math.max(0,...fs.me.slice(0,n)),l:fs.me[n-1]},...fs.riv.map((r,k)=>({i:k+1,b:Math.max(0,...r.slice(0,fsR(n))),l:r[fsR(n)-1]}))].sort((a,b)=>b.b-a.b);
-function freeFinish(){fs.me[fs.run]=me.score;const r=fsRec(fs.id),old=r.hs,B=fsBoard(fs.run+1),pl=B.findIndex(q=>q.i==0)+1,fin=fs.run==2;fs.nh=me.score>old;fs.old=old;if(fs.nh)r.hs=me.score;if(fin&&pl==1)r.wins++;saveProg();finWait=2.4;
+function freeFinish(){fs.me[fs.run]=me.score;const r=fsRec(fs.id),old=r.hs,B=fsBoard(fs.run+1),pl=B.findIndex(q=>q.i==0)+1,fin=fs.run==2;fs.nh=me.score>old;fs.old=old;if(fs.nh)r.hs=me.score;if(fin&&pl==1)r.wins++;checkGear();saveProg();finWait=2.4;
   blip(660,0.2);setTimeout(()=>blip(880,0.2),150);cheer();const md=medal(fs.id,me.score);
   if(fin&&pl==1){showBanner('YOU WIN!',`${CP.name} · best run ${B[0].b.toLocaleString()}`);finWait=3.8}else if(fs.nh&&md&&md!=medal(fs.id,old)){showBanner(md.toUpperCase()+'!',`${CP.name} · ${me.score.toLocaleString()} points`);finWait=3.6}else if(fs.nh&&old){showBanner('NEW HIGH SCORE!',`${CP.name} · ${me.score.toLocaleString()} points`);finWait=3.4}}
 function freeResults(){const n=fs.run+1,B=fsBoard(n),pl=B.findIndex(q=>q.i==0)+1,fin=n==3,mine=B[pl-1],sc=v=>v===undefined?'':v.toLocaleString();$('resL').textContent=fin?'Final standings':`After run ${n} of 3`;
@@ -1891,9 +1909,10 @@ function freeResults(){const n=fs.run+1,B=fsBoard(n),pl=B.findIndex(q=>q.i==0)+1
     (fin?`Best run ${mine.b.toLocaleString()}`:pl==1?(n==2?'You have already won. Can you go bigger?':'You lead. Can you go bigger?'):n==2?`The others are done. Beat ${need.toLocaleString()} to win`:`You need more than ${need.toLocaleString()} to take the lead`)+(fs.nh?' · new high score':'')+(fin&&nx?` · next medal at ${nx.toLocaleString()}`:''),fin?'Go again':`Drop in: run ${n+1}`]}
 $('freeGo').onclick=openFree;$('freeC').onclick=e=>{const b=e.target.closest('button');if(b)startFree(b.dataset.f)};$('freeDone').onclick=()=>{show('freev',0);CP.free?loadCourse(fsBack,toTitle):toTitle()};
 let garageView=false;
+const gearP=([a,b])=>`<br><b>${a.toLocaleString()} / ${b.toLocaleString()}</b>`;
 function itemHTML(it,t){const own=prog.un.includes(it.id),eq=prog[t=='o'?'outfit':'board']==it.id,nw=prog.fresh.includes(it.id);
   const sw=t=='o'?`<span class="sw" style="background:linear-gradient(90deg,${hex(it.jacket)} 0 50%,${hex(it.pants)} 50% 78%,${hex(it.helmet)} 78%)"></span>`:`<img class="sw" alt="" src="${boardURL(it)}">`;
-  return`<button class="item" data-t="${t}" data-id="${it.id}" aria-pressed="${eq}"${own?'':' disabled'}>${sw}<b>${it.name}${nw?'<em>New</em>':''}</b><small>${eq?'Equipped':own?'Tap to equip':'Locked: '+it.req}</small></button>`}
+  return`<button class="item" data-t="${t}" data-id="${it.id}" aria-pressed="${eq}"${own?'':' disabled'}>${sw}<b>${it.name}${nw?'<em>New</em>':''}</b><small>${eq?'Equipped':own?'Tap to equip':it.req+(it.n?gearP(it.n()):'')}</small></button>`}
 let gTab='o';
 $('gTab').onclick=e=>{const b=e.target.closest('button');if(b){gTab=b.dataset.t;renderGarage()}};
 function renderGarage(){show('gsO',gTab=='o');show('gsB',gTab=='b');[...$('gTab').children].forEach(b=>{const t=b.dataset.t,n=prog.fresh.filter(id=>(t=='o'?OUTFITS:BOARDS).some(x=>x.id==id)).length;b.setAttribute('aria-pressed',t==gTab);b.textContent=(t=='o'?'Outfits':'Boards')+(n?` · ${n} new`:'')});$('gOut').innerHTML=OUTFITS.map(o=>itemHTML(o,'o')).join('');$('gBrd').innerHTML=BOARDS.map(b=>itemHTML(b,'b')).join('');$('gCount').textContent=`${prog.un.length} of ${OUTFITS.length+BOARDS.length} unlocked`}
@@ -1909,7 +1928,12 @@ function renderSet(){$('setRows').innerHTML=SROWS.map(r=>`<div class="row"><span
 $('setRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=SROWS.find(r=>r.k==b.dataset.k),v=r.o.find(o=>String(o[0])==b.dataset.v)[0];
   SET[r.k]=v;saveSet();renderSet();if(r.k=='quality')applyQuality();if(r.k=='music')setMusic();if(r.k=='fps'&&!v)$('fps').textContent=''});
 let setFrom='title';
-function openSet(from){setFrom=from;show(from,0);renderSet();show('setv',1)}
+let rsAsk=0;
+function renderRs(){const n=starN();show('rsBox',setFrom=='title');$('rsRow').innerHTML=rsAsk==1?`<span>Delete ${n} star${n==1?'':'s'} and start over?<small>You keep your gear, best times and Freestyle scores.</small></span><div class="seg"><button data-r="0">Cancel</button><button data-r="2" class="bad">Yes, restart</button></div>`
+  :`<span>Campaign<small>${rsAsk==2?'Restarted. Your next event is '+EVENTS[0].name+'.':Object.keys(camp().s).length?n+' of '+EVENTS.length*3+' stars':'Not started yet'}</small></span><div class="seg"><button data-r="1"${Object.keys(camp().s).length?'':' disabled'}>Restart campaign</button></div>`}
+$('rsRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;rsAsk=+b.dataset.r;if(rsAsk==2)resetCamp();renderRs()};
+function resetCamp(){prog.camp={s:{},z:0};saveProg();if(map)map.clouds.forEach((C,z)=>{if(z)C.mt.opacity=0.95});mapSel=mapG=mapF=0;campNote()}
+function openSet(from){setFrom=from;rsAsk=0;renderRs();show(from,0);renderSet();show('setv',1)}
 $('setOpen').onclick=()=>openSet('title');$('setOpen2').onclick=()=>openSet('pausev');
 $('setDone').onclick=()=>{show('setv',0);show(setFrom,1)};
 $('menu').onclick=()=>{if(gmode=='free')openFree();else if(gmode!='camp')toTitle();else if(evRes.pass)startRace();else openMap(EVENTS.indexOf(ev))};$('quit').onclick=()=>gmode=='free'?openFree():gmode=='camp'?openMap(EVENTS.indexOf(ev)):toTitle();
@@ -2183,7 +2207,7 @@ function loop(ts){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({bestAll,prog}));
 function boot(d){if(d&&d.prog&&d.prog.un&&d.prog.un.length>prog.un.length)prog=d.prog;if(d&&d.bestAll&&!Object.keys(bestAll).length)bestAll=d.bestAll;
-  setCourse(0);$('load').hidden=true;window.__booted=1;try{webkit.messageHandlers.log.postMessage('booted')}catch(e){};applyLook();toTitle();requestAnimationFrame(loop)}
+  checkGear();newUnl=[];setCourse(0);$('load').hidden=true;window.__booted=1;try{webkit.messageHandlers.log.postMessage('booted')}catch(e){};applyLook();toTitle();requestAnimationFrame(loop)}
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 }
 </script>
