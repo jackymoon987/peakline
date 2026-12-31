@@ -53,6 +53,7 @@ body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--snow);background:#9fc
 #call b{display:block;font:clamp(24px,4.6vw,42px)/1.05 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink),0 4px 18px rgba(13,42,69,.6)}
 #call span{display:block;margin-top:4px;font:700 19px/1.2 Barlow,sans-serif;color:var(--sun);text-shadow:0 1px 4px rgba(13,42,69,.8)}
 #live{position:fixed;left:50%;top:42%;transform:translateX(-50%);font:28px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 0 var(--ink);pointer-events:none}
+.fcards{display:grid;grid-template-columns:repeat(3,1fr);text-shadow:none;gap:10px;margin:8px auto;width:min(860px,92vw);position:relative;left:50%;transform:translateX(-50%)}@media(max-height:400px){#freev h2{font-size:26px;margin:0}#freev .note{margin:2px 0}.fcards{margin:4px auto}.fcard{padding:8px 12px}.fcard p{font-size:14px;margin-bottom:4px}#freev .ghost{padding-top:6px;padding-bottom:6px}}@media(max-width:560px){.fcards{grid-template-columns:1fr}}.fcard{border-radius:14px;padding:12px 14px;background:rgba(13,42,69,.72);text-align:left;display:flex;flex-direction:column}.fcard h3{margin:0 0 4px;font:24px/1 Anton,Impact,sans-serif}.fcard p{margin:0 0 7px;font-size:15px;line-height:1.3}.fcard .fm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:700}.fcard .fm span{opacity:.8}.fcard .fm span.on{opacity:1;color:#ffc53d}.fcard .fh{font-weight:700}.fcard .go{margin:auto 0 0;align-self:flex-start}
 #meter{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);width:min(320px,40vw);pointer-events:none;text-align:center}
 #meter .bar{height:12px;border-radius:6px;background:rgba(13,42,69,.5);border:2px solid rgba(255,255,255,.85);overflow:hidden}
 #fill{height:100%;width:0;background:var(--acc);transition:width .15s}
@@ -202,7 +203,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
   <div class="card">
     <h1>PEAKLINE</h1>
     <p class="sub">Golden hour edition · six riders, three peaks</p>
-    <div class="btns"><button class="go" id="campGo">Campaign</button><button class="go alt" id="quickGo">Quick play</button></div>
+    <div class="btns"><button class="go" id="campGo">Campaign</button><button class="go alt" id="quickGo">Quick play</button><button class="go alt" id="freeGo">Freestyle</button></div>
     <p class="note" id="campT"></p>
     <div class="links"><button class="ghost" id="helpB">How to play</button><button class="ghost" id="garB">Garage</button><button class="ghost" id="setOpen">Settings</button></div>
     <p class="port">Turn your phone sideways for the best view.</p>
@@ -216,6 +217,13 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
     <p class="note" id="bestT"></p>
     <div class="btns"><button class="go" id="start">Single race</button><button class="go alt" id="trial">Time trial</button><button class="go alt" id="cupGo">Cup · 3 races</button></div>
     <button class="ghost" id="quickDone">Back</button></div>
+</div>
+
+<div class="ov" id="freev" hidden>
+  <div class="card"><h2>Freestyle</h2>
+    <p class="note">Three runs, best one counts. Mix your tricks: repeats score less.</p>
+    <div class="fcards" id="freeC"></div>
+    <button class="ghost" id="freeDone">Back</button></div>
 </div>
 
 <div id="mapv" hidden>
@@ -236,6 +244,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
       <div><b>Boost</b><br>Tricks, carves and gold markers fill it. Boost into a rider to knock them down.</div>
       <div><b>On fire</b><br>A full meter means more speed and double points for 10 seconds. Hit Boost in the air for a Supernova. On a rail, hold Boost and use the stick: worm, backspin, handstand, moonwalk. Let go before you land or reach a chair.</div>
       <div><b>Corners</b><br>Orange arrows warn you. Ride high on the bank for grip and speed. Steering help is in Settings.</div>
+      <div><b>Freestyle</b><br>Slopestyle, Superpipe and Big Air: three runs, best score wins. Go high, land clean, and mix your tricks, because repeats score less.</div>
       <div><b>Campaign</b><br>Climb three peaks. Earn the first star of an event to open the next.</div>
     </div>
     <p class="note kbd">Keyboard: arrows or WASD, Space to jump/grab, Shift to boost, Esc to pause.</p>
@@ -319,7 +328,11 @@ const COURSES=[
  {id:'descent',p:2,wild:1,rail:'log',heli:1,turns:[[130,420,48,2,'t'],[500,940,-42,2],[1565,1755,-50,1,'v'],[1800,2340,46,3]],plan:[['bowl',430,980],['high',955,1112,-12,9,5],['drop',1120,6],['isl',1300,1560],['bowl',1760,2350]],name:'First Descent',blurb:'a helicopter drop into deep powder, with no marked track',W:22,len:2800,seed:12121,a1:26,f1:160,p1:0.8,a2:10,f2:64,p2:2.0,sl:0.43,kick:0.72,gap:[90,45],nz:311,trees:[260,900],rock:[0x3a3d44,0x5a5a5e],sun:[29,202],light:[1,0.93,0.82],sky:{zen:[0.03,0.13,0.46],hor:[0.46,0.62,0.86],warm:[1.1,0.9,0.68],cloud:[0.76,0.78,0.84],cover:0.18}},
  {id:'pillow',p:2,wild:1,rail:'log',turns:[[120,285,-36,1]],plan:[['pillow',300,740],['drop',850,5],['pillow',960,1420],['isl',1530,1690],['pillow',1800,2240]],name:'Pillow Line',blurb:'bounce down stacks of snow pillows deep in the forest',W:17,len:2600,seed:44144,a1:20,f1:118,p1:1.3,a2:8,f2:46,p2:0.2,sl:0.42,kick:0.68,gap:[90,45],nz:337,trees:[1900,2200],rock:[0x3a3d44,0x5a5a5e],sun:[17,262],light:[1,0.88,0.76],snow:1.6,fog:1.3,sky:{zen:[0.12,0.22,0.46],hor:[0.56,0.62,0.74],warm:[1.0,0.82,0.66],cloud:[0.56,0.6,0.68],cover:0.62}},
  {id:'cliff',p:2,wild:1,rail:'log',props:'spire',turns:[[110,340,44,2],[490,670,-46,1,'v'],[825,1020,46,2],[1185,1570,-50,3,'v'],[1725,1945,48,2]],plan:[['band',360,470,13],['band',690,800,14],['band',1040,1160,16],['wide',1260,1480],['band',1590,1710,15],['band',1960,2080,18]],name:'Cliff Band',blurb:'three ways down every cliff: left is biggest and fastest, right is safest',W:18,len:2700,seed:60606,a1:18,f1:135,p1:2.7,a2:8,f2:52,p2:1.5,sl:0.36,kick:0.6,gap:[90,45],nz:359,trees:[120,420],rock:[0x33343a,0x565458],sun:[12,222],light:[1,0.7,0.46],sky:{zen:[0.1,0.18,0.44],hor:[0.66,0.56,0.6],warm:[1.4,0.7,0.4],cloud:[0.5,0.42,0.5],cover:0.4}},
- {id:'avalanche',p:2,wild:1,rail:'log',turns:[[130,515,44,3],[670,1230,-48,4],[1735,1860,-40,1],[1985,2510,48,4]],plan:[['drop',560,5],['wide',760,1160],['drop',1330,7],['isl',1500,1720],['drop',1900,6],['wide',2050,2460],['drop',2560,8]],name:'Avalanche',blurb:'the steepest face in the range, and it is about to let go',W:19,len:3000,seed:90909,a1:22,f1:140,p1:0.1,a2:9,f2:58,p2:2.6,sl:0.46,kick:0.7,gap:[92,44],nz:389,trees:[420,900],rock:[0x33343a,0x565458],sun:[34,196],light:[0.96,0.96,1],sky:{zen:[0.06,0.17,0.48],hor:[0.52,0.66,0.84],warm:[1.0,0.92,0.8],cloud:[0.7,0.74,0.82],cover:0.45}}];
+ {id:'avalanche',p:2,wild:1,rail:'log',turns:[[130,515,44,3],[670,1230,-48,4],[1735,1860,-40,1],[1985,2510,48,4]],plan:[['drop',560,5],['wide',760,1160],['drop',1330,7],['isl',1500,1720],['drop',1900,6],['wide',2050,2460],['drop',2560,8]],name:'Avalanche',blurb:'the steepest face in the range, and it is about to let go',W:19,len:3000,seed:90909,a1:22,f1:140,p1:0.1,a2:9,f2:58,p2:2.6,sl:0.46,kick:0.7,gap:[92,44],nz:389,trees:[420,900],rock:[0x33343a,0x565458],sun:[34,196],light:[0.96,0.96,1],sky:{zen:[0.06,0.17,0.48],hor:[0.52,0.66,0.84],warm:[1.0,0.92,0.8],cloud:[0.7,0.74,0.82],cover:0.45}},
+ // freestyle venues (free): no race, best score wins. They are not on any peak, so they never show in quick play.
+ {id:'slope',free:'slope',p:9,turns:[],plan:[],name:'Slopestyle',blurb:'rails up top, big jumps below',W:18,len:1290,seed:1998,a1:0,f1:100,p1:0,a2:0,f2:50,p2:0,sl:0.37,kick:0,gap:[95,50],nz:391,trees:[200,500],rock:[0x4a4038,0x6d6256],sun:[40,214],light:[1,0.95,0.86],sky:{zen:[0.12,0.25,0.52],hor:[0.66,0.66,0.72],warm:[1.3,0.74,0.4],cloud:[0.5,0.5,0.58],cover:0.52}},
+ {id:'superpipe',free:'pipe',p:9,turns:[],plan:[['pipe',62,1130]],ph:7,name:'Superpipe',blurb:'one long floodlit halfpipe',night:1,W:11.5,len:1200,seed:1980,a1:0,f1:100,p1:0,a2:0,f2:50,p2:0,sl:0.34,kick:0,gap:[95,50],nz:411,trees:[200,500],rock:[0x3f3b3a,0x5e5852],sun:[34,196],light:[0.16,0.22,0.38],sky:{zen:[0.008,0.018,0.055],hor:[0.03,0.05,0.11],warm:[0.06,0.085,0.16],cloud:[0.03,0.042,0.08],cover:0.3}},
+ {id:'bigair',free:'air',p:9,turns:[],plan:[],name:'Big Air',blurb:'one enormous jump',night:1,W:13,len:610,seed:2002,a1:0,f1:100,p1:0,a2:0,f2:50,p2:0,sl:0.45,kick:0,gap:[95,50],nz:433,trees:[200,500],rock:[0x3f3b3a,0x5e5852],sun:[34,196],light:[0.16,0.22,0.38],sky:{zen:[0.008,0.018,0.055],hor:[0.03,0.05,0.11],warm:[0.06,0.085,0.16],cloud:[0.03,0.042,0.08],cover:0.3}}];
 let CP=COURSES[0];
 // The centre line: gentle wiggles plus the course's real turns. Direction is summed into a table, one entry per metre:
 // X = sideways position, M = its slope, C = how hard it bends (-1..1), S = extra descent of the steep run-ins, V = drop outside, N = net, T = trees
@@ -340,7 +353,10 @@ const cx=s=>{const B=TB&&TB.cp===CP?TB:track();let f=s-TO;if(f<0)f=0;else if(f>B
 const cxd=s=>tl('M',s);
 // how far the course strays from a straight line over the next 70 m: jumps only go where the landing is on the track
 const strays=e=>{let v=0;for(let t=10;t<=70;t+=10)v=Math.max(v,Math.abs(cx(e+t)-cx(e)-cxd(e)*t));return v};
-const baseR=s=>-CP.sl*s+3*Math.sin(s/53)+1.6*Math.sin(s/23+2);
+// Big Air has its own profile: steep run-in, a deck behind the lip, a long steep landing, a flat run-out
+let AIRT=null;const airSl=s=>0.2+0.44*sm01((s-15)/40)-0.3*sm01((s-205)/45)+0.36*sm01((s-285)/35)-0.62*sm01((s-440)/75);
+function airR(s){if(!AIRT){AIRT=new Float64Array(2700);for(let i=1;i<2700;i++)AIRT[i]=AIRT[i-1]-airSl(i-600.5)}const f=clamp(s+600,0,2698.99),i=Math.floor(f);return AIRT[i]+(AIRT[i+1]-AIRT[i])*(f-i)}
+const baseR=s=>CP.free?(CP.free=='air'?airR(s):-CP.sl*s):-CP.sl*s+3*Math.sin(s/53)+1.6*Math.sin(s/23+2);
 const base=s=>(s<=LEN+40?baseR(s):baseR(LEN+40)-(s-LEN-40)*0.05)-dropAt(s)-tl('S',s);
 // ---- track shapes: each course's plan is a list of sections; msk() is how much of a shape applies at s (0..1)
 const sm01=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
@@ -364,7 +380,7 @@ function bandH(s,d){for(const a of SEC.band)if(s>a[1]&&s<a[2]){const L=a[2]-a[1]
 function pillH(s,d){const R=19,r=Math.floor(s/R),t=s/R-r,c=(d+(r%2?5:0))/10,i=Math.floor(c+0.5),e=(c-i)*2,g=0.55+0.45*hash(r,i+40);if(hash(r*3,i+9)<0.18)return 0;return 2.6*g*sm01(t/0.7)*(1-sm01((t-0.88)/0.1))*Math.pow(Math.max(0,1-e*e),0.6)}
 const wAt=s=>shp(s).w;
 // height across the piste itself, relative to its centre line
-function floorH(q,d){let h=0;const u=Math.min(1,Math.abs(d)/q.w);if(q.p)h+=q.p*5.4*Math.pow(u,3);if(q.o)h+=q.o*4.2*u*u;if(q.c&&d*q.c<0)h+=Math.abs(q.c)*(1-q.p)*(q.r?1:q.v?1.2:3.4)*u*u*(0.35+0.65*u);if(q.r)h-=q.r*0.35*u*u;if(q.k)h+=q.k*pillH(q.s,d);if(q.d)h+=bandH(q.s,d);if(CP.wild&&q.s>30&&q.s<LEN-30)h+=(vn(q.s/34+CP.nz,d/13)-0.5)*1.7;return h}
+function floorH(q,d){let h=0;const u=Math.min(1,Math.abs(d)/q.w);if(q.p)h+=q.p*(CP.ph||5.4)*Math.pow(u,3);if(q.o)h+=q.o*4.2*u*u;if(q.c&&d*q.c<0)h+=Math.abs(q.c)*(1-q.p)*(q.r?1:q.v?1.2:3.4)*u*u*(0.35+0.65*u);if(q.r)h-=q.r*0.35*u*u;if(q.k)h+=q.k*pillH(q.s,d);if(q.d)h+=bandH(q.s,d);if(CP.wild&&q.s>30&&q.s<LEN-30)h+=(vn(q.s/34+CP.nz,d/13)-0.5)*1.7;return h}
 function side(s,d){const q=shp(s),k=Math.abs(d)-q.w,fl=q.x?floorH(q,d):0,qp=q.p,qr=edgeAt(q,d);if(k<=0)return fl;
   const far=clamp((k-60)/500,0,1),amp=far*far*(3-2*far)*(80+k*0.45);
   let h=(4.5*(1-Math.exp(-k/4))+0.16*k+0.00035*k*k+(Math.pow(ridge(s/300+CP.nz,d/300),1.5)-0.24)*amp*1.15+(vn(s/22+CP.nz*3,d/22)-0.5)*Math.min(1,k/6)*(2+k*0.04))*cutW(s,cx(s)+d);if(cuts.length)h-=pitAt(s,cx(s)+d);
@@ -389,7 +405,7 @@ const grX=(f,q)=>f.line?lineX(f,q):cx(q)+f.d,grY=(f,q)=>f.line?lineY(f,q):railY(
 const pitAt=(q,x)=>{let h=0;for(const c of cuts)if(c.pit&&q>c.pit[0]&&q<c.pit[1])h=Math.max(h,sm01((q-c.pit[0])/3)*sm01((c.pit[1]-q)/3)*(1-sm01((Math.abs(x-xsc(c,q))-8)/4)));return h*10};
 function genCourse(){
   seed=CP.seed;feats=[];cuts=[];isl=[];kicks=[];setPlan();const mega=SEC.mega&&SEC.mega[0];
-  for(let s=150;s<(mega?mega[1]-90:LEN-300);){
+  for(let s=150;!CP.free&&s<(mega?mega[1]-90:LEN-300);){
     if(blocked(s,s+30)||inSec('bowl',s,20)){s+=20;rnd();continue}
     if(inSec('ridge',s,20)){const e=s+12;let dv=0;for(let t=0;t<=66;t+=11)dv=Math.max(dv,Math.abs(cx(e+t)-cx(e)-cxd(e)*t));if(dv>5.5){s+=8;continue}feats.push({t:'k',s0:s,L:12,H:1.9,d:0,w:9});s+=CP.gap[0]*1.3+rnd()*40;continue}
     if(strays(s+12)>W*0.55){feats.push({t:'r',s0:s,s1:s+34,d:(rnd()<.5?-1:1)*W*0.45});s+=CP.gap[0]*1.15+rnd()*CP.gap[1];continue}
@@ -420,27 +436,53 @@ function genCourse(){
   for(const a of SEC.liftramp||[]){const d=wAt(a[1])-4;clearFor(a[1]-45,a[1]+20,d,16)}
   for(const a of SEC.liftramp||[])feats.push({t:'k',s0:a[1],L:15,H:5,d:wAt(a[1])-4,w:7,lift:1});
   if(mega)feats.push({t:'k',s0:mega[1]-16,L:16,H:5.6,d:0,w:18,big:1});
-  else feats.push({t:'k',s0:LEN-200,L:16,H:5.2,d:0,w:14,big:1});
+  else if(CP.free=='slope'){
+    // three rail sections, then four rounds of jumps; two or three features side by side each time
+    const R=(s0,L,d)=>feats.push({t:'r',s0,s1:s0+L,d,park:1}),K=(s0,L,H,d,w)=>feats.push({t:'k',s0,L,H,d,w,big:1});
+    R(95,46,-8);R(95,60,0);R(95,46,8);
+    R(215,40,-9);K(219,12,3,0,8);R(215,40,9);
+    R(335,74,-6);R(335,34,6);R(381,34,6);
+    K(500,13,3.6,-8,8);K(500,16,5,7,10);
+    K(665,16,5,-7,10);K(665,13,3.6,8,8);
+    K(830,17,5.6,0,13);
+    K(1000,22,7.6,0,16)}
+  else if(CP.free=='air')feats.push({t:'k',s0:206,L:44,H:15,d:0,w:16,big:1,air:1});
+  else if(!CP.free)feats.push({t:'k',s0:LEN-200,L:16,H:5.2,d:0,w:14,big:1});
   if(!CP.lift){let left=3,last=-1e9;for(const f of feats.filter(f=>f.t=='r').sort((a,b)=>a.s0-b.s0)){if(left<1||f.s0-last<350)continue;const e=f.s0+64;
     if(e>LEN-230||DROPS.some(D=>e>D[0]-25&&f.s0<D[0]+20)||(CP.wild&&['pillow','band'].some(t=>inSec(t,f.s0+32,40)))||isl.some(q=>q.s1>f.s0-5&&q.s0<e+15&&Math.abs(q.d-f.d)<5)||feats.some(g=>g!==f&&(g.s1||g.s0+g.L)>f.s0-4&&g.s0<e+18&&Math.abs(g.d-f.d)<((g.w||1)/2+2.5)))continue;
     let ok=true;for(let q=f.s0;q<e+10;q+=4)if(Math.abs(f.d)>wAt(q)-2||shp(q).p>0.05)ok=false;if(ok){f.s1=e;left--;last=e}}}
+  if(!CP.free)fillJumps();
   feats.sort((a,b)=>a.s0-b.s0);
   lampList();
   feats.forEach(f=>f.e=f.t=='k'?f.s0+f.L:f.s1);
   kicks=feats.filter(f=>f.t=='k');rails=feats.filter(f=>f.t=='r');genLift();
   // shortcuts: straight tree-lined paths that cut the inside of a bend
-  if(!CP.wild)for(let s=300;s<LEN-450&&cuts.length<3;s+=10){
+  if(!CP.wild&&!CP.free)for(let s=300;s<LEN-450&&cuts.length<3;s+=10){
     for(const L of[200,230,260]){const sb=s+L;let mx=-1e9,mn=1e9;
       for(let t=0.15;t<=0.851;t+=0.05){const ss=s+L*t,dv=cx(s)+(cx(sb)-cx(s))*t-cx(ss);mx=Math.max(mx,dv);mn=Math.min(mn,dv)}
       const sg=mx>-mn?1:-1,dev=sg>0?mx:-mn,other=sg>0?mn:-mx;
       const clear=!(CP.turns||[]).some(t=>s<t[1]+20&&sb>t[0]-20)&&!blocked(s-10,sb+10)&&!inSec('ridge',s,L+20)&&!inSec('bowl',s,L+20)&&!inSec('wide',s,L+20)&&!feats.some(f=>(f.e>s-30&&f.s0<s+25)||(f.e>sb-30&&f.s0<sb+25));
       if(dev>11&&dev<34&&other>-2&&clear){cuts.push({sa:s,sb,sg,x0:cx(s)+sg*(W-3),x1:cx(sb)+sg*(W-3)});s=sb+150;break}}}
 }
+// No long stretch without a jump: walk down the course and fit a kicker wherever the last one is far behind. These may sit in
+// corners, so the flight follows the bend (cv) and lands you back on your line. There is always room to ride past.
+function fillJumps(){
+  const ev=[...feats.filter(f=>f.t=='k').map(f=>f.s0),...feats.filter(f=>f.hi).map(f=>f.s0+f.L),...DROPS.map(D=>D[0])].sort((a,b)=>a-b),end=LEN-330;ev.push(LEN-200);let last=40,n=0;
+  const fits=(s,L,d,w)=>{const e=s+L,r=w/2;
+    if(DROPS.some(D=>e>D[0]-60&&s<D[0]+60)||['tunnel','hall','bridge','station','pillow','pipe','band'].some(t=>SEC[t]&&SEC[t].some(z=>e+75>z[1]-8&&s<z[2]+25)))return false;
+    for(let q=s-15;q<e+70;q+=6)if(Math.abs(d)+r>wAt(q)-(q<e?1:0)+(q>e?r-1.5:0))return false;
+    if(isl.some(q=>q.s1>s-16&&q.s0<e+72&&Math.abs(q.d-d)<r+3.6))return false;
+    if(cuts.some(c=>s<(c.leap?c.lip+20:c.sa+30)&&e>c.sa-60))return false;
+    return!feats.some(f=>{const a=f.s0,b=f.s1||f.s0+f.L,g=Math.abs(f.d-d)-r-(f.w||0.8)/2;return b>s-28&&a<e+(f.t=='r'?55:70)&&g<(f.t=='r'?1:1.5)})};
+  for(let i=0;i<ev.length;i++){const nx=ev[i];while(nx-last>290){let ok=0;
+      for(let s=last+175;s<Math.min(nx-125,end);s+=7){const big=n%3==1,W1=wAt(s),sd=hash(s|0,CP.seed&1023)<0.5?-1:1;
+        for(const[L,Ht,w]of big?[[15,4.4,9],[12,3.1,7]]:[[12,3.1,7]]){for(const u of[0.42*sd,-0.42*sd,0,0.62*sd,-0.62*sd]){const d=u*(W1-1);if(W1<11&&Math.abs(u)<0.1)continue;if(!inSec('ridge',s,20)?fits(s,L,d,w):fits(s,L,0,7)){feats.push({t:'k',s0:s,L,H:inSec('ridge',s,20)?2.2:Ht,d:inSec('ridge',s,20)?0:d,w,cv:1});ok=s;break}}if(ok)break}if(ok)break}
+      if(!ok)break;last=ok;n++}last=Math.max(last,nx)}}
 // night courses: floodlights every 48 m. Their pools are baked into the snow's vertex colours (free at any distance);
 // three real lights follow the player to light riders and trees.
 let LAMPS=[];const LS=48;
-function lampList(){LAMPS=[];if(!CP.night)return;for(let s=0,i=0;s<=LEN+LS;s+=LS,i++){const sd=i%2?1:-1,x=cx(s)+sd*(wAt(s)+3-2.8*Math.max(shp(s).r,shp(s).p));if(inSec('tunnel',s,6)||inSec('hall',s,4)){LAMPS.push([cx(s),base(s)+8.2,s]);continue}LAMPS.push([x,H(x,s)+8.5,s])}}
-function lampAt(x,y,s){let f=0;const k=Math.round(s/LS);for(let i=Math.max(0,k-1);i<=Math.min(LAMPS.length-1,k+1);i++){const L=LAMPS[i],dx=L[0]-x,dy=L[1]-y,ds=L[2]-s,q=dx*dx+dy*dy+ds*ds;f+=Math.max(dy,0.5)/Math.sqrt(q)/(q+30)}return f*700}
+function lampList(){LAMPS=[];if(!CP.night)return;for(let s=0,i=0;s<=LEN+LS;s+=LS,i++){const sd=i%2?1:-1,x=cx(s)+sd*(wAt(s)+(CP.free?8.5:3-2.8*Math.max(shp(s).r,shp(s).p)));if(inSec('tunnel',s,6)||inSec('hall',s,4)){LAMPS.push([cx(s),base(s)+8.2,s]);continue}LAMPS.push([x,H(x,s)+8.5,s])}}
+function lampAt(x,y,s){let f=0;const k=Math.round(s/LS);for(let i=Math.max(0,k-1);i<=Math.min(LAMPS.length-1,k+1);i++){const L=LAMPS[i],dx=L[0]-x,dy=L[1]-y,ds=L[2]-s,q=dx*dx+dy*dy+ds*ds;f+=Math.max(dy,0.5)/Math.sqrt(q)/(q+30)}return f*(CP.free?1150:700)}
 const LAMPC0=[1.5,1,0.52],LAMPC=[1.5,1,0.52];
 function lampC(s){if(CP.neon){const u=0.5+0.5*Math.sin(s/38);LAMPC[0]=1.5*u+0.12*(1-u);LAMPC[1]=0.18*u+0.95*(1-u);LAMPC[2]=1.05*u+1.35*(1-u)}else for(let i=0;i<3;i++)LAMPC[i]=LAMPC0[i];return LAMPC}
 function xsc(c,s){return c.x0+(c.x1-c.x0)*(s-c.sa)/(c.sb-c.sa)}
@@ -512,7 +554,7 @@ const sc=sunL.shadow.camera;sc.left=-42;sc.right=42;sc.top=42;sc.bottom=-42;sc.n
 sunL.shadow.bias=-0.0005;sunL.shadow.normalBias=0.07;
 scene.add(sunL,sunL.target);
 const lampL=[0,1,2].map(()=>{const l=new THREE.PointLight(0xffc27a,0,46,1.6);l.visible=false;scene.add(l);return l});
-function updLamps(P){if(!CP.night)return;const k=Math.round(P.s/LS);lampL.forEach((l,j)=>{let i=k-1;while(((i%3)+3)%3!=j)i++;const L=LAMPS[i];if(!L){l.intensity=0;return}l.position.set(L[0],L[1],-L[2]);{const c=lampC(L[2]);l.color.setRGB(c[0]/1.5,c[1]/1.5,c[2]/1.5)}l.intensity=2.6*clamp((78-Math.abs(L[2]-P.s))/24,0,1)})}
+function updLamps(P){if(!CP.night)return;const k=Math.round(P.s/LS);lampL.forEach((l,j)=>{let i=k-1;while(((i%3)+3)%3!=j)i++;const L=LAMPS[i];if(!L){l.intensity=0;return}l.position.set(L[0],CP.free?Math.max(L[1],P.y+6):L[1],-L[2]);{const c=lampC(L[2]);l.color.setRGB(c[0]/1.5,c[1]/1.5,c[2]/1.5)}l.intensity=(CP.free?3:2.6)*clamp((78-Math.abs(L[2]-P.s))/24,0,1)})}
 let envRT=null;
 // Post chain: scene in linear HDR (half float, 4x MSAA) -> wide bloom -> automatic exposure -> film curve and grade.
 // If the device can't render to half float, the scene draws straight to the screen with per-material tone mapping.
@@ -838,6 +880,19 @@ function clearWorld(){
 // what stands beside (and over) the track: bridges, houses, tunnels, ice, crystals, ridge ropes
 function inst(geo,mat,list,shadow=1,to=world){if(!list.length)return;const m=new THREE.InstancedMesh(geo,mat,list.length),o=new THREE.Object3D();
   list.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.scale.set(a[3],a[4],a[5]);o.rotation.set(a[7]||0,a[6]||0,a[8]||0,'YXZ');o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.castShadow=!!shadow;m.receiveShadow=true;m.frustumCulled=false;to.add(m);return m}
+// freestyle venues: a crowd behind barriers, painted lips and big signs
+const pipeCol=f=>f=='pipe'?routeM:dye;
+function venue(){if(!CP.free)return;const B=new THREE.BoxGeometry(1,1,1),HD=new THREE.IcosahedronGeometry(0.55,0),mats=[...contM,...flagM],bo=mats.map(()=>[]),he=[],fe=[],lp=[],air=CP.free=='air';
+  const slope=CP.free=='slope',seg=air?[[255,520]]:slope?[[85,440],[495,1230]]:[[68,1122]];
+  for(const[a,b]of seg)for(let q=a;q<b;q+=1.1)for(const sd of[-1,1])for(let r=0;r<3;r++){const i=Math.round(q*10)+r*7,near=air?1:sm01((Math.sin(q/37+sd)+0.75)/0.5);if(hash(i,sd*3+r)>0.62*near)continue;
+    const w=wAt(q),d=sd*(w+(air?3:4.6)+r*1.1+hash(i,5)*0.5),x=cx(q)+d,y=H(x,q),k=0.9+hash(i,9)*0.25;bo[Math.floor(hash(i,2)*mats.length)].push([x,y+0.62*k,-q,0.46,1.25*k,0.34,hash(i,4)*0.6]);he.push([x,y+1.42*k,-q,0.3,0.32,0.3])}
+  for(const[a,b]of seg)for(let q=a;q<b;q+=4)for(const sd of[-1,1]){const w=wAt(q),x=cx(q)+sd*(w+(air?2.2:3.7));fe.push([x,H(x,q)+0.5,-q,0.08,0.9,3.7,0,Math.atan(base(q+1)-base(q))]);if(CP.free=='pipe')lp.push([cx(q)+sd*w,H(cx(q)+sd*w,q)+0.03,-q,0.22,0.05,4.05,0,Math.atan(base(q+1)-base(q))])}
+  if(air)for(let q=300;q<440;q+=20)lp.push([cx(q),H(cx(q),q)+0.02,-q,2*W-3,0.05,0.35,0,Math.atan(base(q+1)-base(q))]);
+  bo.forEach((l,i)=>inst(B,mats[i],l,0));inst(HD,std(0xd9a383,{roughness:0.8}),he,0);inst(B,orange,fe,0);if(slope)for(const f of kicks)for(const o of[f.L-1.1,f.L+26,f.L+44]){const q=f.s0+o;lp.push([cx(q)+f.d,H(cx(q)+f.d,q)+0.03,-q,f.w-1,0.05,0.4,0,Math.atan(H(cx(q)+f.d,q+0.4)-H(cx(q)+f.d,q-0.4))/0.8*0.8])}
+  inst(B,pipeCol(CP.free),lp,0);
+  const sign=(t,q,y,W0)=>{const m=canvasTex(1024,192,(g,w,h)=>{g.fillStyle='#0d2a45';g.fillRect(0,0,w,h);g.fillStyle='#ffb81f';g.fillRect(0,0,w,10);g.fillRect(0,h-10,w,10);g.fillStyle='#fff';g.font='bold 118px Anton, Impact, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+8)}),b=new THREE.Mesh(new THREE.PlaneGeometry(W0,W0*0.1875),new THREE.MeshBasicMaterial({map:m,side:THREE.DoubleSide}));b.position.set(cx(q),base(q)+y,-q);world.add(b);
+    inst(B,postM,[-1,1].map(o=>{const x=cx(q)+o*W0/2,g=H(x,q);return[x,(g+base(q)+y+W0*0.09)/2,-q,0.35,base(q)+y+W0*0.09-g,0.35]}))};
+  if(air){sign('BIG AIR',24,9,22)}else if(slope){sign('SLOPESTYLE',60,10,30);sign('BIG JUMPS',462,11,30);sign('SEND IT',925,13,30)}else{sign('SUPERPIPE',44,11,25);sign('SUPERPIPE',620,17,28)}}
 // arrows on the outside of every real corner, catch nets on the ones marked 'n'; bamboo and flags in the backcountry
 const chevT=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#ff5a1f';g.fillRect(0,0,w,h);g.fillStyle='#fff';for(const o of[14,60]){g.beginPath();g.moveTo(o,16);g.lineTo(o+24,16);g.lineTo(o+52,64);g.lineTo(o+24,112);g.lineTo(o,112);g.lineTo(o+28,64);g.fill()}}),chevM=std(0xffffff,{map:chevT,roughness:0.6,side:THREE.DoubleSide,emissive:0xffffff,emissiveMap:chevT,emissiveIntensity:0.25}),
  netM=new THREE.MeshStandardMaterial({color:0xd8341f,roughness:0.9,side:THREE.DoubleSide,alphaTest:0.4,map:canvasTex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();for(const o of[-64,0,64]){g.moveTo(o,0);g.lineTo(o+64,64);g.moveTo(o+64,0);g.lineTo(o,64)}g.stroke()})});netM.map.wrapS=netM.map.wrapT=THREE.RepeatWrapping;KEEP.add(chevM);KEEP.add(netM);
@@ -846,7 +901,7 @@ function cornerPieces(){const L=[],R=[],po=[],np=[],nv=[],nu=[],ni=[];
       if(s-last>=16){last=s;const h=CP.wild?1.8:2.3;(c>0?R:L).push([x,y+h,-s,CP.wild?2:2.7,CP.wild?1.3:2.2,1,r*0.6]);po.push([x-0.9,y+0.6,-s,0.08,3,0.08],[x+0.9,y+0.6,-s,0.08,3,0.08])}
       if(tl('N',s)>0.3){const nx=cx(s)+o*(w+2.6),ny=H(nx,s);if(pn&&pn.o!=o)pn=null;const k=nv.length/3;nv.push(nx,ny-0.4,-s,nx,ny+2.5,-s);nu.push(s/1.6,0,s/1.6,1.8);if(pn)ni.push(k-2,k-1,k,k-1,k+1,k);pn={o};if(s%6<2)np.push([nx+o*0.12,ny+1,-s,0.1,3.4,0.1])}else pn=null}}
   const pg=()=>new THREE.PlaneGeometry(1,1),flip=()=>{const g=pg(),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,1-u.getX(i));return g};
-  inst(pg(),chevM,R);inst(flip(),chevM,L);inst(new THREE.BoxGeometry(1,1,1),CP.wild?woodM:postM,po);inst(new THREE.BoxGeometry(1,1,1),orange,np);
+  venue();inst(pg(),chevM,R);inst(flip(),chevM,L);inst(new THREE.BoxGeometry(1,1,1),CP.wild?woodM:postM,po);inst(new THREE.BoxGeometry(1,1,1),orange,np);
   if(ni.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(nv,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(nu,2));g.setIndex(ni);g.computeVertexNormals();const m=new THREE.Mesh(g,netM);m.castShadow=true;world.add(m)}}
 const routeM=std(0xffb020,{roughness:0.7,emissive:0xff9a10,emissiveIntensity:0.45});KEEP.add(routeM);
 function setPieces(){const box=()=>new THREE.BoxGeometry(1,1,1),yaw=s=>-Math.atan(cxd(s));
@@ -1165,7 +1220,7 @@ const EVENTS=[
  {id:'w5',z:4,type:'chase',c:'avalanche',r:7,name:'Avalanche',text:'The whole face lets go behind you. Do not stop.',reward:'avalanche',goals:[['escape'],['gap',35],['clean']],
   pre:['Listen. Hear that? It is settling.','When it goes, do not look back. Crash once and it is on you. Ride.'],win:['I watched the whole thing from the ridge. I thought it had you.','Three peaks. Nobody else has done that. Nobody.'],lose:['I dug you out. Take a breath, then go again.']}];
 let ev=null,evRes=null;
-const solo=()=>gmode=='trial'||(gmode=='camp'&&['trick','time','chase'].includes(ev.type));
+const solo=()=>gmode=='trial'||gmode=='free'||(gmode=='camp'&&['trick','time','chase'].includes(ev.type));
 const rivalAdj=k=>DIFF[SET.diff][k]+(gmode=='camp'&&ev[k]||0);
 const goalText=g=>g[0]=='place'?(g[1]==1?(ev_duel(g)?'Win the duel':'Win the race'):'Finish in the top '+g[1]):g[0]=='score'?'Score '+g[1].toLocaleString():g[0]=='time'?'Finish under '+fmt(g[1]):g[0]=='escape'?'Outrun the avalanche':g[0]=='gap'?`Never let it within ${g[1]} m`:g[0]=='clean'?'No wipeouts':g[0]=='lead'?`Win by ${g[1]} seconds`:'Land a Supernova';
 const ev_duel=g=>EVENTS.some(e=>e.type=='duel'&&e.goals.includes(g));
@@ -1334,7 +1389,7 @@ function resetRace(){
   const lanes=[-7.5,-4.5,-1.5,1.5,4.5,7.5],order=[2,0,4,1,5,3];
   riders=ROSTER.map((c,i)=>{const s=1.5-(i%2)*0.6,d=lanes[order[Math.min(i,5)]],x=cx(s)+d;
     const P={c,i,me:!!c.me,name:c.name,s,x,y:H(x,s),vy:0,v:0,th:Math.atan(cxd(s)),ground:true,grind:null,grindT:0,yaw:0,yawV:0,yawT:null,pitch:0,pitchV:0,pitchT:null,
-      grab:0,grabName:'',grabArmed:false,air:0,crash:0,peak:-1,charge:0,meter:0,mult:1,last:0,score:0,names:[],pend:0,fire:0,dbl:0,sk:0,om:0,cv:0,ed:0,edv:0,dr:0,ep:0,time:0,done:false,fin:0,vyaw:0,boosting:false,pJ:false,pB:false,bonus:0,
+      grab:0,grabName:'',grabArmed:false,air:0,crash:0,peak:-1,charge:0,meter:0,mult:1,last:0,score:0,names:[],pend:0,fire:0,dbl:0,sk:0,om:0,cv:0,ed:0,edv:0,dr:0,ep:0,time:0,done:false,fin:0,vyaw:0,used:null,hits:0,bestHit:0,apex:0,boosting:false,pJ:false,pB:false,bonus:0,
       inp:{sx:0,sy:0,jump:false,boost:false},m:models[i],
       ai:{skill:c.skill||1.0,style:c.style||0.8,risk:c.risk||0.5,lane:d*0.5,take:feats.map(()=>rnd()<(c.style||0.8)),cut:cuts.map(q=>rnd()<(q.leap?(c.risk||0.5)*0.85:0.25+(c.style||0.8)*0.6)),plan:null,boostAt:30+rnd()*50,boosting:false,fi:0,est:0}};
     clearTrack(models[i].track);return P});
@@ -1414,17 +1469,29 @@ function rnStep(P,dt,left,sx,sy,B,down,jumpUp){
 const GRABS=['Indy','Method','Mute','Stalefish','Melon','Tail grab','Nose grab'];
 let callTO=0;
 function callout(t,p){$('callT').textContent=t;$('callP').textContent=p||'';const c=$('call');c.classList.add('on');clearTimeout(callTO);callTO=setTimeout(()=>c.classList.remove('on'),1700)}
-function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.rnA=0;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
+function startAir(P){P.air=0;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;P.yawT=null;P.pitchT=null;P.grab=0;P.grabArmed=!P.inp.jump;P.rnA=0;P.flw=0;P.peak=-1;P.stk=0;P.ai.plan=null;P.lock=null}
 function closeAir(P){
   const yd=((P.yaw%180)+180)%180,yo=Math.min(yd,180-yd),pd=((P.pitch%360)+360)%360,po=Math.min(pd,360-pd);
   if(P.peak>=0||yo>40||po>55)return false;
-  const spin=Math.round(Math.abs(P.yaw)/180)*180,flips=Math.round(Math.abs(P.pitch)/360);
+  const spin=Math.round(Math.abs(P.yaw)/180)*180,flips=Math.round(Math.abs(P.pitch)/360);P.lq=yo<10&&po<12&&!P.grab?1:yo<25&&po<30?0:-1;
+  if(CP.free){P.names.push(...freeNames(P,spin,flips));P.pend+=spin/180*130*(1+spin/2160)+flips*500*(1+(flips-1)*0.15)*(spin>=360?1.3:1);P.vyaw=((P.yaw%360)+540)%360-180;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;return true}
   if(spin>=180){P.names.push((P.yaw>0?'Frontside ':'Backside ')+spin);P.pend+=spin/180*130}
   if(flips>0){const w=P.pitch>0?'back':'front';P.names.push(flips==1?(w=='back'?'Backflip':'Frontflip'):(flips==2?'Double '+w+'flip':flips+'× '+w+'flip'));P.pend+=flips*500}
   if(P.air>1.4&&P.names.length)P.pend+=Math.round(P.air*40);
   P.vyaw=((P.yaw%360)+540)%360-180;P.yaw=0;P.pitch=0;P.yawV=0;P.pitchV=0;return true;
 }
+// Freestyle scoring. Each hit = trick points + height, times how clean the landing was, times how fresh the trick is.
+const freeNames=(P,sp,fl)=>{const side=P.yaw>0?'Frontside ':'Backside ',n=['','','Double ','Triple ','Quad '][Math.min(fl,4)];return fl&&sp>=360?[side+n.toLowerCase()+'cork '+sp]:[...(sp?[side+sp]:[]),...(fl?[n+(n?(P.pitch>0?'back':'front'):(P.pitch>0?'Back':'Front'))+'flip']:[])]};
+function freeBank(P){
+  const pipe=CP.free=='pipe',a=P.apex||0;const slope=CP.free=='slope';if(slope?P.pend<120&&a<1:pipe?a<0.8:a<1.2){P.names=[];P.pend=0;return}
+  const nova=P.names.includes('SUPERNOVA'),key=P.names.filter(n=>!GRABS.includes(n)).join('+')||'air',used=P.used||(P.used={}),n=used[key]||0;used[key]=n+1;
+  const fresh=[1,0.6,0.35,0.2][Math.min(n,3)],lq=[0.8,1,1.25][(P.lq===undefined?0:P.lq)+1],fx2=P.fire>0||P.dbl?2:1;P.dbl=0;
+  const raw=P.pend+(pipe?a*90:slope?Math.max(0,a-0.8)*220:Math.max(0,a-2)*250),pts=Math.round(raw*fresh*lq*fx2/10)*10;P.score+=pts;P.hits=(P.hits||0)+1;P.bestHit=Math.max(P.bestHit||0,pts);
+  if(nova&&P.me)unlock('flame');if(!nova)P.meter=Math.min(100,P.meter+Math.min(40,raw/32));
+  if(P.me){hap('land');callout((P.names.join(' + ')||(slope&&a<1?'Hop':'Straight air'))+'  +'+pts.toLocaleString(),[pipe?a.toFixed(1)+' m high':a<1?'':a.toFixed(1)+' s of air',lq>1?'stomped it ×1.25':lq<1?'sketchy ×0.8':'',fresh<1?'repeat ×'+fresh:'',fx2>1?'on fire ×2':''].filter(Boolean).join(' · '));blip(660,0.12);setTimeout(()=>blip(990,0.18),90);if(pts>=2500)cheer()}
+  P.apex=0;P.mult=1;P.last=P.time;P.names=[];P.pend=0}
 function bankTricks(P){
+  if(CP.free)return freeBank(P);
   if(P.pend<60||!P.names.length){P.names=[];P.pend=0;return}
   const fx2=P.fire>0||P.dbl?2:1,pts=Math.round(P.pend*P.mult*fx2);P.dbl=0;P.score+=pts;
   if(P.me&&P.names.includes('SUPERNOVA')){P.nova=1;unlock('flame')}
@@ -1530,19 +1597,21 @@ function step(P,dt){
     P.v=clamp(P.v+acc*dt,P.done?0:(P.time<1?0:2),58);
     if(J&&ok)P.charge=Math.min(P.charge+dt,0.6);
     let popped=false;
-    if(jumpUp&&ok){P.vy+=(4+P.charge*9.5)*(P.fire>0?1.2:1);P.ground=false;popped=true;if(P.me)blip(300,0.08,'sine',0.1)}
+    const ramp=CP.free=='air'&&P.s>195&&P.s<=250;if(ramp&&jumpUp&&P.s<243){P.sav=(4+P.charge*9.5)*(P.s<225?0.4:0.65);if(P.me)blip(240,0.08,'sine',0.08)}
+    else if(jumpUp&&ok){P.sav=0;P.vy+=(4+P.charge*9.5)*(P.fire>0?1.2:1);P.ground=false;popped=true;if(P.me)blip(300,0.08,'sine',0.1)}
     if(!J)P.charge=0;
     P.x+=P.v*Math.sin(P.th)*dt;P.s+=P.v*Math.cos(P.th)*dt;
     let gh=H(P.x,P.s);if(gh-P.y>0.95&&!popped)gh=wallHit(P,gh);
     if(popped){P.y+=P.vy*dt;startAir(P);P.grabArmed=true}
-    else if(qp>0.4&&ok&&Math.abs(P.x-cx(P.s))>shp(P.s).w-1.3&&Math.abs(P.x-cx(P.s))<shp(P.s).w+1.5&&P.vy-P.v*Math.cos(P.th)*sl>2.2){const dn=P.v*Math.cos(P.th)*sl;P.vy=dn+Math.min(15,(P.vy-dn)*1.6+3+P.charge*4);P.charge=0;if(P.me)blip(300,0.08,'sine',0.1);P.y+=P.vy*dt;P.ground=false;startAir(P);P.th=phi-Math.sign(P.x-cx(P.s))*0.05}
-    else if(gh<P.y+P.vy*dt-(shp(P.s).k>0.3?0.2:0.6)){P.y+=P.vy*dt;P.ground=false;startAir(P)}
+    else if(qp>0.4&&ok&&Math.abs(P.x-cx(P.s))>shp(P.s).w-1.3&&Math.abs(P.x-cx(P.s))<shp(P.s).w+1.5&&P.vy-P.v*Math.cos(P.th)*sl>2.2){const dn=P.v*Math.cos(P.th)*sl;P.vy=dn+(CP.free?Math.min(18.5,(P.vy-dn)*1.45+3+P.charge*8):Math.min(15,(P.vy-dn)*1.6+3+P.charge*4));P.lip=P.y;P.charge=0;if(P.me)blip(300,0.08,'sine',0.1);P.y+=P.vy*dt;P.ground=false;startAir(P);P.th=phi-Math.sign(P.x-cx(P.s))*0.05}
+    else if(gh<P.y+P.vy*dt-(shp(P.s).k>0.3?0.2:0.6)){if(ramp||CP.free=='air'&&P.s<254){P.vy+=J?(4+P.charge*9.5)*0.65:P.sav||0;P.sav=0;P.charge=0;P.late=1}P.y+=P.vy*dt;P.ground=false;startAir(P)}
     else{P.vy=(gh-P.y)/dt;P.y=gh}
+    if(!P.ground&&ok)for(const f of kicks)if(f.cv&&P.s>f.e-(popped?9:2)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1.5)P.flw=1;
     if(!P.ground&&ok)for(const f of kicks)if(f.leap&&P.s>f.e-(popped?8:2)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1.5)P.th=Math.atan((xsc(cuts[f.leap-1],P.s+48)-P.x)/48);
     if(!P.ground&&LT&&ok)for(const f of kicks)if(f.lift&&P.s>f.e-(popped?9:2.5)&&P.s<f.e+3&&Math.abs(P.x-cx(P.s)-f.d)<f.w/2+1){
       const L=lines.find(l=>l.o<0&&P.s+20>l.s0&&P.s+20<l.s1);if(L&&P.v>18.5&&aimLine(P,L,1.05)){if(P.me)blip(440,0.3,'sawtooth',0.05)}else if(P.me)callout('Too slow','Hit the ramp faster to reach the cable');break}
     if(P.ground){
-      for(const f of rails){if(P.s<f.s0||P.s>f.s0+3)continue;if(Math.abs(P.x-(cx(P.s)+f.d))<0.8&&ok){P.grind=f;P.grindT=0;P.rlk=0;if(P.me)blip(1400,0.08,'square',0.05)}}
+      for(const f of rails){if(P.s<f.s0||P.s>f.s0+3)continue;if(Math.abs(P.x-(cx(P.s)+f.d))<(f.park&&P.me?1.6:0.8)&&ok){P.grind=f;P.grindT=0;P.rlk=0;if(P.me)blip(1400,0.08,'square',0.05)}}
       if(P.mult>1&&P.time-P.last>4)P.mult=1;
       // carve spray
       if(Math.abs(P.s-me.s)<70){const S=P.sk||0,c=P.cv>0?Math.min(1,Math.abs(P.ed)*1.4):0,D=CP.wild?1:0,k=clamp(P.v/24,0,1.3),rate=60*dt*k*(P.me?1:0.35)*(S*15+c*4.5+D*2.2+0.5+(P.crash>0?8:0))*(lowFX?0.4:1);let n=Math.floor(rate)+(Math.random()<rate%1?1:0);
@@ -1552,17 +1621,18 @@ function step(P,dt){
         if(P.me&&S>0.7&&Math.random()<2.2*dt)lensSnow(1)}
     }
   }else{
-    P.air+=dt;P.vy-=G*dt;
-    if(jumpUp&&P.air<0.15&&ok&&!P.lock){P.vy+=4+P.charge*9.5;P.charge=0;P.grabArmed=true}
+    P.air+=dt;P.vy-=(CP.free=='air'?G*0.7:G)*dt;if(CP.free){if(P.air<=dt*1.5){P.apex=0;P.lipS=P.s}P.apex=Math.max(P.apex,CP.free=='pipe'?P.y-base(P.s)-CP.ph:P.air)}
+    if(jumpUp&&P.air<0.15&&ok&&!P.lock&&!P.late){P.vy+=4+P.charge*9.5;P.charge=0;P.grabArmed=true}
     if(!J)P.grabArmed=true;
     // after a Supernova the stick must be let go before it starts another spin or flip
     if(P.stk&&Math.abs(sx)<0.25&&Math.abs(sy)<0.25)P.stk=0;
+    if(P.flw)P.th+=(phi-P.th)*Math.min(1,7*dt);
     if(P.rnA){if(P.lineT>0||P.lock)P.rnA=0;else P.th=phi} // off a rail's end with the board off: follow the course down
     if(P.rn&&ok)rnStep(P,dt,estAir(P),sx,sy,B,boostDown,jumpUp);
     if(ok&&P.peak<0&&!P.rn){
-      if(P.stk){}else if(Math.abs(sx)>0.25){P.yawV=Math.sign(sx)*640;P.yawT=null}
+      if(P.stk){}else if(Math.abs(sx)>0.25){P.yawV=Math.sign(sx)*(CP.free=='air'?430:640);P.yawT=null}
       else if(P.yawV&&P.yawT===null)P.yawT=P.yawV>0?Math.ceil(P.yaw/180+1e-6)*180:Math.floor(P.yaw/180-1e-6)*180;
-      if(P.stk){}else if(Math.abs(sy)>0.5){P.pitchV=Math.sign(sy)*470;P.pitchT=null}
+      if(P.stk){}else if(Math.abs(sy)>0.5){P.pitchV=Math.sign(sy)*(CP.free=='air'?300:470);P.pitchT=null}
       else if(P.pitchV&&P.pitchT===null)P.pitchT=P.pitchV>0?Math.ceil(P.pitch/360+1e-6)*360:Math.floor(P.pitch/360-1e-6)*360;
       if(J&&P.grabArmed){if(!P.grab)P.grabName=GRABS[Math.floor(Math.random()*GRABS.length)];P.grab+=dt;P.pend+=240*dt}
       else if(P.grab){if(P.grab>0.25)P.names.push(P.grabName);P.grab=0}
@@ -1582,7 +1652,7 @@ function step(P,dt){
         const first=!(P.lineT>0);if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;closeAir(P);P.yaw=P.pitch=P.yawV=P.pitchV=0;P.yawT=P.pitchT=null;P.lock=null;P.lnA=0;P.grind=f;P.grindT=0;P.lineT=P.lineT||0.01;P.ground=true;P.y=ry+0.05;landed=true;
         if(P.me){blip(1100,0.12,'square',0.05);hap('land');if(first)callout('On the chairlift!','Jump to hop · stick + jump to switch cables · stick to drop off')}break}}
     if(P.vy<=0&&!landed)for(const f of rails){if(P.s<f.s0||P.s>f.s1-1)continue;const rx=cx(P.s)+f.d,ry=railY(f,P.s);
-      if(Math.abs(P.x-rx)<0.9&&P.y<=ry+0.25&&P.y>=ry-0.7){
+      if(Math.abs(P.x-rx)<(f.park&&P.me?1.5:0.9)&&P.y<=ry+0.25&&P.y>=ry-0.7){
         if(P.grab>0.25)P.names.push(P.grabName);P.grab=0;
         if(P.peak>=0)rnSwap(P,sx,sy);
         if(closeAir(P)){P.grind=f;P.grindT=0;P.rlk=0;P.ground=true;P.y=ry;if(P.me)blip(1400,0.08,'square',0.05)}else crash(P);
@@ -1656,12 +1726,12 @@ function avDraw(dt,t){const on=chase()&&mode!='title'&&mode!='map';avM.visible=o
 // Glowing markers on the harder routes: over jumps, along rails and roofs, down shortcuts, off the big side of cliffs, high on the banks.
 // Each one fills the boost meter; the whole line pays a bonus. Only the player collects them.
 let GEMS=[],GLN=[],gemM=null,gemF=0;const gemG=new THREE.OctahedronGeometry(0.4),gemMat=new THREE.MeshBasicMaterial({color:new THREE.Color(5.2,2.7,0.3)}),gemO=new THREE.Object3D();KEEP.add(gemMat);KEEPG.add(gemG);
-function buildGems(){GEMS=[];GLN=[];const line=(pts,nm)=>{if(pts.length<3)return;const l=GLN.length;GLN.push({n:pts.length,got:0,nm});pts.forEach(p=>GEMS.push({x:p[0],y:p[1],s:p[2],l,on:1}))};
+function buildGems(){GEMS=[];GLN=[];if(CP.free)return;const line=(pts,nm)=>{if(pts.length<3)return;const l=GLN.length;GLN.push({n:pts.length,got:0,nm});pts.forEach(p=>GEMS.push({x:p[0],y:p[1],s:p[2],l,on:1}))};
   const at=(s,d,h=1)=>{const x=cx(s)+d;return[x,H(x,s)+h,s]};
-  const arc=(e,d,v=27)=>{const s0=e-0.3,x0=cx(s0)+d,m=cxd(s0),c=1/Math.hypot(1,m),y0=H(x0,s0),vy=(y0-H(x0-m*0.8,s0-0.8))/0.8*v*c,o=[];for(let t=0.12;t<1.5;t+=0.15){const s=s0+v*c*t,x=x0+v*c*m*t,y=y0+vy*t-G/2*t*t;if(y-H(x,s)<0.7)break;o.push([x,y+0.8,s])}return o};
+  const arc=(e,d,v=27,cv=0)=>{const s0=e-0.3,x0=cx(s0)+d,m=cxd(s0),c=1/Math.hypot(1,m),y0=H(x0,s0),vy=(y0-H(x0-m*0.8,s0-0.8))/0.8*v*c,o=[];for(let t=0.12;t<1.5;t+=0.15){const s=s0+v*c*t,x=cv?cx(s)+d:x0+v*c*m*t,y=y0+vy*t-G/2*t*t;if(y-H(x,s)<0.7)break;o.push([x,y+0.8,s])}return o};
   let i=0;for(const f of feats){i++;if(f.s0<90)continue;if(f.lift)continue;if(f.roof){const o=[];for(let s=f.s0+(f.rp?f.rp-6:12);s<f.e-1;s+=5.5)o.push(at(s,f.d));line([...o,...arc(f.e,f.d).slice(0,3)],f.box?'Container line':f.hi?'High road':'Roof line')}
     else if(f.t=='r'){if(CP.rail!='cable'&&hash(i,91)<(SEC.park?0.7:0.45))continue;const o=[];for(let s=f.s0+4;s<f.s1-1;s+=5)o.push([cx(s)+f.d,railY(f,s)+1.1,s]);line(o,CP.rail=='cable'?'Cable line':'Rail line')}
-    else if(f.leap||f.big||hash(i,92)<(SEC.park?0.25:0.5))line(arc(f.e,f.d,f.big?31:27),'Air line')}
+    else if(f.leap||f.big||hash(i,92)<(SEC.park?0.25:0.5))line(arc(f.e,f.d,f.big?31:27,f.cv),'Air line')}
   for(const c of cuts){const o=[];for(let s=c.pit?c.pit[1]+22:c.sa+18;s<c.sb-12;s+=16){const x=xsc(c,s);o.push([x,H(x,s)+1,s])}line(o,'Shortcut line')}
   for(const r of SEC.liftramp||[]){const l=lines.find(l=>l.o<0&&r[1]+50>l.s0&&r[1]+50<l.s1),o=[];if(!l)continue;for(let q=r[1]+58;q<l.s1-8;q+=17){const n=l.obs.some(z=>Math.abs(z-q)<9);o.push([lineX(l,q),lineY(l,q)+(n?2.6:1.1),q])}line(o,'Chairlift line')}
   for(const a of SEC.band||[]){const e=a[1]+(a[2]-a[1])*0.2,o=[];for(let s=e-28;s<e-1;s+=7)o.push(at(s,-9.5));line([...o,...arc(e+0.2,-9.5).slice(0,5)],'Cliff line')}
@@ -1780,25 +1850,46 @@ $('crsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=
 function toQuick(){toTitle();show('title',0);show('quickv',1)}
 $('quickGo').onclick=toQuick;$('quickDone').onclick=toTitle;$('campGo').onclick=()=>openMap();
 function setCourse(i){CP=COURSES[i];W=CP.W||15;LEN=CP.len||2600;genCourse();buildWorld();applySky();loadGhost();useBest();built=i;applyQuality()}
-function loadCourse(i,then){leaveMap();['title','results','pausev','quickv','talkv'].forEach(v=>show(v,0));
+function loadCourse(i,then){leaveMap();['title','results','pausev','quickv','talkv','freev'].forEach(v=>show(v,0));
   if(built===i){then();return}
   mode='load';$('game').classList.add('hide');const L=$('load');L.textContent='Building '+COURSES[i].name+'…';L.hidden=false;
   setTimeout(()=>{setCourse(i);L.hidden=true;camInit=false;then()},60)}
 function toTitle(){leaveMap();mode='title';gmode='race';cup=null;ev=null;const st=EVENTS.reduce((a,e)=>a+nStars(bits(e)),0);$('campT').textContent=st?`Campaign: ${st} of ${EVENTS.length*3} stars · next up: ${EVENTS[nextEv()].name}`:'Start at the base. Race your way to the summit.';selC=COURSES.indexOf(CP);qPk=CP.p||0;renderCourses();resetRace();riders.forEach(P=>{P.v=12});
-  ['pausev','results','garv','helpv','setv','quickv','talkv'].forEach(v=>show(v,0));show('title',1);$('game').classList.add('hide');showBest();
+  ['pausev','results','garv','helpv','setv','quickv','talkv','freev'].forEach(v=>show(v,0));show('title',1);$('game').classList.add('hide');showBest();
   $('garB').textContent='Garage'+(prog.fresh.length?' · '+prog.fresh.length+' new':'');camInit=false}
 function startRace(){audioInit();if(AC&&AC.state=='suspended')AC.resume();resetRace();mode='count';countT=3.2;camInit=false;show('title',0);show('results',0);show('pausev',0);$('game').classList.remove('hide');$('count').textContent='3';tj=tb=false;
-  $('quit').textContent=gmode=='camp'?'Back to the mountain':'Main menu';
-  callout(gmode=='camp'?ev.name:CP.name,gmode=='camp'?goalText(ev.goals[0]):gmode=='cup'?`Cup · race ${cup.round+1} of 3`:gmode=='trial'?'Time trial':'Single race')}
+  $('quit').textContent=gmode=='camp'?'Back to the mountain':gmode=='free'?'Freestyle menu':'Main menu';if(gmode=='free')countT=2.6;
+  if(gmode=='free')callout(`Run ${fs.run+1} of 3`,FINFO[fs.id].tip);else callout(gmode=='camp'?ev.name:CP.name,gmode=='camp'?goalText(ev.goals[0]):gmode=='cup'?`Cup · race ${cup.round+1} of 3`:gmode=='trial'?'Time trial':'Single race')}
 function startCup(){cup={round:0,pts:[0,0,0,0,0,0],last:[0,1,2,3,4,5]};gmode='cup';loadCourse(0,startRace)}
 function pause(){if(mode!='run'&&mode!='count')return;pmode=mode;mode='pause';show('pausev',1)}
 $('cupGo').onclick=startCup;
 $('start').onclick=()=>{gmode='race';loadCourse(selC,startRace)};
 $('trial').onclick=()=>{gmode='trial';loadCourse(selC,startRace)};
-$('again').onclick=()=>{if(gmode=='camp'){if(evRes.pass)campNext();else startRace()}else if(gmode=='cup'){if(cup.round<2){cup.round++;loadCourse(cup.round,startRace)}else startCup()}else startRace()};
+$('again').onclick=()=>{if(gmode=='free'){if(fs.run<2){fs.run++;startRace()}else startFree(fs.id)}else if(gmode=='camp'){if(evRes.pass)campNext();else startRace()}else if(gmode=='cup'){if(cup.round<2){cup.round++;loadCourse(cup.round,startRace)}else startCup()}else startRace()};
 $('restart').onclick=startRace;
 $('helpB').onclick=()=>{show('title',0);show('helpv',1)};$('helpDone').onclick=()=>{show('helpv',0);show('title',1)};
 // garage
+// freestyle: three runs, the best one counts, against five riders whose scores go up after each run
+let fs=null,fsBack=0;const FINFO={slope:{t:'Slopestyle',d:'Rails up top, big jumps below. Pick your line.',m:[8000,17000,30000],lo:9000,hi:25000,tip:'Slide the rails, spin the jumps, mix it up'},
+  superpipe:{t:'Superpipe',d:'One long halfpipe. Go wall to wall and get high above the lip.',m:[8000,18000,32000],lo:9000,hi:26000,tip:'Hold Jump up the wall, let go at the lip'},
+  bigair:{t:'Big Air',d:'One enormous jump. Go as big as you dare, and land it clean.',m:[2500,5500,9000],lo:2500,hi:7500,tip:'Hold Jump, let go right at the lip'}};
+const fsRec=id=>(prog.free||(prog.free={}))[id]||(prog.free[id]={hs:0,wins:0}),medal=(id,v)=>{const m=FINFO[id].m;return v>=m[2]?'Gold':v>=m[1]?'Silver':v>=m[0]?'Bronze':''};
+function renderFree(){$('freeC').innerHTML=Object.keys(FINFO).map(id=>{const f=FINFO[id],r=fsRec(id),md=medal(id,r.hs);return`<div class="fcard"><h3>${f.t}</h3><p>${f.d}</p><p class="fm">${f.m.map((v,i)=>`<span class="${r.hs>=v?'on':''}">${['Bronze','Silver','Gold'][i]} ${v.toLocaleString()}</span>`).join('')}</p><p class="fh">${r.hs?`High score ${r.hs.toLocaleString()}${md?' · '+md:''}${r.wins?` · ${r.wins} win${r.wins>1?'s':''}`:''}`:'No score yet'}</p><button class="go" data-f="${id}">Drop in</button></div>`}).join('')}
+function openFree(){if(!CP.free)fsBack=COURSES.indexOf(CP);leaveMap();mode='title';gmode='race';ev=null;cup=null;resetRace();$('game').classList.add('hide');['title','results','pausev','quickv'].forEach(v=>show(v,0));renderFree();show('freev',1);camInit=false}
+function startFree(id){const f=FINFO[id],df={easy:0.78,normal:1,hard:1.22}[SET.diff];show('freev',0);
+  const riv=[1,2,3,4,5].map(i=>{const base=f.lo+(f.hi-f.lo)*Math.min(1,Math.max(0,((ROSTER[i].style||0.8)-0.5)*1.4+Math.random()*0.5));return[0,1,2].map(()=>Math.random()<0.17?Math.round(base*df*(0.15+Math.random()*0.3)/10)*10:Math.round(base*df*(0.72+Math.random()*0.42)/10)*10)});
+  fs={id,run:0,me:[],riv};gmode='free';loadCourse(COURSES.findIndex(c=>c.id==id),()=>{gmode='free';startRace()})}
+const fsR=n=>n==2?3:n; // the rivals finish before your last run, so you know exactly what to beat
+const fsBoard=n=>[{i:0,b:Math.max(0,...fs.me.slice(0,n)),l:fs.me[n-1]},...fs.riv.map((r,k)=>({i:k+1,b:Math.max(0,...r.slice(0,fsR(n))),l:r[fsR(n)-1]}))].sort((a,b)=>b.b-a.b);
+function freeFinish(){fs.me[fs.run]=me.score;const r=fsRec(fs.id),old=r.hs,B=fsBoard(fs.run+1),pl=B.findIndex(q=>q.i==0)+1,fin=fs.run==2;fs.nh=me.score>old;fs.old=old;if(fs.nh)r.hs=me.score;if(fin&&pl==1)r.wins++;saveProg();finWait=2.4;
+  blip(660,0.2);setTimeout(()=>blip(880,0.2),150);cheer();const md=medal(fs.id,me.score);
+  if(fin&&pl==1){showBanner('YOU WIN!',`${CP.name} · best run ${B[0].b.toLocaleString()}`);finWait=3.8}else if(fs.nh&&md&&md!=medal(fs.id,old)){showBanner(md.toUpperCase()+'!',`${CP.name} · ${me.score.toLocaleString()} points`);finWait=3.6}else if(fs.nh&&old){showBanner('NEW HIGH SCORE!',`${CP.name} · ${me.score.toLocaleString()} points`);finWait=3.4}}
+function freeResults(){const n=fs.run+1,B=fsBoard(n),pl=B.findIndex(q=>q.i==0)+1,fin=n==3,mine=B[pl-1],sc=v=>v===undefined?'':v.toLocaleString();$('resL').textContent=fin?'Final standings':`After run ${n} of 3`;
+  $('resB').innerHTML=B.map((q,i)=>`<tr class="${q.i?'':'me'}"><td>${ord(i+1)}</td><td><i style="background:${hex(ROSTER[q.i].jacket)}"></i>${ROSTER[q.i].name}</td><td>${sc(q.b)}</td><td>${q.l<q.b?'<small>'+sc(q.l)+'</small>':''}</td></tr>`).join('');
+  const need=pl==1?0:B[0].b-0,nx=FINFO[fs.id].m.find(v=>v>fsRec(fs.id).hs);
+  return[fin?(pl==1?'You win!':'You finished '+ord(pl)):`Run ${n}: ${me.score.toLocaleString()}`,
+    (fin?`Best run ${mine.b.toLocaleString()}`:pl==1?(n==2?'You have already won. Can you go bigger?':'You lead. Can you go bigger?'):n==2?`The others are done. Beat ${need.toLocaleString()} to win`:`You need more than ${need.toLocaleString()} to take the lead`)+(fs.nh?' · new high score':'')+(fin&&nx?` · next medal at ${nx.toLocaleString()}`:''),fin?'Go again':`Drop in: run ${n+1}`]}
+$('freeGo').onclick=openFree;$('freeC').onclick=e=>{const b=e.target.closest('button');if(b)startFree(b.dataset.f)};$('freeDone').onclick=()=>{show('freev',0);CP.free?loadCourse(fsBack,toTitle):toTitle()};
 let garageView=false;
 function itemHTML(it,t){const own=prog.un.includes(it.id),eq=prog[t=='o'?'outfit':'board']==it.id,nw=prog.fresh.includes(it.id);
   const sw=t=='o'?`<span class="sw" style="background:linear-gradient(90deg,${hex(it.jacket)} 0 50%,${hex(it.pants)} 50% 78%,${hex(it.helmet)} 78%)"></span>`:`<img class="sw" alt="" src="${boardURL(it)}">`;
@@ -1821,7 +1912,7 @@ let setFrom='title';
 function openSet(from){setFrom=from;show(from,0);renderSet();show('setv',1)}
 $('setOpen').onclick=()=>openSet('title');$('setOpen2').onclick=()=>openSet('pausev');
 $('setDone').onclick=()=>{show('setv',0);show(setFrom,1)};
-$('menu').onclick=()=>{if(gmode!='camp')toTitle();else if(evRes.pass)startRace();else openMap(EVENTS.indexOf(ev))};$('quit').onclick=()=>gmode=='camp'?openMap(EVENTS.indexOf(ev)):toTitle();
+$('menu').onclick=()=>{if(gmode=='free')openFree();else if(gmode!='camp')toTitle();else if(evRes.pass)startRace();else openMap(EVENTS.indexOf(ev))};$('quit').onclick=()=>gmode=='free'?openFree():gmode=='camp'?openMap(EVENTS.indexOf(ev)):toTitle();
 $('resume').onclick=()=>{mode=pmode;show('pausev',0)};
 $('pause').onclick=pause;
 $('mute').onclick=()=>{muted=!muted;$('mute').style.opacity=muted?0.45:1};
@@ -1830,6 +1921,7 @@ function standings(){return riders.slice().sort((a,b)=>(a.done&&b.done)?a.fin-b.
 let finWait=2.2;
 function cupRank(st){const pts=cup.pts.slice();st.forEach((P,i)=>pts[P.i]+=PTS[i]);const last=st.map(P=>P.i);return{pts,last,cs:[0,1,2,3,4,5].sort((a,b)=>pts[b]-pts[a]||last.indexOf(a)-last.indexOf(b))}}
 function onFinish(){mode='done';finT=0;finWait=2.2;const st=standings();result={place:st.indexOf(me)+1,st};
+  if(gmode=='free')return freeFinish();
   if(me.caught){finWait=2.6;evRes=scoreEvent(1);hap('crash');crunch(1);callout('Buried','The avalanche caught you');return}
   blip(660,0.2);setTimeout(()=>blip(880,0.2),150);setTimeout(()=>blip(1320,0.4),300);cheer();
   const champ=gmode=='cup'&&cup.round==2&&cupRank(st).cs[0]==0;
@@ -1843,7 +1935,8 @@ function showResults(){
   $('resL').textContent='Race result';
   // the campaign has room under its goals for these two lines; other modes keep them above the buttons
   if(gmode=='camp')$('cupBox').append($('resS'),$('unl'));else $('again').parentNode.before($('resS'),$('unl'));
-  if(gmode=='camp'){[head,sub,again]=campResults()}
+  if(gmode=='free'){[head,sub,again]=freeResults();$('menu').textContent='Freestyle menu'}
+  else if(gmode=='camp'){[head,sub,again]=campResults()}
   else if(gmode=='trial'){const prev=ghost?ghost.t:0,nr=!ghost||me.fin<ghost.t;
     if(nr&&rec.length>=60){ghost={t:me.fin,f:rec.slice()};try{localStorage.setItem(gKey(),JSON.stringify(ghost))}catch(e){}}
     if(nr&&prev)unlock('aurora');
@@ -1865,7 +1958,7 @@ function showResults(){
         head=cpl==1?'Cup champion!':'Cup finished '+ord(cpl);sub=`${ord(place)} in the final race · `+sub;again='New cup'}
       else again='Next race: '+COURSES[cup.round+1].name}}
   const u=newUnl.splice(0);$('unl').textContent=u.length?'Unlocked: '+u.join(', ')+' · equip in the Garage':'';$('unl').hidden=!u.length;if(u.length)setTimeout(()=>blip(1046,0.3),500);
-  $('resH').textContent=head;$('resC').textContent=CP.name+(gmode=='camp'?' · '+ZONES[ev.z].name:gmode=='cup'?` · cup race ${cup.round+1} of 3`:gmode=='trial'?' · time trial':' · single race');$('resS').textContent=sub;$('again').textContent=again;
+  $('resH').textContent=head;$('resC').textContent=CP.name+(gmode=='camp'?' · '+ZONES[ev.z].name:gmode=='cup'?` · cup race ${cup.round+1} of 3`:gmode=='trial'?' · time trial':gmode=='free'?' · freestyle':' · single race');$('resS').textContent=sub;$('again').textContent=again;
   $('game').classList.add('hide');show('results',1);mode='results';
 }
 const rowsHTML=st=>st.map((P,i)=>`<tr class="${P.me?'me':''}"><td>${ord(i+1)}</td><td><i style="background:${hex(P.c.jacket)}"></i>${P.name}</td><td>${P.done?fmt(P.fin):'~'+fmt(P.time+(LEN-P.s)/Math.max(P.v,18))}</td></tr>`).join('');
@@ -2001,7 +2094,7 @@ function pose(P,dt){
   aR.rotation.x+=((g?0.9:0.15)-aR.rotation.x)*Math.min(1,12*dt);aR.rotation.z+=((g?-0.9:0)-aR.rotation.z)*Math.min(1,12*dt);
   pushTrack(M.track,P);
 }
-let rnCam=0,railCam=0;
+let rnCam=0,railCam=0,airCam=0;
 function draw(dt,t){
   for(const P of riders)pose(P,dt);
   if(ghostM.root.visible&&mode!='title')ghostPose(me.time);
@@ -2009,14 +2102,15 @@ function draw(dt,t){
   const P=me,phi=Math.atan(cxd(P.s+(mode=='run'?P.v*0.3:0)));
   const gv=garageView&&mode=='title';
   let cA=mode=='title'?phi+(gv?1.25+Math.sin(t*0.3)*0.45:Math.sin(t*0.12)*0.8):phi+(P.th-phi)*(0.35+0.17*(FEEL[SET.feel]||FEEL.balanced).cam);
-  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;railCam+=(((P.grind||P.rn)&&mode!='title'?1:0)-railCam)*(1-Math.exp(-7*dt));ANIM.forEach(f=>f(t));
-  const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d+rnCam*0.7;
+  avTurn+=((chase()&&((mode=='count'&&countT>1.25)||(mode!='run'&&mode!='count'&&!gv))?1:0)-avTurn)*(1-Math.exp(-(mode=='done'?2.2:4.5)*dt));if(mode=='title'||!chase())avTurn=0;if(!camInit&&chase()&&mode=='count')avTurn=1;cA+=avTurn*Math.PI*0.94;rnCam+=((P.rn&&P.rn.out<0&&mode!='title'?1:0)-rnCam)*(1-Math.exp(-4.5*dt));cA-=rnCam*0.95;airCam+=((CP.free=='air'&&!P.ground&&P.air>0.25&&mode!='title'?clamp((estAir(P)-0.5)*1.4,0,1):0)-airCam)*(1-Math.exp(-3.2*dt));cA-=airCam*0.4;railCam+=(((P.grind||P.rn)&&mode!='title'?1:0)-railCam)*(1-Math.exp(-7*dt));ANIM.forEach(f=>f(t));
+  const fx=Math.sin(cA),fz=-Math.cos(cA),CP_=CAMS[SET.cam]||CAMS.action,dist=gv?4.6:mode=='title'?11:CP_.d+rnCam*0.7+airCam*3.4+(CP.free=='pipe'&&mode!='title'?1.4:0);
   const bx=P.x-fx*dist,bs=P.s-Math.cos(cA)*dist;
-  tmp.set(bx,Math.max(P.y+(gv?1.5:mode=='title'?3.2:CP_.h)+(P.ground?0:1),H(bx,bs)+(gv?0.9:mode=='title'?2.3:Math.min(2.3,CP_.h-0.6))),-bs);
+  tmp.set(bx,Math.max(P.y+(gv?1.5:mode=='title'?3.2:CP_.h)+(P.ground?0:1)+airCam*2.6,H(bx,bs)+(gv?0.9:mode=='title'?2.3:Math.min(2.3,CP_.h-0.6))),-bs);
   tmp.x-=P.x;tmp.y-=P.y;tmp.z+=P.s;
-  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4+rnCam*1.5-railCam*0.85,fz*CP_.la);
+  const gk=innerWidth>innerHeight?1.25:0,lk=gv?new V3(fz*gk,0.9,-fx*gk):mode=='title'?new V3(fx*9,-1.1,fz*9):new V3(fx*CP_.la,CP_.ly+avTurn*2.4+rnCam*1.5-railCam*0.85-airCam*2.2,fz*CP_.la);
   if(!camInit){camPos.copy(tmp);look.copy(lk);camInit=true}
   const tq=avTurn>0.01&&avTurn<0.99?3:1;camPos.lerp(tmp,1-Math.exp(-5*tq*dt));
+  if(CP.free&&mode!='title')camPos.y=Math.max(camPos.y,H(P.x+camPos.x,P.s-camPos.z)+1-P.y);
   look.lerp(lk,1-Math.exp(-8*tq*dt));
   cam.position.set(P.x+camPos.x,P.y+camPos.y,-P.s+camPos.z);
   avDraw(dt,t);if(chase()&&mode!='pause'){const a=0.13*clamp((85-(P.s-AV.s))/75,0,1)*clamp(AV.v/20,0,1);cam.position.x+=(Math.random()-0.5)*a;cam.position.y+=(Math.random()-0.5)*a}
@@ -2052,6 +2146,7 @@ function hud(){
   else if(gmode=='trial'){const el=$('pos');
     if(ghost){const gs=ghostAt(P.time)[2],d=(gs-P.s)/Math.max(P.v,10);el.innerHTML=(Math.abs(d)<0.05?'±':d>0?'+':'−')+Math.abs(d).toFixed(1)+'<small>s</small>';el.className=d>0.05?'behind':d<-0.05?'ahead':'';$('delta').textContent='vs your record';$('dotG').style.left=clamp(gs/LEN*100,0,100)+'%'}
     else{el.innerHTML='Time trial';el.className='';$('delta').textContent='Set a record'}}
+  else if(gmode=='free'){const n=fs.run,top=n?Math.max(...fs.riv.map(r=>Math.max(...r.slice(0,fsR(n))))):0,mb=n?Math.max(...fs.me.slice(0,n)):0;$('pos').innerHTML=(n+1)+'<small> of 3</small>';$('pos').className='';$('delta').textContent=n?(top>=mb?(n==2?'To win: ':'To lead: ')+top.toLocaleString():'Your best: '+mb.toLocaleString()):'First run';$('mult').textContent=(P.hits||0)+(P.hits==1?' hit':' hits')}
   else{const pl=standings().indexOf(P)+1;$('pos').innerHTML=pl+'<small>'+ord(pl).slice(-2)+' / '+riders.length+'</small>'}
   riders.forEach(R=>{$('dot'+R.i).style.left=clamp(R.s/LEN*100,0,100)+'%'});
   let live='';
@@ -2059,7 +2154,7 @@ function hud(){
     if(P.peak>=0)b.push(P.peak>NOVA*0.8?'Strap in!':NOVAS[P.nvt||0]);if(sp>=180)b.push(sp);if(fl)b.push(fl>1?fl+'× flip':'flip');if(P.grab>0.1)b.push(P.grabName);live=b.join(' · ')}
   else if(P.rn){const f=P.grind,o=f&&f.line?f.obs.find(o=>o>P.s)||1e9:1e9;live=P.rn.out>=0?'Strapped in':!P.rn.auto&&P.inp.boost&&(f?(o-P.s)/P.v<1.15:P.air>0.15)?'Let go of Boost!':RMOVES[P.rn.v]}
   else if(P.grind)live=P.rnMsg>0?'Fill the bar first':P.grind.line?'Chairlift ride':'Rail slide';
-  {const g=!!P.grind||!!P.lock||!!P.rn,w=live=='Let go of Boost!';$('call').classList.toggle('hi',g);$('meter').classList.toggle('rail',!!P.grind||!!P.rn);$('meter').classList.toggle('warn',w||P.grind&&P.rnMsg>0);if(P.grind||P.rn){if(live)$('mlab').textContent=!P.rn&&full?'Boost now for a Supernova':live;live=''}else if(P.lock)live=''}
+  {const fa=gmode=='free'&&!P.ground,g=!!P.grind||!!P.lock||!!P.rn||gmode=='free'&&mode!='count',w=live=='Let go of Boost!';$('call').classList.toggle('hi',g);$('meter').classList.toggle('rail',!!P.grind||!!P.rn||fa);$('meter').classList.toggle('warn',w||P.grind&&P.rnMsg>0);if(P.grind||P.rn||fa){if(live)$('mlab').textContent=!P.rn&&full?'Boost now for a Supernova':live;live=''}else if(P.lock)live=''}
   if(live!==lastLive){$('live').textContent=live;lastLive=live}
 }
 function sim(dt,playerHuman){human=!!playerHuman;
@@ -2072,12 +2167,12 @@ function loop(ts){
   const t=ts/1000;let dt=Math.min(0.05,last?t-last:0.016);last=t;
   if(mode=='load'||mode=='pause'){if(mode=='pause'&&riders.length)present();return}
   if(mode=='map'){updMap(dt,t);return}
-  if(mode=='title'){sim(dt,false);if(me.s>LEN-260){resetRace();riders.forEach(P=>P.v=14);camInit=false}}
+  if(mode=='title'){sim(dt,false);if(me.s>LEN-(CP.free?25:260)){resetRace();riders.forEach(P=>P.v=14);camInit=false}}
   else if(mode=='count'){gather();countT-=dt;const c=Math.ceil(countT-0.2);
     if(countT<=0.2&&countT+dt>0.2)blip(880,0.3);else if(c>0&&Math.ceil(countT+dt-0.2)!==c)blip(440,0.15);
     $('count').textContent=c>0?c:'GO';
     if(countT<=0){mode='run';if(!prog.tip11){prog.tip11=1;saveProg();setTimeout(()=>{if(mode=='run')callout('Now you steer','Ease into corners to carve. Full stick skids and slows you.')},900)}setTimeout(()=>{$('count').textContent=''},600)}hud()}
-  else if(mode=='run'){const want=me.peak>=0&&me.peak<NOVA*0.78?0.5:1;slowK+=(want-slowK)*Math.min(1,14*dt);if(want==1&&slowK>0.98)slowK=1;dt*=slowK;gather();sim(dt,true);hud()}
+  else if(mode=='run'){const want=me.peak>=0&&me.peak<NOVA*0.78?0.5:CP.free=='air'&&!me.ground&&me.air>0.6&&me.vy<4&&me.vy>-7?0.5:1;slowK+=(want-slowK)*Math.min(1,14*dt);if(want==1&&slowK>0.98)slowK=1;dt*=slowK;gather();sim(dt,true);hud()}
   else if(mode=='done'){sim(dt,true);hud();finT+=dt;if(finT>finWait)showResults()}
   else if(mode=='results'){sim(dt,true)}
   draw(dt,t);
