@@ -11,4 +11,5 @@ for f in index.html models/rider.glb tex/env.hdr tex/rock_nr.jpg tex/rock_face_0
   vendor/three/examples/js/loaders/GLTFLoader.js vendor/three/examples/js/loaders/RGBELoader.js; do
   [ -s "$WEB/$f" ] || { echo "error: missing in app: Web/$f"; exit 1; }
 done
+[ -s "$CI_ARCHIVE_PATH/Products/Applications/Peakline.app/PrivacyInfo.xcprivacy" ] || { echo "error: missing in app: PrivacyInfo.xcprivacy"; exit 1; }
 echo "Game files present"

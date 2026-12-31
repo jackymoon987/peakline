@@ -31,8 +31,10 @@ struct GameView: UIViewRepresentable {
         webView.scrollView.bounces = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.navigationDelegate = context.coordinator
-        // Inspectable in all builds while testing: iPhone connected to a Mac, then Safari > Develop > iPhone.
+        #if DEBUG
+        // iPhone connected to a Mac, then Safari > Develop > iPhone. Off in TestFlight and App Store builds.
         if #available(iOS 16.4, *) { webView.isInspectable = true }
+        #endif
         webView.load(URLRequest(url: URL(string: "\(BundleSchemeHandler.scheme)://localhost/index.html")!))
         return webView
     }
@@ -96,7 +98,7 @@ final class NativeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
 
     private static func errorPage(_ text: String) -> String {
         let safe = text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
-        return "<meta name=viewport content='width=device-width'><body style='background:#cfe0ee;font:15px -apple-system;padding:32px;color:#0d2a45'><b>Peakline could not load.</b><p>\(safe)</p><p>Screenshot this and send it to Claude.</p></body>"
+        return "<meta name=viewport content='width=device-width'><body style='background:#cfe0ee;font:15px -apple-system;padding:32px;color:#0d2a45'><b>Peakline could not load.</b><p>\(safe)</p><p>Close the app and open it again. If this keeps happening, contact us from the Support link on the App Store page.</p></body>"
     }
 
     /// Runs before the game: restores any saved keys missing from localStorage,
