@@ -164,6 +164,13 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 .tbls{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.tbls>div{flex:1 1 280px;max-width:440px}.tbls .res{margin:4px auto 10px}
 .cuph{display:none;margin:4px 0 0;text-align:left}.wide .cuph{display:block}
 #unl{display:block;width:fit-content;margin:0 auto 12px;padding:6px 14px;border-radius:20px;background:var(--sun);color:var(--ink);font-weight:700}#unl[hidden]{display:none}
+.tcard{max-width:820px!important}.tcard .note{font-size:16px;opacity:1}.coin{white-space:nowrap;font-weight:700}.coin{margin-left:.2em}.coin:before{content:'';display:inline-block;width:.72em;height:.72em;margin-right:.28em;border-radius:50%;background:#ffd23f;box-shadow:inset 0 0 0 .13em #c98a10;vertical-align:-.04em}
+.thead{display:flex;align-items:center;gap:14px;text-align:left;padding:8px 14px;border-radius:14px;background:rgba(13,42,69,.78)}.tlvl{text-align:center;line-height:1}.tlvl b{display:block;font:36px/1 Anton,Impact,sans-serif;color:var(--sun)}.tmid{flex:1;min-width:0;font-size:15px}.tmid em{font-style:normal;color:var(--sun)}.tcn{font-size:22px}.xpb{height:9px;margin:5px 0 3px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden}.xpb i{display:block!important;width:0;height:100%;margin:0!important;border:0!important;border-radius:6px!important;background:var(--sun)}
+.tbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}.tbar .ghost{margin:0;padding:8px 18px}#tourv,#tlv{background:rgba(13,42,69,.5)}.tbos{display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;margin:0 0 8px;padding:10px 14px;border-radius:14px;background:rgba(200,32,60,.82)}.tbos b{display:block;font:22px/1.1 Anton,Impact,sans-serif}.tbos .coin{display:inline;font:inherit;font-weight:700}.tbos .go{padding:10px 24px;font-size:20px;background:#fff;color:var(--ink);box-shadow:none}
+.thi{display:block;min-height:44px;line-height:44px;font-size:15px}.thi input{width:22px;height:22px;vertical-align:-5px;accent-color:#ff3d5a}.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}.tcr{display:grid;gap:3px;align-content:start;text-align:left;padding:10px 12px;min-height:78px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:rgba(13,42,69,.78);color:#fff;font:500 14px Barlow,sans-serif;cursor:pointer}.tcr b{font:19px/1.1 Anton,Impact,sans-serif;font-weight:400}.tcr .coin{font-weight:700}.tcr:disabled{border-color:transparent;background:rgba(13,42,69,.6);cursor:default}.tcr .lk{color:#cfe0ee}
+.tlist{display:grid;gap:6px;text-align:left}.tlist div{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-radius:12px;background:rgba(13,42,69,.78);font-size:16px}.tlist b{text-align:right}.tlist .ok b{color:var(--sun)}.trank{max-width:560px}.trank .gap td{padding:0;text-align:center}
+#tlR{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 12px}.trd{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px;border-radius:12px;background:rgba(13,42,69,.78)}.trd.me{background:rgba(255,61,90,.6)}.trd>i{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #fff}.trd div{flex:1;min-width:0}.trd b{display:block;font:20px/1.1 Anton,Impact,sans-serif;font-weight:400}.trd span{font-size:14px}.trd em{font:24px/1 Anton,Impact,sans-serif;color:var(--sun)}
+.thd{padding:0!important;text-align:left!important}.thd .thead{background:none}.thd .tcn{font-size:18px}@media(orientation:landscape) and (max-width:760px){#title .btns .go{padding-left:20px!important;padding-right:20px!important;font-size:22px}#resCard.wide .tbls{display:grid;grid-template-columns:1fr 1fr;gap:10px}#resCard.wide .res td{padding:3px 6px;font-size:14px}}#title .card{max-width:780px}#title .btns .go{padding-left:28px;padding-right:28px}#title .note{opacity:1}@media(max-width:560px){#tlR{grid-template-columns:1fr}.tmid span{display:block}}@media(max-height:520px){#tourv h2{display:none}#cupBox .thd .thead{padding:3px 10px;gap:10px}#cupBox .thd .tmid{font-size:13px}#cupBox .thd small{font-size:11px}#cupBox .tlvl b{font-size:24px}#results .sc{margin:4px 0}.tlvl b{font-size:30px}.thead{padding:5px 14px}}
 .gsec h3{margin:10px 0 6px;font:22px/1 Anton,Impact,sans-serif;text-align:left;text-shadow:0 2px 0 var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .item{display:grid;gap:4px;justify-items:center;align-content:start;padding:10px 8px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(13,42,69,.72);color:#fff;font:700 14px Barlow,sans-serif;cursor:pointer;min-height:44px}
@@ -238,7 +245,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
   <div class="card">
     <h1>PEAKLINE</h1>
     <p class="sub">Golden hour edition · six riders, three peaks</p>
-    <div class="btns"><button class="go" id="campGo">Campaign</button><button class="go alt" id="quickGo">Quick play</button><button class="go alt" id="freeGo">Freestyle</button></div>
+    <div class="btns"><button class="go" id="campGo">Campaign</button><button class="go alt" id="tourGo">Pro Tour</button><button class="go alt" id="quickGo">Quick play</button><button class="go alt" id="freeGo">Freestyle</button></div>
     <p class="note" id="campT"></p>
     <div class="links"><button class="ghost" id="learnB">Learn to ride</button><button class="ghost" id="helpB">How to play</button><button class="ghost" id="garB">Garage</button><button class="ghost" id="setOpen">Settings</button></div>
     <p class="port">Turn your phone sideways for the best view.</p>
@@ -254,6 +261,15 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
     <button class="ghost" id="quickDone">Back</button></div>
 </div>
 
+<div class="ov" id="tourv" hidden>
+  <div class="card tcard"><h2>Pro Tour</h2><div class="thead" id="tHead"></div>
+    <div class="tbar"><button class="ghost" id="tourDone">Back</button><div class="seg" id="tTab" role="group" aria-label="Pro Tour section"><button data-t="race">Race</button><button data-t="goals">Goals</button><button data-t="rank">Ranking</button><button data-t="shop">Shop</button></div></div>
+    <div id="tBody"></div></div>
+</div>
+<div class="ov" id="tlv" hidden>
+  <div class="card tcard"><h2 id="tlH"></h2><p class="note" id="tlP"></p><div id="tlR"></div>
+    <div class="btns" style="align-items:center"><button class="go" id="tlGo">Drop in</button><button class="ghost" id="tlBack" style="margin:0">Back</button></div></div>
+</div>
 <div class="ov" id="freev" hidden>
   <div class="card"><h2>Freestyle</h2>
     <p class="note">Three runs, best one counts. Mix your tricks: repeats score less.</p>
@@ -289,8 +305,9 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
 
 <div class="ov" id="garv" hidden>
   <div class="card"><h2>Garage</h2>
-    <div class="seg" id="gTab" role="group" aria-label="Garage section" style="width:fit-content;margin:4px auto 10px"><button data-t="o">Outfits</button><button data-t="b">Boards</button></div>
+    <div class="seg" id="gTab" role="group" aria-label="Garage section" style="width:fit-content;margin:4px auto 10px"><button data-t="o">Outfits</button><button data-t="b">Boards</button><button data-t="t">Trails</button></div>
     <div class="gsec" id="gsO"><div class="grid" id="gOut"></div></div>
+    <div class="gsec" id="gsT"><div class="grid" id="gTrl"></div></div>
     <div class="gsec" id="gsB"><div class="grid" id="gBrd"></div></div>
     <p class="note" id="gCount"></p>
     <button class="go" id="garDone">Done</button></div>
@@ -311,7 +328,7 @@ h2{margin:0 0 6px;font:clamp(36px,7vw,60px)/1 Anton,Impact,sans-serif;text-shado
     <div class="tbls"><div><p class="lab cuph" id="resL">Race result</p><table class="res"><tbody id="resB"></tbody></table></div><div id="cupBox" class="hide"><p class="lab cuph" id="cupH"></p><table class="res"><tbody id="cupB"></tbody></table></div></div>
     <p class="sc" id="resS"></p>
     <p id="unl" hidden></p>
-    <div class="btns" style="align-items:center"><button class="go" id="again">Race again</button><button class="ghost" id="menu" style="margin:0">Main menu</button></div>
+    <div class="btns" style="align-items:center"><button class="go" id="again">Race again</button><button class="ghost" id="rem" style="margin:0" hidden>Rematch</button><button class="ghost" id="menu" style="margin:0">Main menu</button></div>
   </div>
 </div>
 
@@ -1195,8 +1212,39 @@ const OUTFITS=[
  {id:'liftoff',name:'Liftoff',req:'Silver medal in Big Air',n:()=>mdN('bigair',1),jacket:0xf2561d,pants:0xe9edf0,helmet:0xe9edf0,lens:0x3a7bff},
  {id:'triple',name:'Triple Gold',req:'Gold in all 3 freestyle events',n:()=>[['slope','superpipe','bigair'].filter(k=>{const m=mdN(k,2);return m[0]>=m[1]}).length,3],jacket:0xf0c23a,pants:0x111318,helmet:0x111318,lens:0xf0c23a,metal:0.6},
  {id:'constel',name:'Night Sky',req:'Earn 33 campaign stars',n:()=>[starN(),33],jacket:0x14265e,pants:0x0b1230,helmet:0xcfe0ff,lens:0xffe27a},
+ {id:'t_dawn',name:'First Light',lv:3,jacket:0xffb199,pants:0x4b3a5e,helmet:0xfff0e0,lens:0xff7a59},
+ {id:'t_moss',name:'Moss',lv:12,jacket:0x7f9a3b,pants:0x2b2f22,helmet:0xe8e4c9,lens:0xffd23f},
+ {id:'t_storm',name:'Storm',lv:23,jacket:0x3b4a5c,pants:0x1a2029,helmet:0xffe14a,lens:0x5fd0ff},
+ {id:'t_royal',name:'Royal',lv:45,jacket:0x4a1f8c,pants:0xe6c15a,helmet:0xe6c15a,lens:0xffffff,metal:0.35},
+ {id:'s_cherry',name:'Cherry',price:600,jacket:0xb3122e,pants:0xf4ead8,helmet:0xb3122e,lens:0x9cff5f},
+ {id:'s_mint',name:'Mint',price:1600,jacket:0x9ff0d0,pants:0x24524a,helmet:0xffffff,lens:0xff8ad0},
+ {id:'s_tiger',name:'Tiger',price:3000,jacket:0xff8a1f,pants:0x14110e,helmet:0x14110e,lens:0xff8a1f},
+ {id:'s_ghost',name:'Whiteout',price:6500,jacket:0xffffff,pants:0xdfe7ef,helmet:0xffffff,lens:0x111318},
+ {id:'s_chrome',name:'Chrome',price:15000,jacket:0xcfd8e2,pants:0x2a2f38,helmet:0xcfd8e2,lens:0x27e6d8,metal:0.9},
  {id:'legend',name:'Legend',req:'Earn every campaign star',n:()=>[starN(),EVENTS.length*3],jacket:0xf7f7f7,pants:0xf7f7f7,helmet:0xe0ad2a,lens:0xff3d5a,metal:0.2}];
+// simple board patterns for the Tour: base color, then shapes on top
+const pat=(k,a,b,c)=>(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;
+  if(k=='bars'){for(let i=0;i<7;i++)g.fillRect(0,h*(i/7+.03),w,h*.05)}
+  else if(k=='chev'){g.lineWidth=14;g.strokeStyle=b;for(let y=-20;y<h+40;y+=46){g.beginPath();g.moveTo(0,y);g.lineTo(w/2,y+30);g.lineTo(w,y);g.stroke()}}
+  else if(k=='dots'){for(let y=12,r=0;y<h;y+=22,r++)for(let x=r%2?0:16;x<=w;x+=32){g.beginPath();g.arc(x,y,7,0,7);g.fill()}}
+  else if(k=='check'){for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16)if((x+y)/16%2)g.fillRect(x,y,16,16)}
+  else if(k=='peaks'){for(const[y,f]of[[.45,b],[.68,c],[.9,b]]){g.fillStyle=f;g.beginPath();g.moveTo(0,h*(y+.1));g.lineTo(w*.3,h*(y-.1));g.lineTo(w*.5,h*y);g.lineTo(w*.75,h*(y-.16));g.lineTo(w,h*(y+.08));g.lineTo(w,h);g.lineTo(0,h);g.fill()}return}
+  else{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(.5,b);q.addColorStop(1,c);g.fillStyle=q;g.fillRect(0,0,w,h);return}
+  g.fillStyle=c;g.fillRect(0,h*.47,w,h*.06)};
+// what you leave behind when you are on fire
+const TRAILS=[{id:'ember',name:'Ember',req:'Starter trail',own:1,rgb:[5,2.3,.5]},
+ {id:'t_frost',name:'Frost',lv:9,rgb:[.7,2.6,5]},{id:'t_violet',name:'Violet',lv:27,rgb:[3,.8,5]},
+ {id:'s_lime',name:'Lime',price:900,rgb:[1.6,4.6,.5]},{id:'s_rose',name:'Rose',price:2500,rgb:[5,.8,2.2]},{id:'s_aqua',name:'Aqua',price:5000,rgb:[.4,4.4,3.4]},{id:'s_white',name:'Starlight',price:10000,rgb:[4.2,4.2,4.6]}];
 const BOARDS=[
+ {id:'t_stripe',name:'Ticker',lv:5,draw:pat('bars','#123a5c','#ffd23f','#ffffff')},
+ {id:'t_range',name:'Range',lv:15,draw:pat('peaks','#ffb27a','#5b4b8a','#2c2550')},
+ {id:'t_race',name:'Flagged',lv:19,draw:pat('check','#ffffff','#14161a','#ff3d5a')},
+ {id:'t_pulse',name:'Pulse',lv:35,draw:pat('chev','#14061f','#ff2f9e','#27e6d8')},
+ {id:'s_dot',name:'Domino',price:400,draw:pat('dots','#15181d','#f4f8fb','#ff3d5a')},
+ {id:'s_arrow',name:'Downhill',price:1200,draw:pat('chev','#f4f8fb','#2f6fe0','#0d2a45')},
+ {id:'s_fade',name:'Sherbet',price:2000,draw:pat('fade','#ff7ab8','#ffd27a','#7ae0ff')},
+ {id:'s_rally',name:'Rally',price:4000,draw:pat('bars','#0b6b3a','#ffffff','#ffd23f')},
+ {id:'s_dusk',name:'Dusk',price:8000,draw:pat('peaks','#2b1a5a','#ff7a59','#120a2c')},
  {id:'teal',name:'Teal',req:'Starter board',draw(g,w,h){g.fillStyle='#12b3a8';g.fillRect(0,0,w,h);g.fillStyle='#0b7f78';g.fillRect(0,h*.4,w,h*.2);g.fillStyle='#eafcfa';g.fillRect(0,h*.47,w,h*.06)}},
  {id:'flame',name:'Flame',req:'Land a Supernova',draw(g,w,h){g.fillStyle='#17121a';g.fillRect(0,0,w,h);
    const tongue=(xc,ht,wd,c0,c1)=>{const gr=g.createLinearGradient(0,h,0,h-ht);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.moveTo(xc-wd,h);g.quadraticCurveTo(xc-wd*1.3,h-ht*0.55,xc,h-ht);g.quadraticCurveTo(xc+wd*1.3,h-ht*0.55,xc+wd,h);g.fill()};
@@ -1240,6 +1288,9 @@ function pushTrack(T,P){const dx=P.x-T.lx,ds=P.s-T.ls,d2=dx*dx+ds*ds;if(d2<0.36)
   T.p[0]=P.x-px;T.p[1]=y0;T.p[2]=-P.s-pz;T.p[3]=P.x+px;T.p[4]=y1;T.p[5]=-P.s+pz;T.k[1]=T.k[3]=on?(CP.wild?0.95:0.72)*(P.cv>0?1:1-0.35*sk):0;T.g.attributes.position.needsUpdate=true;T.g.attributes.tk.needsUpdate=true;if(T.n<TN)T.n++}
 function clearTrack(T){T.p.fill(0);for(let i=0;i<TN*2;i++)T.k[i*2+1]=0;T.ls=-1e9;T.g.attributes.position.needsUpdate=true}
 
+for(const x of[...OUTFITS,...BOARDS,...TRAILS])if(!x.req)x.req=x.lv?'Reach Tour level '+x.lv:x.price.toLocaleString()+' coins in the Tour shop';
+const gearBy=id=>OUTFITS.find(x=>x.id==id)||BOARDS.find(x=>x.id==id)||TRAILS.find(x=>x.id==id);
+
 /* ---------- campaign ---------- */
 // Everything tunable is in these two tables. Event types: race (all six), duel (one rival), trick (solo, score), time (solo, clock).
 // sk/risk: rival speed and daring, added to the player's own Rival difficulty setting. The first goal opens the next event.
@@ -1277,7 +1328,7 @@ const EVENTS=[
   pre:['Listen. Hear that? It is settling.','When it goes, do not look back. Crash once and it is on you. Ride.'],win:['I watched the whole thing from the ridge. I thought it had you.','Three peaks. Nobody else has done that. Nobody.'],lose:['I dug you out. Take a breath, then go again.']}];
 let ev=null,evRes=null;
 const solo=()=>gmode=='trial'||gmode=='learn'||gmode=='free'||(gmode=='camp'&&['trick','time','chase'].includes(ev.type));
-const rivalAdj=k=>DIFF[SET.diff][k]+(gmode=='camp'&&ev[k]||0);
+const rivalAdj=k=>gmode=='tour'?(k=='sk'?TS.sk:clamp(TS.sk*2.5,-0.2,0.15)):DIFF[SET.diff][k]+(gmode=='camp'&&ev[k]||0);
 const goalText=g=>g[0]=='place'?(g[1]==1?(ev_duel(g)?'Win the duel':'Win the race'):'Finish in the top '+g[1]):g[0]=='score'?'Score '+g[1].toLocaleString():g[0]=='time'?'Finish under '+fmt(g[1]):g[0]=='escape'?'Outrun the avalanche':g[0]=='gap'?`Never let it within ${g[1]} m`:g[0]=='clean'?'No wipeouts':g[0]=='lead'?`Win by ${g[1]} seconds`:'Land a Supernova';
 const ev_duel=g=>EVENTS.some(e=>e.type=='duel'&&e.goals.includes(g));
 const camp=()=>prog.camp||(prog.camp={s:{},z:0});
@@ -1386,9 +1437,10 @@ function railNova(M,r){
   put(U,o.O,o.Q);put(B,o.B,o.BQ);M.rnv=o;novaTrail(M,false)}
 // light trail: the sheet swept by the board's two tips
 const NT=16,trailM=new THREE.MeshBasicMaterial({color:new THREE.Color(5,2.3,0.5),vertexColors:true,transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});trailM.userData.ka=1;trailM.opacity=0.3;
+const myTrailM=trailM.clone();myTrailM.userData.ka=1;
 function novaTrail(M,on,fire){let T=M.trail;if(!T){if(!on)return;const g=new THREE.BufferGeometry(),p=new Float32Array(NT*6),c=new Float32Array(NT*6),ix=[];
     for(let i=0;i<NT;i++){const f=Math.pow(1-i/(NT-1),1.6);c.fill(f,i*6,i*6+6);if(i<NT-1){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}
-    g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(ix);const m=new THREE.Mesh(g,trailM);m.frustumCulled=false;scene.add(m);T=M.trail={p,g,m,n:0}}
+    g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(ix);const m=new THREE.Mesh(g,M===models[0]?myTrailM:trailM);m.frustumCulled=false;scene.add(m);T=M.trail={p,g,m,n:0}}
   if(!on){T.n=0;T.m.visible=false;return}
   M.brd.updateWorldMatrix(true,false);T.p.copyWithin(6,0,(NT-1)*6);tr1.set(fire?0.2:0,fire?0.1:0.02,fire?-0.7:0.76).applyMatrix4(M.brd.matrixWorld);tr2.set(fire?-0.2:0,fire?0.1:0.02,fire?-0.7:-0.76).applyMatrix4(M.brd.matrixWorld);tr1.toArray(T.p,0);tr2.toArray(T.p,3);
   T.n=Math.min(NT,T.n+1);T.g.setDrawRange(0,Math.max(0,T.n-1)*6);T.g.attributes.position.needsUpdate=true;T.m.visible=T.n>1}
@@ -1434,23 +1486,28 @@ if(THREE.GLTFLoader&&THREE.SkeletonUtils)new THREE.GLTFLoader().load('models/rid
   rigPrep(gl.scene);models.forEach(m=>rigModel(m));
   rigModel(ghostM,new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:0.38,depthWrite:false,emissive:0x2a4a66}));
   rigPose(ghostM.rig,0,0,0,0);tagMats()}catch(e){console.error('rider rig failed',e)}},undefined,e=>console.error('rider model failed to load',e));
-function applyLook(){const o=OUTFITS.find(x=>x.id==prog.outfit)||OUTFITS[0],b=BOARDS.find(x=>x.id==prog.board)||BOARDS[0],M=models[0].mats;
+function applyLook(){const tl=TRAILS.find(x=>x.id==prog.trail)||TRAILS[0];myTrailM.color.setRGB(...tl.rgb);
+  const o=OUTFITS.find(x=>x.id==prog.outfit)||OUTFITS[0],b=BOARDS.find(x=>x.id==prog.board)||gearBy('teal'),M=models[0].mats;
   M.jM.color.setHex(o.jacket);M.jM.metalness=o.metal||0;M.jM.roughness=o.metal?0.32:0.62;M.pM.color.setHex(o.pants);M.hM.color.setHex(o.helmet);M.lens.color.setHex(o.lens);
   if(M.bM.map)M.bM.map.dispose();M.bM.map=boardTex(b);M.bM.color.setHex(0xffffff);M.bM.metalness=b.metal||0.1;M.bM.roughness=b.rough||0.3;M.bM.needsUpdate=true;
   ROSTER[0].jacket=o.jacket;const d=$('dot0');if(d)d.style.background=hex(o.jacket)}
 function ghostAt(t){const f=ghost.f,n=f.length/6,i=clamp(t/0.1,0,n-1.001),i0=Math.floor(i),u=i-i0,o=[];for(let k=0;k<6;k++)o.push(f[i0*6+k]+(f[i0*6+6+k]-f[i0*6+k])*u);return o}
 function ghostPose(t){const g=ghostAt(t),M=ghostM;M.root.position.set(g[0],g[1],-g[2]);M.root.rotation.y=-g[3];M.trick.rotation.set(g[5]*DEG,-g[4]*DEG,0)}
 function record(){while(rec.length/6*0.1<=me.time)rec.push(+me.x.toFixed(2),+me.y.toFixed(2),+me.s.toFixed(2),+me.th.toFixed(3),Math.round(me.yaw+me.vyaw),Math.round(me.pitch))}
+// the Tour has far more riders than models: each model is re-colored and re-named for whoever it is carrying
+function dressAll(){models.forEach((m,i)=>{if(!i)return;const c=gmode=='tour'&&TS.line[i-1]||ROSTER[i];if((m.worn||ROSTER[i])===c)return;m.worn=c;const M=m.mats;M.jM.color.setHex(c.jacket);M.pM.color.setHex(c.pants);M.hM.color.setHex(c.helmet);M.bM.color.setHex(c.board);M.lens.color.setHex(c.lens);
+  const o=m.root.children.find(q=>q.isSprite);if(o){const n=nameTag(c.name,c.jacket);o.material.map.dispose();o.material.map=n.material.map;o.material.needsUpdate=true}
+  $('dot'+i).style.background=hex(c.jacket)})}
 function resetRace(){
   const lanes=[-7.5,-4.5,-1.5,1.5,4.5,7.5],order=[2,0,4,1,5,3];
-  riders=ROSTER.map((c,i)=>{const s=1.5-(i%2)*0.6,d=lanes[order[Math.min(i,5)]],x=cx(s)+d;
+  riders=ROSTER.map((c0,i)=>{const c=gmode=='tour'&&i&&TS.line[i-1]||c0,s=1.5-(i%2)*0.6,d=lanes[order[Math.min(i,5)]],x=cx(s)+d;
     const P={c,i,me:!!c.me,name:c.name,s,x,y:H(x,s),vy:0,v:0,th:Math.atan(cxd(s)),ground:true,grind:null,grindT:0,yaw:0,yawV:0,yawT:null,pitch:0,pitchV:0,pitchT:null,
       grab:0,grabName:'',grabArmed:false,air:0,crash:0,peak:-1,charge:0,meter:0,mult:1,last:0,score:0,names:[],pend:0,fire:0,dbl:0,sk:0,om:0,cv:0,ed:0,edv:0,dr:0,ep:0,time:0,done:false,fin:0,vyaw:0,used:null,hits:0,bestHit:0,apex:0,boosting:false,pJ:false,pB:false,bonus:0,
       inp:{sx:0,sy:0,jump:false,boost:false},m:models[i],
       ai:{skill:c.skill||1.0,style:c.style||0.8,risk:c.risk||0.5,lane:d*0.5,take:feats.map(()=>rnd()<(c.style||0.8)),cut:cuts.map(q=>rnd()<(q.leap?(c.risk||0.5)*0.85:0.25+(c.style||0.8)*0.6)),plan:null,boostAt:30+rnd()*50,boosting:false,fi:0,est:0}};
     clearTrack(models[i].track);return P});
   me=riders[0];rec=[];resetGems();
-  const tri=gmode=='trial',pk=gmode=='camp'?ZONES[ev.z].p:0;if(solo())riders=[me];else if(gmode=='camp'&&ev.type=='duel')riders=[me,riders[ev.r]];else riders=pk?[...riders.slice(0,5),riders[5+pk]]:riders.slice(0,6);if(chase())avReset();
+  const tri=gmode=='trial',pk=gmode=='camp'?ZONES[ev.z].p:0;if(solo())riders=[me];else if(gmode=='camp'&&ev.type=='duel')riders=[me,riders[ev.r]];else if(gmode=='tour')riders=riders.slice(0,TS.line.length+1);else riders=pk?[...riders.slice(0,5),riders[5+pk]]:riders.slice(0,6);dressAll();if(chase())avReset();
   models.forEach((m,i)=>{const v=riders.some(P=>P.i==i);m.root.visible=v;m.track.mesh.visible=v;const d=$('dot'+i);if(d)d.style.display=v?'':'none'});
   ghostM.root.visible=tri&&!!ghost;$('dotG').style.display=tri&&ghost?'':'none';$('pos').className='';$('delta').textContent='';
 }
@@ -1850,7 +1907,7 @@ function aiThink(P,dt){
       if(p.grab&&P.air>0.12&&P.air<A.est-0.35)I.jump=true}
   }
   // rubber band toward the player, plus skill
-  const gap=(me.s-P.s);P.bonus=(A.skill-1+rivalAdj('sk'))*30+(SET.catchup&&me!==P?clamp(gap/120,-1,1)*(gap>0?2.6:1.6):0);
+  const gap=(me.s-P.s);P.bonus=(A.skill-1+rivalAdj('sk'))*30+(SET.catchup&&gmode!='tour'&&me!==P?clamp(gap/120,-1,1)*(gap>0?2.6:1.6):0);
 }
 function collide(){
   for(let i=0;i<riders.length;i++)for(let j=i+1;j<riders.length;j++){const a=riders[i],b=riders[j];
@@ -1898,7 +1955,8 @@ let newUnl=[];
 const starN=()=>EVENTS.reduce((a,e)=>a+nStars(bits(e)),0),mdN=(k,m)=>[(prog.free&&prog.free[k]||{hs:0}).hs,FINFO[k].m[m]];
 function checkGear(){for(const x of[...OUTFITS,...BOARDS])if(x.n){const q=x.n();if(q[0]>=q[1])unlock(x.id)}
   for(const[k,id]of[['slope','park'],['superpipe','vert'],['bigair','orbit']])if(prog.free&&prog.free[k]&&prog.free[k].wins)unlock(id)}
-function unlock(id){if(prog.un.includes(id))return;prog.un.push(id);prog.fresh.push(id);saveProg();const o=OUTFITS.find(x=>x.id==id);newUnl.push(o?o.name+' outfit':BOARDS.find(x=>x.id==id).name+' board')}
+function unlock(id){if(prog.un.includes(id))return;prog.un.push(id);prog.fresh.push(id);saveProg();newUnl.push(gearName(id))}
+const gearName=id=>gearBy(id).name+(OUTFITS.some(x=>x.id==id)?' outfit':TRAILS.some(x=>x.id==id)?' trail':' board');
 function show(id,on){$(id).hidden=!on}
 $('prog').innerHTML=ROSTER.map((c,i)=>`<i id="dot${i}" class="${c.me?'me':''}" style="background:${hex(c.jacket)}"></i>`).join('')+'<i id="dotG" style="background:#bfe9ff;opacity:.75;display:none"></i>';
 function showBest(){let t=`${CP.name}: ${CP.blurb}. ${kicks.length} jumps, ${rails.length} ${CP.rail=='log'?'logs':CP.rail=='fence'?'fences':'rails'}${cuts.length?`, ${cuts.length} shortcut${cuts.length==1?'':'s'}`:''}.`;
@@ -1920,23 +1978,23 @@ $('crsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=
 function toQuick(){toTitle();show('title',0);show('quickv',1)}
 $('quickDone').onclick=toTitle;
 function setCourse(i){CP=COURSES[i];W=CP.W||15;LEN=CP.len||2600;genCourse();buildWorld();applySky();loadGhost();useBest();built=i;applyQuality()}
-function loadCourse(i,then){leaveMap();['title','results','pausev','quickv','talkv','freev'].forEach(v=>show(v,0));
+function loadCourse(i,then){leaveMap();['title','results','pausev','quickv','talkv','freev','tourv','tlv'].forEach(v=>show(v,0));
   if(built===i){then();return}
   mode='load';$('game').classList.add('hide');const L=$('load');L.textContent='Building '+COURSES[i].name+'…';L.hidden=false;
   setTimeout(()=>{setCourse(i);L.hidden=true;camInit=false;then()},60)}
 function campNote(){const st=EVENTS.reduce((a,e)=>a+nStars(bits(e)),0);$('campT').textContent=st?`Campaign: ${st} of ${EVENTS.length*3} stars · next up: ${EVENTS[nextEv()].name}`:'Start at the base. Race your way to the summit.';}
 function toTitle(){leaveMap();mode='title';gmode='race';cup=null;ev=null;campNote();selC=COURSES.indexOf(CP);qPk=CP.p||0;renderCourses();resetRace();riders.forEach(P=>{P.v=12});
-  ['pausev','results','garv','helpv','setv','quickv','talkv','freev','askv','lnEnd'].forEach(v=>show(v,0));show('title',1);$('game').classList.add('hide');showBest();
+  ['pausev','results','garv','helpv','setv','quickv','talkv','freev','askv','lnEnd','tourv','tlv'].forEach(v=>show(v,0));show('title',1);$('game').classList.add('hide');showBest();
   $('garB').textContent='Garage'+(prog.fresh.length?' · '+prog.fresh.length+' new':'');camInit=false}
 function startRace(){audioInit();if(AC&&AC.state=='suspended')AC.resume();resetRace();mode='count';countT=3.2;camInit=false;show('title',0);show('results',0);show('pausev',0);$('game').classList.remove('hide');$('count').textContent='3';tj=tb=false;
-  $('quit').textContent=gmode=='camp'?'Back to the mountain':gmode=='free'?'Freestyle menu':'Main menu';$('restart').textContent=gmode=='learn'?'Restart lesson':'Restart race';if(gmode=='free')countT=2.6;
-  if(gmode=='free')callout(`Run ${fs.run+1} of 3`,FINFO[fs.id].tip);else callout(gmode=='camp'?ev.name:CP.name,gmode=='camp'?goalText(ev.goals[0]):gmode=='cup'?`Cup · race ${cup.round+1} of 3`:gmode=='trial'?'Time trial':'Single race')}
+  $('quit').textContent=gmode=='camp'?'Back to the mountain':gmode=='free'?'Freestyle menu':gmode=='tour'?'Leave race'+(tour().open?' · lose your entry':''):'Main menu';show('restart',gmode!='tour');$('restart').textContent=gmode=='learn'?'Restart lesson':'Restart race';if(gmode=='free')countT=2.6;
+  if(gmode=='free')callout(`Run ${fs.run+1} of 3`,FINFO[fs.id].tip);else callout(gmode=='camp'?ev.name:CP.name,gmode=='camp'?goalText(ev.goals[0]):gmode=='cup'?`Cup · race ${cup.round+1} of 3`:gmode=='trial'?'Time trial':gmode=='tour'?(TS.boss?'Tier final · beat '+TS.line[0].name:TS.hi?'High Stakes':'Pro Tour'):'Single race')}
 function startCup(){cup={round:0,pts:[0,0,0,0,0,0],last:[0,1,2,3,4,5]};gmode='cup';loadCourse(0,startRace)}
 function pause(){if(mode!='run'&&mode!='count'&&mode!='card')return;pmode=mode;mode='pause';show('pausev',1)}
 $('cupGo').onclick=startCup;
 $('start').onclick=()=>{gmode='race';loadCourse(selC,startRace)};
 $('trial').onclick=()=>{gmode='trial';loadCourse(selC,startRace)};
-$('again').onclick=()=>{if(gmode=='free'){if(fs.run<2){fs.run++;startRace()}else startFree(fs.id)}else if(gmode=='camp'){if(evRes.pass)campNext();else startRace()}else if(gmode=='cup'){if(cup.round<2){cup.round++;loadCourse(cup.round,startRace)}else startCup()}else startRace()};
+$('again').onclick=()=>{if(gmode=='tour')tourNext();else if(gmode=='free'){if(fs.run<2){fs.run++;startRace()}else startFree(fs.id)}else if(gmode=='camp'){if(evRes.pass)campNext();else startRace()}else if(gmode=='cup'){if(cup.round<2){cup.round++;loadCourse(cup.round,startRace)}else startCup()}else startRace()};
 $('restart').onclick=()=>{if(gmode=='learn'){show('pausev',0);learnSet(LN.i)}else startRace()};
 $('helpB').onclick=()=>{show('title',0);show('helpv',1)};$('helpDone').onclick=()=>{show('helpv',0);show('title',1)};
 // garage
@@ -1961,6 +2019,99 @@ function freeResults(){const n=fs.run+1,B=fsBoard(n),pl=B.findIndex(q=>q.i==0)+1
   return[fin?(pl==1?'You win!':'You finished '+ord(pl)):`Run ${n}: ${me.score.toLocaleString()}`,
     (fin?`Best run ${mine.b.toLocaleString()}`:pl==1?(n==2?'You have already won. Can you go bigger?':'You lead. Can you go bigger?'):n==2?`The others are done. Beat ${need.toLocaleString()} to win`:`You need more than ${need.toLocaleString()} to take the lead`)+(fs.nh?' · new high score':'')+(fin&&nx?` · next medal at ${nx.toLocaleString()}`:''),fin?'Go again':`Drop in: run ${n+1}`]}
 $('freeC').onclick=e=>{const b=e.target.closest('button');if(b)startFree(b.dataset.f)};$('freeDone').onclick=()=>{show('freev',0);CP.free?loadCourse(fsBack,toTitle):toTitle()};
+/* ---------- Pro Tour: levels, coins, a ranking of 100 riders. Everything tunable is in this first block ---------- */
+const T_UN=[1,2,3,4,6,7,8,10,11,13,14,16,18,20,22,24],T_FEE=[50,60,80,100,125,150,200,250,300,400,500,600,750,900,1200,1500]; // by course, in COURSES order
+const T_PAY=[2.5,1.6,1.1,0.6,0,0],T_XP=[100,70,50,35,25,20],T_FREE=[60,50,40,30,20,20],T_PTS=[30,20,13,8,4,2],T_MAX=50;
+const T_GAIN=0.005,T_STEP=0.035; // matching: speed change for the next riders per second you were ahead of (or behind) a 3rd place finish, and the most it can change at once
+const tNeed=l=>l==1?60:Math.round((110+24*(l-1)+0.55*(l-1)*(l-1))/10)*10,tBonus=l=>l<=24?100+50*l:1500;
+const TIERS=['Rookie','Amateur','Pro','Elite','Legend','World Champion'],TITLES=[[45,'Summit Royalty'],[35,'Storm Chaser'],[25,'Air Captain'],[15,'Line Hunter'],[5,'Powder Hound'],[1,'New Face']];
+const BOSS=[{l:10,r:4,c:'knife'},{l:20,r:2,c:'hotel'},{l:30,r:3,c:'cliff'},{l:40,r:6,c:'neon'},{l:50,r:1,c:'avalanche'}],bossPay=i=>1000*(i+1);
+const STY={Racer:[0.6,0.5,0.004],Trickster:[1,0.7,-0.002],Daredevil:[0.85,0.95,0],Steady:[0.6,0.25,0.001],Wildcard:[0.85,0.75,0]};
+const TGOALS=[{t:n=>`Finish ${n} races`,n:3,f:()=>1},{t:n=>`Reach the podium ${n} times`,n:2,f:p=>p<=3},{t:()=>'Win a race',n:1,f:p=>p==1},{t:()=>'Land a Supernova in a race',n:1,f:()=>!!me.nova},
+ {t:n=>`Finish ${n} races without a wipeout`,n:2,f:()=>!me.falls},{t:n=>`Score ${n.toLocaleString()} trick points in total`,n:20000,f:()=>me.score},{t:()=>'Score 10,000 in one race',n:1,f:()=>me.score>=10000}];
+const TNAMES='Tove Marlo Juno Anders Priya Silas Noor Bex Hugo Lumi Otis Wren Dario Elin Cass Jonah Mei Arlo Freya Tomas Nia Gus Saskia Ren Ivo Hallie Oskar Zuri Finn Petra Milo Yuna Lars Carmen Eli Runa Theo Amara Nico Signe Jules Kenji Marit Beck Lola Sven Dani Inka Ravi Cleo Emil Tess Koa Astrid Remy Luca Hana Bram Odette Felix Mara Jasper Ilse Omar Poppy Stellan Vera Cruz Annika Leif Goldie Mateo Sunniva Ash Birdie Rafa Linnea Duke Selma Ezra Ximena Torin Blythe Nils Faye Anton Kira Moss Thea Callum Edda Yves'.split(' ');
+// 99 riders, best first. Points and levels follow from the place in the list; form drifts with the number of races you have done, so nothing has to be saved
+const WORLD=(()=>{const at={0:1,18:6,28:7,38:3,50:5,58:2,75:4},pal=[0xff3d5a,0xffd23f,0x12b3a8,0x2f6fe0,0xf2561d,0x9cff5f,0x7a5cff,0xe9edf0,0x14161a,0xe0218a,0x2f6b3f,0x8fdcff,0xb5532a,0x5c6b78,0xf2c230,0x8c1f2a],nm=TNAMES.slice(),o=[],ks=Object.keys(STY);
+  for(let i=0;i<99;i++){const r=at[i],q=k=>pal[Math.floor(hash(i,k)*pal.length)],c=r?ROSTER[r]:{name:nm.shift(),jacket:q(3),pants:[0x1d2b3a,0x2d2d2d,0xe9e3d6,0x6b5a45,0x1a1f33,0x3c4636][Math.floor(hash(i,5)*6)],helmet:q(7),board:q(11),lens:q(13)},b=20+9500*Math.pow(1-i/99,1.6);
+    o.push({name:c.name,jacket:c.jacket,pants:c.pants,helmet:c.helmet,board:c.board,lens:c.lens,id:i,base:b,lv:clamp(Math.round(T_MAX*Math.pow(b/9520,0.62)),1,T_MAX),sty:r?{1:'Racer',2:'Steady',3:'Daredevil',4:'Steady',5:'Racer',6:'Trickster',7:'Racer'}[r]:ks[Math.floor(hash(i,17)*5)]})}return o})();
+let TS={line:[],sk:0},tTab='race',tHi=false,tRes=null,tPrAsk=0;
+const tour=()=>prog.tour||(prog.tour={l:1,x:0,c:300,p:0,n:0,b:0,pr:0,f:-0.07,k:{},open:0,seen:[],h:{},day:0,g:[]});
+const tPts=w=>Math.round(w.base*(1+0.07*(vn(w.id*7.3+0.5,tour().n/5)-0.5))),tRank=()=>WORLD.filter(w=>tPts(w)>tour().p).length+1;
+const tOpen=i=>tour().l>=T_UN[i],tNum=n=>`<span class="coin">${n.toLocaleString()}</span>`,tTitle=()=>TITLES.find(t=>tour().l>=t[0])[1];
+const tBoss=()=>{const t=tour(),b=BOSS[t.b];return b&&t.l>=b.l?b:null};
+// the entry for course i: the first race on a new course is free, and Pine Run is free when you cannot pay for anything
+const tFee=(i,hi)=>{const t=tour();if(!t.seen.includes(i))return{fee:0,base:T_FEE[i],free:1};if(i==0&&t.c<T_FEE[0])return{fee:0,base:0,free:1};const m=hi?2:1;return{fee:T_FEE[i]*m,base:T_FEE[i]*m}};
+const tPrize=(q,p)=>q.base?Math.round(q.base*T_PAY[p-1]/5)*5:T_FREE[p-1];
+function tDay(){const t=tour(),d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);if(t.day!==d){const a=TGOALS.map((g,i)=>i).sort((x,y)=>hash(d,x*31+7)-hash(d,y*31+7)).slice(0,3);t.day=d;t.g=a.map(i=>({i,v:0}));saveProg()}return t.g}
+const tGoalPay=()=>80+10*tour().l;
+function openTour(){if(!CP.free)fsBack=COURSES.indexOf(CP);leaveMap();mode='title';gmode='race';ev=null;cup=null;resetRace();riders.forEach(P=>{P.v=12});camInit=false;$('game').classList.add('hide');['title','results','pausev','quickv','freev','tlv'].forEach(v=>show(v,0));tPrAsk=0;if(tour().c<2*T_FEE[0])tHi=false;tDay();renderTour();show('tourv',1);$('tourv').scrollTop=0}
+const tHead=()=>{const t=tour(),n=tNeed(t.l),mx=t.l>=T_MAX;return`<div class="tlvl"><small>Level</small><b>${t.l}</b></div><div class="tmid"><b>${TIERS[t.b]}${t.pr?' <em>★'+t.pr+'</em>':''}</b><span> · ${tTitle()} · ranked ${ord(tRank())}</span><div class="xpb"><i style="width:${mx?100:Math.round(t.x/n*100)}%"></i></div><small>${mx?'Top level':`${t.x.toLocaleString()} of ${n.toLocaleString()} XP`}</small></div><div class="tcn">${tNum(t.c)}</div>`};
+function renderTour(){const t=tour();$('tHead').innerHTML=tHead();[...$('tTab').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tTab));let h='';
+  if(tTab=='race'){const B=tBoss(),nb=BOSS[t.b];
+    if(B)h+=`<div class="tbos"><div><b>Tier final: ${ROSTER[B.r].name}</b><span>One on one on ${COURSES.find(c=>c.id==B.c).name}. Win to become ${TIERS[t.b+1]} and take ${tNum(bossPay(t.b))}</span></div><button class="go" data-b="1">Race</button></div>`;
+    else if(!nb)h+=`<div class="tbos"><div><b>World Champion</b><span>${tPrAsk?'Start again at level 1 with a star by your name? You keep your gear, coins and ranking points.':'Prestige: start the climb again with a star by your name.'}</span></div><button class="go" data-p="${tPrAsk?2:1}">${tPrAsk?'Yes, start again':'Prestige'}</button></div>`;
+    h+=`<label class="thi"><input type="checkbox" id="tHi"${tHi?' checked':''}> <b>High Stakes</b> <span>double entry, double prizes, faster riders</span></label><div class="tgrid">`;
+    const ix=T_UN.map((u,i)=>i),op=ix.filter(tOpen).reverse(),lk=ix.filter(i=>!tOpen(i));
+    for(const i of[...op,...lk]){const c=COURSES[i],o=tOpen(i),q=tFee(i,tHi),can=t.c>=q.fee;
+      h+=`<button class="tcr" data-c="${i}"${o&&can?'':' disabled'}><b>${c.name}</b>${o?`<span>${q.free?(q.base?'First race free':'Free race'):'Entry '+tNum(q.fee)}</span><span>1st ${tNum(tPrize(q,1))}</span>${can?'':'<small>Not enough coins</small>'}`:`<span class="lk">Opens at level ${T_UN[i]}</span>`}</button>`}
+    h+='</div>'}
+  else if(tTab=='goals'){h=`<p class="note">New goals every day. Each one pays ${tNum(tGoalPay())} and 60 XP.</p><div class="tlist">`+tDay().map(g=>{const G=TGOALS[g.i],v=Math.min(g.v,G.n);return`<div class="${v>=G.n?'ok':''}"><span>${G.t(G.n)}</span><b>${v>=G.n?'Done':G.n>1?v.toLocaleString()+' / '+G.n.toLocaleString():'To do'}</b></div>`}).join('')+'</div>';
+    const nx=[];for(let l=t.l+1;l<=T_MAX&&nx.length<3;l++){const r=tRew(l);if(r.length)nx.push(`<div><span>Level ${l}</span><b>${r.join(', ')}</b></div>`)}if(nx.length)h+='<p class="note">Coming up</p><div class="tlist">'+nx.join('')+'</div>'}
+  else if(tTab=='rank'){const R=[...WORLD.map(w=>({w,p:tPts(w)})),{me:1,p:t.p}].sort((a,b)=>b.p-a.p||(a.me?1:-1)),m=R.findIndex(q=>q.me);
+    h='<table class="res trank"><tbody>'+R.map((q,i)=>i<3||Math.abs(i-m)<=4?`${i==Math.max(3,m-4)&&i>3?'<tr class="gap"><td colspan="4">…</td></tr>':''}<tr class="${q.me?'me':''}"><td>${ord(i+1)}</td><td><i style="background:${hex(q.me?ROSTER[0].jacket:q.w.jacket)}"></i>${q.me?'You':q.w.name}</td><td>Level ${q.me?t.l:q.w.lv}</td><td>${q.p.toLocaleString()}</td></tr>`:'').join('')+'</tbody></table>'}
+  else{const it=[...OUTFITS.map(x=>[x,'o']),...BOARDS.map(x=>[x,'b']),...TRAILS.map(x=>[x,'t'])].filter(q=>q[0].price).sort((a,b)=>a[0].price-b[0].price);
+    h='<div class="grid">'+it.map(([x,k])=>{const own=prog.un.includes(x.id);return itemHTML(x,k).replace(' disabled','').replace('data-t=',`data-x="${own?1:0}"${!own&&t.c<x.price?' disabled':''} data-t=`).replace(/<small>.*<\/small>/,`<small>${{o:'Outfit',b:'Board',t:'Trail'}[k]} · ${prog[SLOT[k]]==x.id?'Equipped':own?'Tap to equip':tNum(x.price)}</small>`)}).join('')+'</div>'}
+  $('tBody').innerHTML=h}
+// what a level brings besides coins
+const tRew=l=>[...T_UN.map((u,i)=>u==l?COURSES[i].name:0),...[...OUTFITS,...BOARDS,...TRAILS].map(x=>x.lv==l?gearName(x.id):0),...BOSS.map(b=>b.l==l?'Tier final: '+ROSTER[b.r].name:0)].filter(Boolean);
+$('tTab').onclick=e=>{const b=e.target.closest('button');if(b){tTab=b.dataset.t;renderTour()}};
+$('tBody').addEventListener('change',e=>{if(e.target.id=='tHi'){tHi=e.target.checked;renderTour()}});
+$('tBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=tour(),d=b.dataset;
+  if(d.c)tLine(+d.c,tHi);else if(d.b)tLine(0,false,1);
+  else if(d.p){if(d.p==1)tPrAsk=1;else{Object.assign(t,{l:1,x:0,b:0,pr:t.pr+1,seen:[]});tPrAsk=0;saveProg();showBanner('PRESTIGE '+t.pr,'A new climb begins')}renderTour()}
+  else if(d.id){if(d.x=='0'){const x=gearBy(d.id);if(t.c<x.price)return;t.c-=x.price;prog.un.push(d.id);blip(880,0.15);setTimeout(()=>blip(1320,0.2),110)}prog[SLOT[d.t]]=d.id;saveProg();applyLook();renderTour()}});
+$('tourDone').onclick=()=>CP.free?loadCourse(fsBack,toTitle):toTitle();
+// pick five riders from around your place in the ranking; someone who beat you last time often comes back
+function tLine(i,hi,boss,same){const t=tour(),B=boss&&BOSS[t.b];
+  if(!same){let w;if(B)w=[WORLD.find(x=>x.name==ROSTER[B.r].name)];
+    else{const r=tRank()-1,near=WORLD.slice().sort((a,b)=>Math.abs(a.id-r)-Math.abs(b.id-r)).slice(0,16),sh=near.sort(()=>Math.random()-0.5),foe=sh.find(x=>t.h[x.id]&&t.h[x.id][2]<0);w=sh.filter(x=>x!==foe).slice(0,foe?4:5);if(foe)w.push(foe);w.sort(()=>Math.random()-0.5)}
+    const day=[-0.014,-0.006,0,0.006,0.012].sort(()=>Math.random()-0.5);
+    TS={line:w.map((x,k)=>{const s=STY[x.sty];return Object.assign({},x,{skill:1+(B?0.004:day[k]+s[2]+(x.sty=='Wildcard'?(Math.random()-0.5)*0.024:0)),style:s[0],risk:s[1]})})}}
+  TS.boss=!!B;TS.i=B?COURSES.findIndex(c=>c.id==B.c):i;TS.hi=!!hi&&!B;TS.q=B?{fee:0,base:0}:tFee(i,TS.hi);TS.sk=clamp(t.f+(t.k[TS.i]||0)+(B?0.006:TS.hi?0.012:0),-0.18,0.14);
+  if(t.c<TS.q.fee)return openTour();
+  const c=COURSES[TS.i],note=x=>{const h=t.h[x.id];return h?(h[2]<0?`Beat you by ${(-h[2]).toFixed(1)}s last time`:`You won by ${h[2].toFixed(1)}s last time`):x.sty};
+  $('tlH').textContent=B?'Tier final':c.name;$('tlP').innerHTML=B?`${c.name} · beat ${TS.line[0].name} to become ${TIERS[t.b+1]}`:`${TS.hi?'High Stakes · ':''}1st ${tNum(tPrize(TS.q,1))} &ensp;2nd ${tNum(tPrize(TS.q,2))} &ensp;3rd ${tNum(tPrize(TS.q,3))} &ensp;4th ${tNum(tPrize(TS.q,4))}`;
+  $('tlR').innerHTML=[{me:1,name:'You',lv:t.l,jacket:ROSTER[0].jacket},...TS.line].map(x=>`<div class="trd${x.me?' me':''}"><i style="background:${hex(x.jacket)}"></i><div><b>${x.name}</b><span>${x.me?tTitle():note(x)}</span></div><em>${x.lv}</em></div>`).join('');
+  $('tlGo').innerHTML=TS.q.fee?'Drop in · '+tNum(TS.q.fee):'Drop in';['tourv','results','title'].forEach(v=>show(v,0));show('tlv',1);mode='title'}
+$('tlGo').onclick=()=>{const t=tour();if(t.c<TS.q.fee)return openTour();t.c-=TS.q.fee;t.open=TS.q.fee;saveProg();loadCourse(TS.i,()=>{gmode='tour';ev=null;cup=null;startRace()})};
+$('tlBack').onclick=openTour;
+function tSeen(){const t=tour();t.open=0;if(!TS.boss&&!t.seen.includes(TS.i))t.seen.push(TS.i)}
+function tourQuit(){tSeen();saveProg();openTour()}
+function tourNext(){const t=tour();if(TS.boss)return tRes.won?openTour():tLine(0,false,1);const q=tFee(TS.i,TS.hi);t.c>=q.fee?tLine(TS.i,TS.hi):openTour()}
+$('rem').onclick=()=>{TS.boss&&tRes.won?openTour():tLine(TS.i,TS.hi,TS.boss,1)};
+function tourFinish(place,st){const t=tour(),r0=tRank(),k=TS.boss?T_UN.length/2:TS.i,win=place==1;tSeen();
+  const gap=P=>(P.done?P.fin:P.time+(LEN-P.s)/Math.max(P.v,18))-me.fin;let grudge=0;
+  for(const P of st)if(!P.me){const g=gap(P),o=t.h[P.c.id];if(o&&o[2]<0&&g>0)grudge++;t.h[P.c.id]=[(o?o[0]:0)+(g<0?1:0),(o?o[1]:0)+(g>0?1:0),+(g||0.05).toFixed(2)]}
+  const prize=TS.boss?(win?bossPay(t.b):0):tPrize(TS.q,place),xp=Math.round((TS.boss?(win?150:40):T_XP[place-1]*(1+0.04*k))+clamp(10+me.score/1000,10,40)),L=[];
+  L.push(['Race',xp,prize]);if(grudge&&!TS.boss)L.push(['Settled a score',15,0]);
+  t.n++;if(!TS.boss){t.p+=Math.round(T_PTS[place-1]*(1+0.05*k));const o=st.filter(P=>!P.me).map(gap).sort((a,b)=>a-b),d=clamp((o[1]+o[2])/2*T_GAIN,-T_STEP,T_STEP);t.f=clamp(t.f+d*0.35,-0.12,0.1);t.k[TS.i]=clamp((t.k[TS.i]||0)+d*0.65,-0.1,0.1)}else if(win)t.p+=60;
+  for(const g of tDay()){const G=TGOALS[g.i];if(g.v>=G.n)continue;g.v+=+G.f(place);if(g.v>=G.n)L.push(['Goal: '+G.t(G.n),60,tGoalPay()])}
+  const old=t.l;if(t.l<T_MAX)t.x+=L.reduce((a,q)=>a+q[1],0);t.c+=L.reduce((a,q)=>a+q[2],0);let lc=0;const open=[];
+  while(t.l<T_MAX&&t.x>=tNeed(t.l)){t.x-=tNeed(t.l);t.l++;lc+=tBonus(t.l);open.push(...tRew(t.l))}if(t.l>=T_MAX)t.x=0;
+  for(const x of[...OUTFITS,...BOARDS,...TRAILS])if(x.lv&&t.l>=x.lv)unlock(x.id);newUnl=newUnl.filter(n=>!open.includes(n));
+  if(lc){t.c+=lc;L.push(['Level '+t.l,0,lc])}if(TS.boss&&win)t.b++;
+  tRes={place,L,open,up:t.l>old,won:win,r0,r1:tRank(),xp};saveProg();finWait=2.4;blip(660,0.2);setTimeout(()=>blip(880,0.2),150);cheer();
+  if(TS.boss&&win){showBanner(TIERS[t.b].toUpperCase()+'!',`You beat ${TS.line[0].name}`);finWait=3.8}
+  else if(tRes.up){showBanner('LEVEL '+t.l+'!',open.length?open[0]:`${lc.toLocaleString()} coins`);finWait=3.8}
+  else if(win){showBanner('YOU WIN!',`${CP.name} · ${prize.toLocaleString()} coins`);finWait=3.4}}
+function tourResults(place){const t=tour(),R=tRes;R.open.push(...newUnl.splice(0));$('cupH').textContent='Your Tour';
+  $('cupB').innerHTML=`<tr><td colspan="3" class="thd"><div class="thead">${tHead()}</div></td></tr>`+R.L.map(q=>`<tr><td>${q[0]}</td><td>${q[1]?'+'+q[1]+' XP':''}</td><td>${q[2]?'+'+tNum(q[2]):''}</td></tr>`).join('')+(R.open.length?`<tr class="me"><td colspan="3">New: ${R.open.join(', ')}</td></tr>`:'');
+  $('cupBox').classList.remove('hide');$('resCard').classList.add('wide');$('menu').textContent='Pro Tour';
+  const q=TS.boss?0:tFee(TS.i,TS.hi);show('rem',!TS.boss&&t.c>=q.fee);
+  return[TS.boss?(R.won?TIERS[t.b]+'!':TS.line[0].name+' got away'):place==1?'You win!':'You finished '+ord(place),
+    TS.boss&&!R.won?'The final is free. Try as often as you like.':R.r1<R.r0?`Up ${R.r0-R.r1} place${R.r0-R.r1==1?'':'s'} to ${ord(R.r1)} in the ranking`:`Ranked ${ord(R.r1)} of 100`,TS.boss?(R.won?'Continue':'Try again'):t.c>=q.fee?'Next race':'Choose a race']}
+// the app was closed in the middle of a race: give the entry back
+if(prog.tour&&prog.tour.open){prog.tour.c+=prog.tour.open;prog.tour.open=0;saveProg()}
 // ---- Learn to ride: eight short lessons on one practice slope. Each has a stretch of snow [a,b]; reach the end without doing it and
 // you are put back at its start with a tip. `at` is where the prompts for the jump or rail begin.
 let LN=null;
@@ -2010,18 +2161,21 @@ function learnDone(){prog.tut=prog.tip11=1;saveProg();finWait=1.6;learnTip('');s
 function learnEnd(go){learnOff();show('lnEnd',0);show('results',0);gmode='race';loadCourse(fsBack,()=>{toTitle();if(go)go()})}
 $('leCamp').onclick=()=>learnEnd(()=>openMap());$('leQuick').onclick=()=>learnEnd(toQuick);$('leMenu').onclick=()=>learnEnd();
 // first time in: offer the lessons before the first race
-let askGo=null;const newRider=()=>!prog.tut&&!Object.keys(camp().s).length&&!Object.keys(bestAll).some(k=>bestAll[k].place||bestAll[k].time)&&!prog.free;
+let askGo=null;const newRider=()=>!prog.tut&&!Object.keys(camp().s).length&&!Object.keys(bestAll).some(k=>bestAll[k].place||bestAll[k].time)&&!prog.free&&!(prog.tour&&prog.tour.n);
 const offer=go=>()=>{if(!newRider())return go();askGo=go;show('title',0);show('askv',1)};
-$('askNo').onclick=()=>{prog.tut=1;saveProg();show('askv',0);show('title',1);askGo()};$('askYes').onclick=startLearn;$('quickGo').onclick=offer(toQuick);$('campGo').onclick=offer(()=>openMap());$('freeGo').onclick=offer(openFree);$('learnB').onclick=startLearn;$('helpLearn').onclick=startLearn;
+$('askNo').onclick=()=>{prog.tut=1;saveProg();show('askv',0);show('title',1);askGo()};$('askYes').onclick=startLearn;$('quickGo').onclick=offer(toQuick);$('campGo').onclick=offer(()=>openMap());$('freeGo').onclick=offer(openFree);$('tourGo').onclick=offer(()=>openTour());$('learnB').onclick=startLearn;$('helpLearn').onclick=startLearn;
 let garageView=false;
 const gearP=([a,b])=>`<br><b>${a.toLocaleString()} / ${b.toLocaleString()}</b>`;
-function itemHTML(it,t){const own=prog.un.includes(it.id),eq=prog[t=='o'?'outfit':'board']==it.id,nw=prog.fresh.includes(it.id);
-  const sw=t=='o'?`<span class="sw" style="background:linear-gradient(90deg,${hex(it.jacket)} 0 50%,${hex(it.pants)} 50% 78%,${hex(it.helmet)} 78%)"></span>`:`<img class="sw" alt="" src="${boardURL(it)}">`;
+const SLOT={o:'outfit',b:'board',t:'trail'},trailSw=it=>{const m=Math.max(...it.rgb),c=it.rgb.map(v=>Math.round(255*Math.pow(v/m,.45)));return`<span class="sw" style="background:linear-gradient(90deg,rgba(${c},.12),rgb(${c}))"></span>`};
+function itemHTML(it,t){const own=it.own||prog.un.includes(it.id),eq=(prog[SLOT[t]]||'ember')==it.id,nw=prog.fresh.includes(it.id);
+  const sw=t=='o'?`<span class="sw" style="background:linear-gradient(90deg,${hex(it.jacket)} 0 50%,${hex(it.pants)} 50% 78%,${hex(it.helmet)} 78%)"></span>`:t=='t'?trailSw(it):`<img class="sw" alt="" src="${boardURL(it)}">`;
   return`<button class="item" data-t="${t}" data-id="${it.id}" aria-pressed="${eq}"${own?'':' disabled'}>${sw}<b>${it.name}${nw?'<em>New</em>':''}</b><small>${eq?'Equipped':own?'Tap to equip':it.req+(it.n?gearP(it.n()):'')}</small></button>`}
 let gTab='o';
 $('gTab').onclick=e=>{const b=e.target.closest('button');if(b){gTab=b.dataset.t;renderGarage()}};
-function renderGarage(){show('gsO',gTab=='o');show('gsB',gTab=='b');[...$('gTab').children].forEach(b=>{const t=b.dataset.t,n=prog.fresh.filter(id=>(t=='o'?OUTFITS:BOARDS).some(x=>x.id==id)).length;b.setAttribute('aria-pressed',t==gTab);b.textContent=(t=='o'?'Outfits':'Boards')+(n?` · ${n} new`:'')});$('gOut').innerHTML=OUTFITS.map(o=>itemHTML(o,'o')).join('');$('gBrd').innerHTML=BOARDS.map(b=>itemHTML(b,'b')).join('');$('gCount').textContent=`${prog.un.length} of ${OUTFITS.length+BOARDS.length} unlocked`}
-$('garv').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b||b.disabled)return;prog[b.dataset.t=='o'?'outfit':'board']=b.dataset.id;saveProg();applyLook();renderGarage()});
+function renderGarage(){const S={o:['Outfits',OUTFITS,'gOut','gsO'],b:['Boards',BOARDS,'gBrd','gsB'],t:['Trails',TRAILS,'gTrl','gsT']};
+  [...$('gTab').children].forEach(b=>{const t=b.dataset.t,q=S[t],n=prog.fresh.filter(id=>q[1].some(x=>x.id==id)).length;show(q[3],gTab==t);b.setAttribute('aria-pressed',t==gTab);b.textContent=q[0]+(n?` · ${n} new`:'');$(q[2]).innerHTML=q[1].slice().sort((a,b)=>(prog.un.includes(b.id)||!!b.own)-(prog.un.includes(a.id)||!!a.own)).map(o=>itemHTML(o,t)).join('')});
+  $('gCount').textContent=`${prog.un.length+1} of ${OUTFITS.length+BOARDS.length+TRAILS.length} unlocked`}
+$('garv').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b||b.disabled)return;prog[SLOT[b.dataset.t]]=b.dataset.id;saveProg();applyLook();renderGarage()});
 $('garB').onclick=()=>{show('title',0);renderGarage();show('garv',1);garageView=true;camInit=false;models.forEach((m,i)=>{if(i){m.root.visible=false;m.track.mesh.visible=false}})};
 $('garDone').onclick=()=>{prog.fresh=[];saveProg();garageView=false;toTitle()};
 const SROWS=[{k:'diff',l:'Difficulty',o:[['easy','Easy'],['normal','Normal'],['hard','Hard']]},{k:'catchup',l:'Rival catch-up',o:[[true,'On'],[false,'Off']]},
@@ -2041,7 +2195,7 @@ function resetCamp(){prog.camp={s:{},z:0};saveProg();if(map)map.clouds.forEach((
 function openSet(from){setFrom=from;rsAsk=0;renderRs();show(from,0);renderSet();show('setv',1)}
 $('setOpen').onclick=()=>openSet('title');$('setOpen2').onclick=()=>openSet('pausev');
 $('setDone').onclick=()=>{show('setv',0);show(setFrom,1)};
-$('menu').onclick=()=>{if(gmode=='free')openFree();else if(gmode!='camp')toTitle();else if(evRes.pass)startRace();else openMap(EVENTS.indexOf(ev))};$('quit').onclick=()=>gmode=='learn'?(show('pausev',0),learnEnd()):gmode=='free'?openFree():gmode=='camp'?openMap(EVENTS.indexOf(ev)):toTitle();
+$('menu').onclick=()=>{if(gmode=='tour')openTour();else if(gmode=='free')openFree();else if(gmode!='camp')toTitle();else if(evRes.pass)startRace();else openMap(EVENTS.indexOf(ev))};$('quit').onclick=()=>gmode=='learn'?(show('pausev',0),learnEnd()):gmode=='free'?openFree():gmode=='tour'?tourQuit():gmode=='camp'?openMap(EVENTS.indexOf(ev)):toTitle();
 $('resume').onclick=()=>{mode=pmode;show('pausev',0)};
 $('pause').onclick=pause;
 $('mute').onclick=()=>{muted=!muted;$('mute').style.opacity=muted?0.45:1};
@@ -2054,6 +2208,7 @@ function onFinish(){mode='done';finT=0;finWait=2.2;const st=standings();result={
   if(gmode=='learn')return learnDone();
   if(me.caught){finWait=2.6;evRes=scoreEvent(1);hap('crash');crunch(1);callout('Buried','The avalanche caught you');return}
   blip(660,0.2);setTimeout(()=>blip(880,0.2),150);setTimeout(()=>blip(1320,0.4),300);cheer();
+  if(gmode=='tour')return tourFinish(result.place,st);
   const champ=gmode=='cup'&&cup.round==2&&cupRank(st).cs[0]==0;
   if(gmode=='camp'){evRes=scoreEvent(result.place);if(evRes.pass){showBanner(ev.id=='s4'?'KING OF THE MOUNTAIN!':ev.id=='w5'?'YOU OUTRAN IT!':ev.type=='duel'?'RIVAL BEATEN!':ev.type=='race'?(result.place==1?'YOU WIN!':'ON THE PODIUM!'):'GOAL MET!',`${ev.name} · ${nStars(evRes.b)} of 3 stars`);finWait=ev.type=='chase'?4.8:3.8}}
   else if(gmode=='trial'){if(ghost&&me.fin<ghost.t){showBanner('NEW RECORD!',`${CP.name} · ${fmt(me.fin)} · ${(ghost.t-me.fin).toFixed(1)}s faster`);finWait=3.6}}
@@ -2063,9 +2218,9 @@ function showResults(){
   if(gmode=='learn'){$('game').classList.add('hide');$('lnv').classList.remove('on');mode='results';show('lnEnd',1);return}
   let head,sub,again='Race again';$('banner').classList.remove('on');$('cupBox').classList.add('hide');$('resCard').classList.remove('wide');
   $('menu').textContent='Main menu';$('resB').parentNode.parentNode.classList.remove('hide');
-  $('resL').textContent='Race result';
+  $('resL').textContent='Race result';show('rem',gmode=='tour');
   // the campaign has room under its goals for these two lines; other modes keep them above the buttons
-  if(gmode=='camp')$('cupBox').append($('resS'),$('unl'));else $('again').parentNode.before($('resS'),$('unl'));
+  if(gmode=='camp'||gmode=='tour')$('cupBox').append($('resS'),$('unl'));else $('again').parentNode.before($('resS'),$('unl'));
   if(gmode=='free'){[head,sub,again]=freeResults();$('menu').textContent='Freestyle menu'}
   else if(gmode=='camp'){[head,sub,again]=campResults()}
   else if(gmode=='trial'){const prev=ghost?ghost.t:0,nr=!ghost||me.fin<ghost.t;
@@ -2077,7 +2232,7 @@ function showResults(){
     $('resB').innerHTML=st.map((P,i)=>{const t=P.done?fmt(P.fin):'~'+fmt(P.time+(LEN-P.s)/Math.max(P.v,18));return`<tr class="${P.me?'me':''}"><td>${ord(i+1)}</td><td><i style="background:${hex(P.c.jacket)}"></i>${P.name}</td><td>${t}</td>${C?`<td>+${PTS[i]}</td>`:''}</tr>`}).join('');
     const nb=!best.place||place<best.place,nt=!best.time||me.fin<best.time;
     if(nb)best.place=place;if(nt)best.time=me.fin;if(me.score>best.score)best.score=me.score;saveBest();
-    if(place<=3)unlock('glacier');if(place==1){unlock('midnight');if(SET.diff=='hard')unlock('carbon')}
+    if(place<=3)unlock('glacier');if(place==1){unlock('midnight');if(SET.diff=='hard'&&gmode!='tour')unlock('carbon')}
     head=place==1?'You win!':'You finished '+ord(place);
     sub='Trick score '+me.score.toLocaleString()+(nt?' · new best time on this course':'')+(nb&&place>0?' · best finish yet':'');
     if(C){const R=cupRank(st);cup.pts=R.pts;cup.last=R.last;const cs=R.cs,cpl=cs.indexOf(0)+1,fin=cup.round==2;
@@ -2087,9 +2242,10 @@ function showResults(){
       if(fin){if(cpl<=3)unlock('sunburst');if(cpl==1){unlock('champion');if(SET.diff=='hard')unlock('gold')}
         if(!prog.cupBest||cpl<prog.cupBest){prog.cupBest=cpl;saveProg()}
         head=cpl==1?'Cup champion!':'Cup finished '+ord(cpl);sub=`${ord(place)} in the final race · `+sub;again='New cup'}
-      else again='Next race: '+COURSES[cup.round+1].name}}
+      else again='Next race: '+COURSES[cup.round+1].name}
+    if(gmode=='tour')[head,sub,again]=tourResults(place)}
   const u=newUnl.splice(0);$('unl').textContent=u.length?'Unlocked: '+u.join(', ')+' · equip in the Garage':'';$('unl').hidden=!u.length;if(u.length)setTimeout(()=>blip(1046,0.3),500);
-  $('resH').textContent=head;$('resC').textContent=CP.name+(gmode=='camp'?' · '+ZONES[ev.z].name:gmode=='cup'?` · cup race ${cup.round+1} of 3`:gmode=='trial'?' · time trial':gmode=='free'?' · freestyle':' · single race');$('resS').textContent=sub;$('again').textContent=again;
+  $('resH').textContent=head;$('resC').textContent=CP.name+(gmode=='camp'?' · '+ZONES[ev.z].name:gmode=='cup'?` · cup race ${cup.round+1} of 3`:gmode=='trial'?' · time trial':gmode=='free'?' · freestyle':gmode=='tour'?(TS.boss?' · tier final':TS.hi?' · High Stakes':' · Pro Tour'):' · single race');$('resS').textContent=sub;$('again').textContent=again;
   $('game').classList.add('hide');show('results',1);mode='results';
 }
 const rowsHTML=st=>st.map((P,i)=>`<tr class="${P.me?'me':''}"><td>${ord(i+1)}</td><td><i style="background:${hex(P.c.jacket)}"></i>${P.name}</td><td>${P.done?fmt(P.fin):'~'+fmt(P.time+(LEN-P.s)/Math.max(P.v,18))}</td></tr>`).join('');
